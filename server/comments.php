@@ -501,7 +501,7 @@ if(isset($_POST['commentRequest'])){
     exit();
 }
 
-if(isset($_POST['reqCommentIndiv2'])){
+if (isset($_POST['reqCommentIndiv2'])) {
     $response = new stdClass();
     $response->name = '';
     $response->data = '';
@@ -513,42 +513,31 @@ if(isset($_POST['reqCommentIndiv2'])){
     $response->source_table = '';
     $response->doc_info = null;
     $response->has_comments = false;
-    
+
     try {
         if (!isset($_SESSION) || session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        
-        if (!isset($_SESSION['userId'])) {
-            error_log('userId not set in session');
-            $response->message = 'User not authenticated';
-            $response->status = 'error';
-            echo json_encode($response);
-            exit();
-        }
-        
-        $docId = $_POST['docId'] ?? '';
+
+        $docId   = $_POST['docId']   ?? '';
         $comName = $_POST['comName'] ?? '';
         $eventId = $_POST['eventId'] ?? null;
-        
-        // CLEAN THE DOC ID
-        if (strpos($docId, '?') !== false) {
-            $docId = explode('?', $docId)[0];
-        }
-        if (strpos($docId, '&') !== false) {
-            $docId = explode('&', $docId)[0];
-        }
-        $docId = (int)preg_replace('/[^0-9]/', '', $docId);
-        
+
+        // Clean the doc id
+        if (strpos($docId, '?') !== false) $docId = explode('?', $docId)[0];
+        if (strpos($docId, '#') !== false) $docId = explode('#', $docId)[0];
+        if (strpos($docId, '&') !== false) $docId = explode('&', $docId)[0];
+        $docId = (int) preg_replace('/[^0-9]/', '', $docId);
+
         if (empty($docId)) {
             $response->message = 'Missing document ID';
             $response->status = 'error';
             echo json_encode($response);
             exit();
         }
-        
+
         $cons = new mysqli($host, $username, $pass, $dbName);
-        
+
         if ($cons->connect_error) {
             error_log('Database connection failed: ' . $cons->connect_error);
             $response->message = 'Database connection failed';
@@ -556,61 +545,40 @@ if(isset($_POST['reqCommentIndiv2'])){
             echo json_encode($response);
             exit();
         }
-        
+
         // Get document source
         $docSource = getDocumentSource($cons, $docId, $eventId);
-        
+
         if (!$docSource) {
             $response->message = 'Document not found';
             $response->status = 'error';
             echo json_encode($response);
             exit();
         }
-        
+
         $isStudent = ($docSource['source'] === 'student_research_papers');
         $eventName = $docSource['event'];
-        $eventId = $docSource['event_id'];
+        $eventId   = $docSource['event_id'];
         $response->source_table = $docSource['source'];
-        $response->source_type = $isStudent ? 'student' : 'faculty';
-        
-        // Get document info from the appropriate table
+        $response->source_type  = $isStudent ? 'student' : 'faculty';
+
+        // Get document info
         $docInfo = null;
         if ($isStudent) {
-            $docQuery = "SELECT 
-                id,
-                title as doc_title,
-                event,
-                event_id,
-                category,
-                campus,
-                author,
-                coauthor,
-                presenter,
-                status as doc_status,
-                completion_status,
-                research_file_view_url as drive_view_url
+            $docQuery = "SELECT
+                id, title as doc_title, event, event_id, category, campus,
+                author, coauthor, presenter, status as doc_status,
+                completion_status, research_file_view_url as drive_view_url
             FROM student_research_papers WHERE id = ? LIMIT 1";
         } else {
-            $docQuery = "SELECT 
-                id,
-                title as doc_title,
-                final_symposium_title,
-                event,
-                event_id,
-                category,
-                center,
-                campus,
-                author,
-                coauthor,
-                presenter,
-                status as doc_status,
-                completion_status,
-                file,
-                drive_view_url,
-                paper_trail_no
+            $docQuery = "SELECT
+                id, title as doc_title, final_symposium_title, event, event_id,
+                category, center, campus, author, coauthor, presenter,
+                status as doc_status, completion_status, file,
+                drive_view_url, paper_trail_no
             FROM researchfile WHERE id = ? LIMIT 1";
         }
-        
+
         $docStmt = $cons->prepare($docQuery);
         if ($docStmt) {
             $docStmt->bind_param("i", $docId);
@@ -621,13 +589,11 @@ if(isset($_POST['reqCommentIndiv2'])){
             }
             $docStmt->close();
         }
-        
+
         $response->doc_info = $docInfo;
-        
-        // Get comments for this document and evaluator
-        $evalId = (int)$_SESSION['userId'];
-        
-        $commentQuery = "SELECT 
+
+        // Fetch ALL comments for this paper (no evaluator scoping)
+        $commentQuery = "SELECT
             c.title,
             c.intro,
             c.abstract,
@@ -639,12 +605,13 @@ if(isset($_POST['reqCommentIndiv2'])){
             c.other,
             c.isCommented,
             c.evID,
+            c.evalid,
             c.date,
             c.resid
         FROM comments c
-        WHERE c.resid = ? AND c.evalid = ?
+        WHERE c.resid = ?
         ORDER BY c.date DESC";
-        
+
         $commentStmt = $cons->prepare($commentQuery);
         if (!$commentStmt) {
             error_log('Prepare failed: ' . $cons->error);
@@ -653,9 +620,9 @@ if(isset($_POST['reqCommentIndiv2'])){
             echo json_encode($response);
             exit();
         }
-        
-        $commentStmt->bind_param("ii", $docId, $evalId);
-        
+
+        $commentStmt->bind_param("i", $docId);
+
         if (!$commentStmt->execute()) {
             error_log('Execute failed: ' . $commentStmt->error);
             $response->message = 'Query execution failed';
@@ -663,120 +630,122 @@ if(isset($_POST['reqCommentIndiv2'])){
             echo json_encode($response);
             exit();
         }
-        
+
         $result = $commentStmt->get_result();
-        
-        $comments = [];
+
+        // Helper: is this field real content (not empty / N/A / just HTML tags)?
+        $isRealContent = function ($raw) {
+            if ($raw === null) return false;
+            $plain = trim(strip_tags(html_entity_decode((string) $raw, ENT_QUOTES | ENT_HTML5)));
+            if ($plain === '') return false;
+            if (strcasecmp($plain, 'N/A') === 0) return false;
+            return true;
+        };
+
+        $fields = ['title', 'intro', 'abstract', 'objective', 'methodology',
+                   'results', 'recommendation', 'literature', 'other'];
+
+        $comments   = [];
         $hasContent = false;
-        
+
         while ($val = $result->fetch_assoc()) {
-            // Check if there's any actual content
-            $fields = ['title', 'intro', 'abstract', 'objective', 'methodology', 'results', 'recommendation', 'literature', 'other'];
             $hasSectionContent = false;
             foreach ($fields as $field) {
-                if (!empty($val[$field]) && trim($val[$field]) !== '' && trim($val[$field]) !== 'N/A') {
+                if ($isRealContent($val[$field] ?? null)) {
                     $hasSectionContent = true;
                     break;
                 }
             }
-            
+
             if (!$hasSectionContent) {
                 continue;
             }
-            
+
             $hasContent = true;
-            
-            $sectionContent = '';
-            if (!empty($comName) && isset($val[$comName])) {
-                $sectionContent = $val[$comName] ?? '';
+
+            if ($response->evID === null && !empty($val['evID'])) {
+                $response->evID = $val['evID'];
             }
-            
-            // Get evaluator name
+
+            // Resolve evaluator name from evalid
             $evaluatorName = 'Unknown Evaluator';
-            if (!empty($val['evID'])) {
-                $evalNameQuery = "SELECT fullname FROM evaluator WHERE id = ? LIMIT 1";
-                $evalNameStmt = $cons->prepare($evalNameQuery);
+            $evalRowId = (int) ($val['evalid'] ?? 0);
+            if ($evalRowId > 0) {
+                $evalNameStmt = $cons->prepare("SELECT fullname FROM evaluator WHERE id = ? LIMIT 1");
                 if ($evalNameStmt) {
-                    $evalNameStmt->bind_param("i", $val['evID']);
+                    $evalNameStmt->bind_param("i", $evalRowId);
                     $evalNameStmt->execute();
-                    $evalNameResult = $evalNameStmt->get_result();
-                    if ($row = $evalNameResult->fetch_assoc()) {
+                    if ($row = $evalNameStmt->get_result()->fetch_assoc()) {
                         $evaluatorName = $row['fullname'];
                     }
                     $evalNameStmt->close();
                 }
             }
-            
+
             if (empty($comName) || $comName === 'all') {
                 $comment = [
                     'evaluator_name' => $evaluatorName,
-                    'date' => $val['date'] ?? '',
-                    'evID' => $val['evID'] ?? null,
-                    'isCommented' => (int)($val['isCommented'] ?? 0)
+                    'evaluator_id'   => $evalRowId ?: null,
+                    'date'           => $val['date'] ?? '',
+                    'evID'           => $val['evID'] ?? null,
+                    'isCommented'    => 1,
                 ];
-                
+
                 foreach ($fields as $field) {
-                    if (!empty($val[$field]) && trim($val[$field]) !== '' && trim($val[$field]) !== 'N/A') {
+                    if ($isRealContent($val[$field] ?? null)) {
                         $comment[$field] = $val[$field];
                     }
                 }
-                
+
                 $comments[] = $comment;
             } else {
-                if (!empty($sectionContent) && trim($sectionContent) !== '' && trim($sectionContent) !== 'N/A') {
-                    $commentData = [
-                        'evaluator_name' => $evaluatorName,
-                        'date' => $val['date'] ?? '',
-                        'evID' => $val['evID'] ?? null,
-                        'isCommented' => (int)($val['isCommented'] ?? 0),
-                        $comName => $sectionContent
-                    ];
-                    $comments[] = $commentData;
-                }
+                // Return the row even if the requested section is empty,
+                // so a `<br>`/N/A section doesn't falsely say "no comments".
+                $sectionRaw = $val[$comName] ?? '';
+                $sectionHasContent = $isRealContent($sectionRaw);
+
+                $comments[] = [
+                    'evaluator_name' => $evaluatorName,
+                    'evaluator_id'   => $evalRowId ?: null,
+                    'date'           => $val['date'] ?? '',
+                    'evID'           => $val['evID'] ?? null,
+                    'isCommented'    => 1,
+                    $comName         => $sectionHasContent ? $sectionRaw : '',
+                ];
             }
         }
-        
+
         $commentStmt->close();
         $cons->close();
-        
+
         // Build response
         if ($hasContent && !empty($comments)) {
-            $response->data = $comments;
-            $response->isCommented = 1;
-            $response->message = 'Comments loaded successfully';
+            $response->data           = $comments;
+            $response->isCommented    = 1;
+            $response->message        = 'Comments loaded successfully';
             $response->total_comments = count($comments);
-            $response->has_comments = true;
-            
+            $response->has_comments   = true;
+            $response->comments       = $comments;
+
             if (!empty($comName) && $comName !== 'all') {
-                $latestComment = null;
-                foreach ($comments as $comment) {
-                    if (isset($comment[$comName]) && !empty($comment[$comName])) {
-                        $latestComment = $comment[$comName];
-                        break;
-                    }
-                }
-                if ($latestComment !== null) {
-                    $response->data = $latestComment;
-                    $response->name = $comName;
-                }
+                $response->name = $comName;
             }
         } else {
-            // No comments found - this is the expected response for empty comments
-            $response->data = [];
-            $response->isCommented = 0;
-            $response->message = 'No comments found for this paper';
-            $response->status = 'success';
+            $response->data         = [];
+            $response->isCommented  = 0;
+            $response->message      = 'No comments found for this paper';
+            $response->status       = 'success';
             $response->has_comments = false;
         }
-        
+
     } catch (Exception $e) {
         error_log('Exception in reqCommentIndiv2: ' . $e->getMessage());
-        $response->message = 'Server error: ' . $e->getMessage();
-        $response->status = 'error';
-        $response->data = [];
+        $response->message      = 'Server error: ' . $e->getMessage();
+        $response->status       = 'error';
+        $response->data         = [];
         $response->has_comments = false;
     }
-    
+
     echo json_encode($response);
     exit();
 }
@@ -1190,6 +1159,9 @@ if (isset($_POST['addComment'])) {
                 throw new Exception("Invalid document ID");
             }
 
+            // ============================================================
+            // STEP 1: Get event name and document info
+            // ============================================================
             $eventName = '';
             $docInfo = null;
             $displayTitle = '';
@@ -1288,6 +1260,9 @@ if (isset($_POST['addComment'])) {
 
             error_log("addComment - Event Name: '$eventName'");
 
+            // ============================================================
+            // STEP 2: Get the comment data
+            // ============================================================
             $title = trim($_POST['title'] ?? '');
             $intro = trim($_POST['intro'] ?? '');
             $abstract = trim($_POST['abstract'] ?? '');
@@ -1300,6 +1275,9 @@ if (isset($_POST['addComment'])) {
 
             error_log("addComment - Comment data - title length: " . strlen($title) . ", intro length: " . strlen($intro));
 
+            // ============================================================
+            // STEP 3: Check if comments exist
+            // ============================================================
             $found = false;
             if ($docsId > 0 && $evalId > 0) {
                 $checkQuery = $con->prepare("SELECT COUNT(*) as count FROM comments WHERE evalid = ? AND resid = ?");
@@ -1316,6 +1294,9 @@ if (isset($_POST['addComment'])) {
 
             $saveSuccess = false;
 
+            // ============================================================
+            // STEP 4: Insert or Update comments
+            // ============================================================
             if ($found) {
                 // UPDATE existing comments
                 $comQ = "UPDATE comments SET 
@@ -1420,6 +1401,9 @@ if (isset($_POST['addComment'])) {
                 $statement->close();
             }
 
+            // ============================================================
+            // STEP 5: Queue for email notification
+            // ============================================================
             if ($saveSuccess && !empty($docInfo)) {
                 // Get the comments from the database (including author info)
                 $commentData = [];
