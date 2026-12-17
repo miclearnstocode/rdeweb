@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "animejs": "^4.5.0",
     "file-saver": "^2.0.5",
     "jspdf": "^4.1.0",
     "jspdf-autotable": "^5.0.7",

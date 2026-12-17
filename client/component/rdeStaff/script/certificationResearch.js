@@ -72,12 +72,12 @@ export const CertificationResearch = () => {
         return $({
             tag: 'tr',
             style: {
-                borderBottom: '1px solid #333',
+                borderBottom: '1px solid #f1f5f9',
                 transition: 'all 0.2s ease',
                 backgroundColor: 'transparent'
             },
             child: [
-                $({ tag: 'td', text: record.date, style: { padding: '16px 12px', color: '#ccc', fontSize: '13px' } }),
+                $({ tag: 'td', text: record.date, style: { padding: '16px 12px', color: '#334155', fontSize: '13px' } }),
                 $({
                     tag: 'td',
                     style: { padding: '16px 12px' },
@@ -87,8 +87,8 @@ export const CertificationResearch = () => {
                             text: record.controlNo,
                             style: {
                                 padding: '4px 8px',
-                                backgroundColor: '#1e3a5f',
-                                color: 'deepskyblue',
+                                backgroundColor: '#dbeafe',
+                                color: '#1d4ed8',
                                 borderRadius: '4px',
                                 fontSize: '12px',
                                 fontWeight: '600'
@@ -96,9 +96,9 @@ export const CertificationResearch = () => {
                         })
                     ]
                 }),
-                $({ tag: 'td', text: record.requestingFaculty, style: { padding: '16px 12px', color: '#fff', fontSize: '14px', fontWeight: '500' } }),
-                $({ tag: 'td', text: record.campus, style: { padding: '16px 12px', color: '#aaa', fontSize: '13px' } }),
-                $({ tag: 'td', text: record.dateTimeRelease, style: { padding: '16px 12px', color: '#888', fontSize: '13px' } }),
+                $({ tag: 'td', text: record.requestingFaculty, style: { padding: '16px 12px', color: '#0f172a', fontSize: '14px', fontWeight: '500' } }),
+                $({ tag: 'td', text: record.campus, style: { padding: '16px 12px', color: '#475569', fontSize: '13px' } }),
+                $({ tag: 'td', text: record.dateTimeRelease, style: { padding: '16px 12px', color: '#64748b', fontSize: '13px' } }),
                 $({
                     tag: 'td',
                     style: { padding: '16px 12px', textAlign: 'center' },
@@ -112,7 +112,7 @@ export const CertificationResearch = () => {
                             style: {
                                 backgroundColor: 'transparent',
                                 border: 'none',
-                                color: '#aaa',
+                                color: '#475569',
                                 cursor: 'pointer',
                                 padding: '8px',
                                 transition: 'all 0.2s ease',
@@ -149,7 +149,7 @@ export const CertificationResearch = () => {
                             style: {
                                 backgroundColor: 'transparent',
                                 border: 'none',
-                                color: '#aaa',
+                                color: '#475569',
                                 cursor: 'pointer',
                                 padding: '8px',
                                 transition: 'all 0.2s ease',
@@ -165,7 +165,7 @@ export const CertificationResearch = () => {
                                 att: { className: 'fa-brands fa-google-drive' },
                                 style: {
                                     fontSize: '18px',
-                                    color: '#4caf50'
+                                    color: '#15803d'
                                 }
                             })],
                             event: {
@@ -178,7 +178,7 @@ export const CertificationResearch = () => {
             ],
             event: {
                 type: 'mouseenter',
-                method: (e) => e.currentTarget.style.backgroundColor = '#333'
+                method: (e) => e.currentTarget.style.backgroundColor = '#f1f5f9'
             },
             event2: {
                 type: 'mouseleave',
@@ -199,8 +199,8 @@ export const CertificationResearch = () => {
                         tableBody.appendChild(createLogRow(log));
                     });
                 } else {
-                    tableBody.innerHTML = `<tr><td colspan="6" style="padding: 100px; text-align: center; color: #666; font-size: 16px;">
-                        <div style="font-size: 40px; margin-bottom: 20px; color: #333;"><i class="fa-solid fa-certificate"></i></div>
+                    tableBody.innerHTML = `<tr><td colspan="6" style="padding: 100px; text-align: center; color: #64748b; font-size: 16px;">
+                        <div style="font-size: 40px; margin-bottom: 20px; color: #f1f5f9;"><i class="fa-solid fa-certificate"></i></div>
                         No Certification Records Found<br>
                         <small style="font-size: 12px; margin-top: 10px; display: block;">Generate certificates to see them in the log</small>
                     </td></tr>`;
@@ -291,8 +291,8 @@ export const CertificationResearch = () => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '16px 24px',
-                backgroundColor: '#2a2a2a',
-                borderBottom: '1px solid #444',
+                backgroundColor: '#ffffff',
+                borderBottom: '1px solid #e2e8f0',
                 flexWrap: 'wrap',
                 gap: '15px'
             },
@@ -308,14 +308,14 @@ export const CertificationResearch = () => {
                         $({
                             tag: 'span',
                             att: { className: 'fa-solid fa-certificate' },
-                            style: { color: 'deepskyblue', fontSize: '22px' }
+                            style: { color: '#1d4ed8', fontSize: '22px' }
                         }),
                         $({
                             tag: 'h2',
                             text: 'Research Certification Log',
                             style: {
-                                color: '#fff',
-                                fontFamily: 'Segoe UI, sans-serif',
+                                color: '#0f172a',
+                                fontFamily: 'Inter, Segoe UI, sans-serif',
                                 fontSize: '22px',
                                 fontWeight: '600',
                                 margin: '0'
@@ -325,13 +325,13 @@ export const CertificationResearch = () => {
                             tag: 'span',
                             att: { className: 'record-count' },
                             style: {
-                                backgroundColor: '#333',
-                                color: '#aaa',
+                                backgroundColor: '#f1f5f9',
+                                color: '#475569',
                                 padding: '4px 12px',
                                 borderRadius: '20px',
                                 fontSize: '13px',
                                 fontFamily: 'monospace',
-                                border: '1px solid #444'
+                                border: '1px solid #e2e8f0'
                             },
                             text: '0 records'
                         })
@@ -359,7 +359,7 @@ export const CertificationResearch = () => {
                                     style: {
                                         position: 'absolute',
                                         left: '14px',
-                                        color: '#666',
+                                        color: '#64748b',
                                         fontSize: '14px',
                                         zIndex: '1'
                                     }
@@ -372,11 +372,11 @@ export const CertificationResearch = () => {
                                         className: 'cert-search-input'
                                     },
                                     style: {
-                                        backgroundColor: '#333',
-                                        border: '1px solid #444',
+                                        backgroundColor: '#f1f5f9',
+                                        border: '1px solid #e2e8f0',
                                         borderRadius: '30px',
                                         padding: '10px 16px 10px 42px',
-                                        color: '#fff',
+                                        color: '#0f172a',
                                         fontSize: '14px',
                                         width: '250px',
                                         outline: 'none',
@@ -395,7 +395,7 @@ export const CertificationResearch = () => {
                         $({
                             tag: 'button',
                             style: {
-                                backgroundColor: 'deepskyblue',
+                                backgroundColor: '#1d4ed8',
                                 border: 'none',
                                 borderRadius: '30px',
                                 padding: '10px 24px',
@@ -407,7 +407,7 @@ export const CertificationResearch = () => {
                                 alignItems: 'center',
                                 gap: '8px',
                                 transition: 'all 0.3s ease',
-                                boxShadow: '0 4px 12px rgba(0, 191, 255, 0.3)'
+                                boxShadow: '0 4px 12px rgba(29, 78, 216, 0.3)'
                             },
                             child: [
                                 $({
@@ -437,28 +437,28 @@ export const CertificationResearch = () => {
                 label: 'Total Certificates',
                 value: statsData.total,
                 icon: 'fa-certificate',
-                color: 'deepskyblue',
+                color: '#1d4ed8',
                 subtext: 'All time'
             },
             {
                 label: 'This Month',
                 value: statsData.thisMonth,
                 icon: 'fa-calendar-alt',
-                color: '#4caf50',
+                color: '#15803d',
                 subtext: new Date().toLocaleString('default', { month: 'short', year: 'numeric' })
             },
             {
                 label: 'This Year',
                 value: statsData.thisYear,
                 icon: 'fa-calendar-check',
-                color: '#ff9800',
+                color: '#a16207',
                 subtext: new Date().getFullYear().toString()
             },
             {
                 label: 'Unique Faculty',
                 value: statsData.uniqueFaculty,
                 icon: 'fa-users',
-                color: '#e91e63',
+                color: '#be185d',
                 subtext: 'Recipients'
             }
         ];
@@ -468,7 +468,7 @@ export const CertificationResearch = () => {
                 tag: 'div',
                 att: { className: 'stat-card' },
                 style: {
-                    backgroundColor: '#2d2d2d',
+                    backgroundColor: '#f8fafc',
                     borderRadius: '16px',
                     padding: '18px 22px',
                     display: 'flex',
@@ -476,7 +476,7 @@ export const CertificationResearch = () => {
                     gap: '16px',
                     flex: '1',
                     minWidth: '180px',
-                    border: '1px solid #444',
+                    border: '1px solid #e2e8f0',
                     transition: 'all 0.3s ease',
                     position: 'relative',
                     overflow: 'hidden'
@@ -541,7 +541,7 @@ export const CertificationResearch = () => {
                                         style: {
                                             fontSize: '30px',
                                             fontWeight: '700',
-                                            color: '#fff',
+                                            color: '#0f172a',
                                             lineHeight: '1.2',
                                             letterSpacing: '-1px'
                                         }
@@ -552,7 +552,7 @@ export const CertificationResearch = () => {
                                         text: stat.subtext,
                                         style: {
                                             fontSize: '11px',
-                                            color: '#666',
+                                            color: '#64748b',
                                             textTransform: 'uppercase',
                                             letterSpacing: '0.5px'
                                         }
@@ -564,7 +564,7 @@ export const CertificationResearch = () => {
                                 text: stat.label,
                                 style: {
                                     fontSize: '13px',
-                                    color: '#aaa',
+                                    color: '#475569',
                                     fontWeight: '500'
                                 }
                             })
@@ -581,8 +581,8 @@ export const CertificationResearch = () => {
                 gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
                 gap: '16px',
                 padding: '20px 24px',
-                backgroundColor: '#2a2a2a',
-                borderBottom: '1px solid #444'
+                backgroundColor: '#ffffff',
+                borderBottom: '1px solid #e2e8f0'
             },
             child: statCards
         });
@@ -598,15 +598,15 @@ export const CertificationResearch = () => {
                     textAlign: 'left',
                     fontSize: '12px',
                     fontWeight: '600',
-                    color: '#aaa',
-                    backgroundColor: '#2d2d2d',
-                    borderBottom: '2px solid #444',
+                    color: '#475569',
+                    backgroundColor: '#f8fafc',
+                    borderBottom: '2px solid #e2e8f0',
                     whiteSpace: 'nowrap',
                     minWidth: col.width,
                     position: 'sticky',
                     top: '0',
                     zIndex: '10',
-                    fontFamily: 'Segoe UI, sans-serif',
+                    fontFamily: 'Inter, Segoe UI, sans-serif',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px'
                 },
@@ -627,7 +627,7 @@ export const CertificationResearch = () => {
                             $({
                                 tag: 'span',
                                 att: { className: 'fa-solid fa-sort' },
-                                style: { fontSize: '10px', color: '#555' }
+                                style: { fontSize: '10px', color: '#64748b' }
                             })
                         ]
                     })
@@ -652,9 +652,10 @@ export const CertificationResearch = () => {
             tag: 'div',
             style: {
                 width: '100%',
-                height: 'calc(100% - 180px)',
+                flex: '1 1 auto',
+                minHeight: '0',
                 overflow: 'auto',
-                backgroundColor: '#2a2a2a',
+                backgroundColor: '#ffffff',
                 position: 'relative'
             },
             child: [
@@ -680,14 +681,17 @@ export const CertificationResearch = () => {
 
     return $({
         tag: 'div',
+        att: { className: 'certification-page' },
         style: {
             width: '100%',
             height: '100%',
-            backgroundColor: '#2a2a2a',
+            color: '#0f172a',
+            colorScheme: 'light',
+            backgroundColor: '#ffffff',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            fontFamily: 'Segoe UI, sans-serif',
+            fontFamily: 'Inter, Segoe UI, sans-serif',
             position: 'relative'
         },
         externalStyle: '/client/component/rdeStaff/style/certificationResearch.css',

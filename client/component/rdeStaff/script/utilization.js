@@ -169,7 +169,7 @@ export const Utilization = () => {
         const labelStyle = {
             display: 'block',
             marginBottom: '8px',
-            color: '#aaa',
+            color: '#475569',
             fontSize: '13px',
             fontWeight: '500'
         };
@@ -177,10 +177,10 @@ export const Utilization = () => {
         const inputBaseStyle = {
             width: '100%',
             padding: '12px',
-            backgroundColor: '#333',
-            border: '1px solid #444',
+            backgroundColor: '#f1f5f9',
+            border: '1px solid #cbd5e1',
             borderRadius: '8px',
-            color: '#fff',
+            color: '#0f172a',
             fontSize: '14px',
             outline: 'none',
             boxSizing: 'border-box',
@@ -198,7 +198,7 @@ export const Utilization = () => {
 
         // Add asterisk if required
         if (column.required) {
-            label.appendChild($({ tag: 'span', text: ' *', style: { color: 'deepskyblue', marginLeft: '4px' } }));
+            label.appendChild($({ tag: 'span', text: ' *', style: { color: '#1d4ed8', marginLeft: '4px' } }));
         }
 
         // Special handling for research title search
@@ -210,8 +210,8 @@ export const Utilization = () => {
                     top: '100%',
                     left: '0',
                     width: '100%',
-                    backgroundColor: '#333',
-                    border: '1px solid #444',
+                    backgroundColor: '#f1f5f9',
+                    border: '1px solid #cbd5e1',
                     borderRadius: '8px',
                     maxHeight: '200px',
                     overflowY: 'auto',
@@ -235,7 +235,7 @@ export const Utilization = () => {
                 style: inputBaseStyle
             });
 
-            searchInput.addEventListener('focus', () => { searchInput.style.borderColor = 'deepskyblue'; });
+            searchInput.addEventListener('focus', () => { searchInput.style.borderColor = '#1d4ed8'; });
             searchInput.addEventListener('input', (e) => {
                 const term = e.target.value.trim();
                 if (term.length < 2) {
@@ -260,19 +260,19 @@ export const Utilization = () => {
                                         style: {
                                             padding: '12px 16px',
                                             cursor: 'pointer',
-                                            borderBottom: '1px solid #3a3a3a',
+                                            borderBottom: '1px solid #e2e8f0',
                                             fontSize: '13px',
-                                            color: '#ddd',
+                                            color: '#1e293b',
                                             transition: 'background 0.2s',
                                             zIndex: '9999'
                                         },
                                         child: [
                                             $({ tag: 'div', text: res.title, style: { fontWeight: '600', marginBottom: '4px' } }),
-                                            $({ tag: 'div', text: res.author, style: { fontSize: '11px', color: '#888' } })
+                                            $({ tag: 'div', text: res.author, style: { fontSize: '11px', color: '#64748b' } })
                                         ]
                                     });
 
-                                    item.addEventListener('mouseenter', () => { item.style.backgroundColor = '#444'; });
+                                    item.addEventListener('mouseenter', () => { item.style.backgroundColor = '#cbd5e1'; });
                                     item.addEventListener('mouseleave', () => { item.style.backgroundColor = 'transparent'; });
                                     item.addEventListener('click', () => {
                                         searchInput.value = res.title;
@@ -280,7 +280,7 @@ export const Utilization = () => {
                                         selectedEndorsementId = res.endorsement_id;
                                         selectedResearchTitle = res.title;
                                         resultsDropdown.style.display = 'none';
-                                        searchInput.style.borderColor = '#4caf50';
+                                        searchInput.style.borderColor = '#15803d';
                                     });
                                     resultsDropdown.appendChild(item);
                                 });
@@ -330,8 +330,8 @@ export const Utilization = () => {
                     style: { ...inputBaseStyle, flex: '1' }
                 });
 
-                input.addEventListener('focus', () => { input.style.borderColor = 'deepskyblue'; });
-                input.addEventListener('blur', () => { input.style.borderColor = '#444'; });
+                input.addEventListener('focus', () => { input.style.borderColor = '#1d4ed8'; });
+                input.addEventListener('blur', () => { input.style.borderColor = '#cbd5e1'; });
 
                 const removeBtn = $({
                     tag: 'button',
@@ -350,7 +350,7 @@ export const Utilization = () => {
                         removeBtn.closest('.link-input-row').querySelector('input').value = '';
                     }
                 });
-                removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#ff4d4d'; });
+                removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#b91c1c'; });
                 removeBtn.addEventListener('mouseleave', () => { removeBtn.style.color = '#666'; });
 
                 return $({
@@ -366,7 +366,7 @@ export const Utilization = () => {
                 style: {
                     alignSelf: 'flex-start', backgroundColor: 'transparent',
                     border: '1px dashed #555', borderRadius: '8px',
-                    color: '#888', padding: '8px 16px', fontSize: '12px',
+                    color: '#64748b', padding: '8px 16px', fontSize: '12px',
                     cursor: 'pointer', marginTop: '4px',
                     display: 'flex', alignItems: 'center', gap: '6px',
                     transition: 'all 0.2s ease'
@@ -378,13 +378,13 @@ export const Utilization = () => {
             });
             addLinkBtn.addEventListener('click', () => { linksContainer.appendChild(createLinkInputRow()); });
             addLinkBtn.addEventListener('mouseenter', () => {
-                addLinkBtn.style.borderColor = 'deepskyblue';
-                addLinkBtn.style.color = 'deepskyblue';
+                addLinkBtn.style.borderColor = '#1d4ed8';
+                addLinkBtn.style.color = '#1d4ed8';
                 addLinkBtn.style.backgroundColor = 'rgba(0,191,255,0.05)';
             });
             addLinkBtn.addEventListener('mouseleave', () => {
                 addLinkBtn.style.borderColor = '#555';
-                addLinkBtn.style.color = '#888';
+                addLinkBtn.style.color = '#64748b';
                 addLinkBtn.style.backgroundColor = 'transparent';
             });
 
@@ -434,11 +434,11 @@ export const Utilization = () => {
                             borderRadius: '8px', border: '1px solid rgba(76, 175, 80, 0.2)'
                         },
                         child: [
-                            $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#ff9800', fontSize: '16px' } }),
+                            $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#a16207', fontSize: '16px' } }),
                             $({
                                 tag: 'div', style: { flex: '1', overflow: 'hidden' },
                                 child: [
-                                    $({ tag: 'div', text: fileMeta.original_name || fileMeta.file_name, style: { color: '#ddd', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
+                                    $({ tag: 'div', text: fileMeta.original_name || fileMeta.file_name, style: { color: '#1e293b', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
                                     $({ tag: 'div', text: 'Existing Document (Stored in Cloud)', style: { color: '#666', fontSize: '10px', marginTop: '2px' } })
                                 ]
                             })
@@ -459,7 +459,7 @@ export const Utilization = () => {
                         keptFiles.splice(idx, 1);
                         updateFileListUI();
                     });
-                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#ff4d4d'; });
+                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#b91c1c'; });
                     removeBtn.addEventListener('mouseleave', () => { removeBtn.style.color = '#666'; });
                     row.appendChild(removeBtn);
 
@@ -477,12 +477,12 @@ export const Utilization = () => {
                             borderRadius: '8px', border: '1px solid rgba(255, 152, 0, 0.2)'
                         },
                         child: [
-                            $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#ff9800', fontSize: '16px' } }),
+                            $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#a16207', fontSize: '16px' } }),
                             $({
                                 tag: 'div', style: { flex: '1', overflow: 'hidden' },
                                 child: [
-                                    $({ tag: 'div', text: file.name, style: { color: '#ddd', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
-                                    $({ tag: 'div', text: `${(file.size / 1024).toFixed(1)} KB - New Upload`, style: { color: '#888', fontSize: '11px', marginTop: '2px' } })
+                                    $({ tag: 'div', text: file.name, style: { color: '#1e293b', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
+                                    $({ tag: 'div', text: `${(file.size / 1024).toFixed(1)} KB - New Upload`, style: { color: '#64748b', fontSize: '11px', marginTop: '2px' } })
                                 ]
                             })
                         ]
@@ -500,7 +500,7 @@ export const Utilization = () => {
                         fileList.splice(idx, 1);
                         updateFileListUI();
                     });
-                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#ff4d4d'; });
+                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#b91c1c'; });
                     removeBtn.addEventListener('mouseleave', () => { removeBtn.style.color = '#666'; });
                     row.appendChild(removeBtn);
 
@@ -525,14 +525,14 @@ export const Utilization = () => {
                 tag: 'div',
                 att: { id: 'moa-docs-drop-zone' },
                 style: {
-                    border: '2px dashed #444', borderRadius: '12px',
+                    border: '2px dashed #cbd5e1', borderRadius: '12px',
                     padding: '30px 20px', textAlign: 'center',
                     cursor: 'pointer', transition: 'all 0.3s ease',
-                    backgroundColor: '#2d2d2d', position: 'relative', zIndex: '1'
+                    backgroundColor: '#f8fafc', position: 'relative', zIndex: '1'
                 },
                 child: [
-                    $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { fontSize: '32px', color: '#ff9800', marginBottom: '10px', display: 'block' } }),
-                    $({ tag: 'div', text: initialValue ? 'Click or drag PDF files to add/replace MOA/MOU/TOR documents' : 'Click or drag PDF files here', style: { color: '#888', fontSize: '14px', marginBottom: '4px' } }),
+                    $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { fontSize: '32px', color: '#a16207', marginBottom: '10px', display: 'block' } }),
+                    $({ tag: 'div', text: initialValue ? 'Click or drag PDF files to add/replace MOA/MOU/TOR documents' : 'Click or drag PDF files here', style: { color: '#64748b', fontSize: '14px', marginBottom: '4px' } }),
                     $({ tag: 'div', text: 'Upload MOA, MOU, TOR documents', style: { color: '#555', fontSize: '12px' } })
                 ]
             });
@@ -540,17 +540,17 @@ export const Utilization = () => {
             dropZone.addEventListener('click', () => hiddenInput.click());
             dropZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                dropZone.style.borderColor = '#ff9800';
+                dropZone.style.borderColor = '#a16207';
                 dropZone.style.backgroundColor = 'rgba(255, 152, 0, 0.05)';
             });
             dropZone.addEventListener('dragleave', () => {
-                dropZone.style.borderColor = '#444';
-                dropZone.style.backgroundColor = '#2d2d2d';
+                dropZone.style.borderColor = '#cbd5e1';
+                dropZone.style.backgroundColor = '#f8fafc';
             });
             dropZone.addEventListener('drop', (e) => {
                 e.preventDefault();
-                dropZone.style.borderColor = '#444';
-                dropZone.style.backgroundColor = '#2d2d2d';
+                dropZone.style.borderColor = '#cbd5e1';
+                dropZone.style.backgroundColor = '#f8fafc';
                 Array.from(e.dataTransfer.files).forEach(f => {
                     if (f.type === 'application/pdf') fileList.push(f);
                 });
@@ -598,11 +598,11 @@ export const Utilization = () => {
                             borderRadius: '8px', border: '1px solid rgba(76, 175, 80, 0.2)'
                         },
                         child: [
-                            $({ tag: 'span', att: { className: 'fa-solid fa-cloud' }, style: { color: '#4caf50', fontSize: '16px' } }),
+                            $({ tag: 'span', att: { className: 'fa-solid fa-cloud' }, style: { color: '#15803d', fontSize: '16px' } }),
                             $({
                                 tag: 'div', style: { flex: '1', overflow: 'hidden' },
                                 child: [
-                                    $({ tag: 'div', text: fileMeta.original_name || fileMeta.file_name, style: { color: '#ddd', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
+                                    $({ tag: 'div', text: fileMeta.original_name || fileMeta.file_name, style: { color: '#1e293b', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
                                     $({ tag: 'div', text: 'Existing Document (Stored in Cloud)', style: { color: '#666', fontSize: '10px', marginTop: '2px' } })
                                 ]
                             })
@@ -623,7 +623,7 @@ export const Utilization = () => {
                         keptFiles.splice(idx, 1);
                         updateFileListUI();
                     });
-                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#ff4d4d'; });
+                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#b91c1c'; });
                     removeBtn.addEventListener('mouseleave', () => { removeBtn.style.color = '#666'; });
                     row.appendChild(removeBtn);
 
@@ -645,8 +645,8 @@ export const Utilization = () => {
                             $({
                                 tag: 'div', style: { flex: '1', overflow: 'hidden' },
                                 child: [
-                                    $({ tag: 'div', text: file.name, style: { color: '#ddd', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
-                                    $({ tag: 'div', text: `${(file.size / 1024).toFixed(1)} KB - New Upload`, style: { color: '#888', fontSize: '11px', marginTop: '2px' } })
+                                    $({ tag: 'div', text: file.name, style: { color: '#1e293b', fontSize: '13px', textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' } }),
+                                    $({ tag: 'div', text: `${(file.size / 1024).toFixed(1)} KB - New Upload`, style: { color: '#64748b', fontSize: '11px', marginTop: '2px' } })
                                 ]
                             })
                         ]
@@ -664,7 +664,7 @@ export const Utilization = () => {
                         fileList.splice(idx, 1);
                         updateFileListUI();
                     });
-                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#ff4d4d'; });
+                    removeBtn.addEventListener('mouseenter', () => { removeBtn.style.color = '#b91c1c'; });
                     removeBtn.addEventListener('mouseleave', () => { removeBtn.style.color = '#666'; });
                     row.appendChild(removeBtn);
 
@@ -689,14 +689,14 @@ export const Utilization = () => {
                 tag: 'div',
                 att: { id: 'support-docs-drop-zone' },
                 style: {
-                    border: '2px dashed #444', borderRadius: '12px',
+                    border: '2px dashed #cbd5e1', borderRadius: '12px',
                     padding: '30px 20px', textAlign: 'center',
                     cursor: 'pointer', transition: 'all 0.3s ease',
-                    backgroundColor: '#2d2d2d', position: 'relative', zIndex: '1'
+                    backgroundColor: '#f8fafc', position: 'relative', zIndex: '1'
                 },
                 child: [
                     $({ tag: 'span', att: { className: 'fa-solid fa-cloud-arrow-up' }, style: { fontSize: '32px', color: '#555', marginBottom: '10px', display: 'block' } }),
-                    $({ tag: 'div', text: initialValue ? 'Click or drag PDF files to add/replace support documents' : 'Click or drag PDF files here', style: { color: '#888', fontSize: '14px', marginBottom: '4px' } }),
+                    $({ tag: 'div', text: initialValue ? 'Click or drag PDF files to add/replace support documents' : 'Click or drag PDF files here', style: { color: '#64748b', fontSize: '14px', marginBottom: '4px' } }),
                     $({ tag: 'div', text: 'You can upload multiple documents', style: { color: '#555', fontSize: '12px' } })
                 ]
             });
@@ -704,17 +704,17 @@ export const Utilization = () => {
             dropZone.addEventListener('click', () => hiddenInput.click());
             dropZone.addEventListener('dragover', (e) => {
                 e.preventDefault();
-                dropZone.style.borderColor = 'deepskyblue';
+                dropZone.style.borderColor = '#1d4ed8';
                 dropZone.style.backgroundColor = 'rgba(0,191,255,0.05)';
             });
             dropZone.addEventListener('dragleave', () => {
-                dropZone.style.borderColor = '#444';
-                dropZone.style.backgroundColor = '#2d2d2d';
+                dropZone.style.borderColor = '#cbd5e1';
+                dropZone.style.backgroundColor = '#f8fafc';
             });
             dropZone.addEventListener('drop', (e) => {
                 e.preventDefault();
-                dropZone.style.borderColor = '#444';
-                dropZone.style.backgroundColor = '#2d2d2d';
+                dropZone.style.borderColor = '#cbd5e1';
+                dropZone.style.backgroundColor = '#f8fafc';
                 Array.from(e.dataTransfer.files).forEach(f => {
                     if (f.type === 'application/pdf') fileList.push(f);
                 });
@@ -740,7 +740,7 @@ export const Utilization = () => {
             const select = $({
                 tag: 'select',
                 att: { id: fieldId, required: !!column.required },
-                style: { ...inputBaseStyle, appearance: 'none', backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' },
+                style: { ...inputBaseStyle, appearance: 'none', backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%23475569\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")', backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center', backgroundSize: '16px' },
                 child: [
                     $({ tag: 'option', att: { value: '' }, text: `Select ${column.header}...`, disabled: true, selected: !initialValue }),
                     ...(column.options || []).map(opt => $({
@@ -751,8 +751,8 @@ export const Utilization = () => {
                 ]
             });
 
-            select.addEventListener('focus', () => { select.style.borderColor = 'deepskyblue'; });
-            select.addEventListener('blur', () => { select.style.borderColor = '#444'; });
+            select.addEventListener('focus', () => { select.style.borderColor = '#1d4ed8'; });
+            select.addEventListener('blur', () => { select.style.borderColor = '#cbd5e1'; });
 
             return $({
                 tag: 'div',
@@ -774,8 +774,8 @@ export const Utilization = () => {
         });
 
         // Add event listeners directly as lib.js only supports one 'event' object
-        input.addEventListener('focus', () => { input.style.borderColor = 'deepskyblue'; });
-        input.addEventListener('blur', () => { input.style.borderColor = '#444'; });
+        input.addEventListener('focus', () => { input.style.borderColor = '#1d4ed8'; });
+        input.addEventListener('blur', () => { input.style.borderColor = '#cbd5e1'; });
 
         return $({
             tag: 'div',
@@ -888,7 +888,7 @@ export const Utilization = () => {
             tag: 'div',
             style: {
                 padding: '24px',
-                borderBottom: '1px solid #3a3a3a',
+                borderBottom: '1px solid #e2e8f0',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center'
@@ -901,12 +901,12 @@ export const Utilization = () => {
                         $({
                             tag: 'span',
                             att: { className: 'fa-solid fa-circle-plus' },
-                            style: { color: isEdit ? '#f39c12' : 'deepskyblue', fontSize: '24px' }
+                            style: { color: isEdit ? '#a16207' : '#1d4ed8', fontSize: '24px' }
                         }),
                         $({
                             tag: 'h2',
                             text: isEdit ? 'Edit Utilization Program' : 'Add Utilization Program',
-                            style: { color: '#fff', margin: '0', fontSize: '20px', fontWeight: '600' }
+                            style: { color: '#0f172a', margin: '0', fontSize: '20px', fontWeight: '600' }
                         })
                     ]
                 }),
@@ -928,8 +928,8 @@ export const Utilization = () => {
             style: {
                 padding: '10px 24px',
                 backgroundColor: 'transparent',
-                border: '1px solid #444',
-                color: '#aaa',
+                border: '1px solid #cbd5e1',
+                color: '#475569',
                 borderRadius: '30px',
                 cursor: 'pointer',
                 fontSize: '14px',
@@ -943,7 +943,7 @@ export const Utilization = () => {
             text: isEdit ? 'Update Program' : 'Save Program',
             style: {
                 padding: '10px 32px',
-                backgroundColor: isEdit ? '#f39c12' : 'deepskyblue',
+                backgroundColor: isEdit ? '#a16207' : '#1d4ed8',
                 border: 'none',
                 color: '#fff',
                 borderRadius: '30px',
@@ -965,7 +965,7 @@ export const Utilization = () => {
                     if (!currentUtilType) {
                         hasError = true;
                         if (utilizationTypeSelect) {
-                            utilizationTypeSelect.style.borderColor = '#ff4d4d';
+                            utilizationTypeSelect.style.borderColor = '#b91c1c';
                             utilizationTypeSelect.style.animation = 'shake 0.5s';
                             setTimeout(() => {
                                 utilizationTypeSelect.style.animation = '';
@@ -999,7 +999,7 @@ export const Utilization = () => {
                             if (!selectedResearchId) {
                                 const researchInput = document.getElementById('field-researchTitle');
                                 if (researchInput) {
-                                    researchInput.style.borderColor = '#ff4d4d';
+                                    researchInput.style.borderColor = '#b91c1c';
                                     researchInput.style.animation = 'shake 0.5s';
                                     setTimeout(() => {
                                         researchInput.style.animation = '';
@@ -1016,7 +1016,7 @@ export const Utilization = () => {
                             formData[field.field] = input.value;
 
                             if (field.required && !input.value.trim()) {
-                                input.style.borderColor = '#ff4d4d';
+                                input.style.borderColor = '#b91c1c';
                                 input.style.animation = 'shake 0.5s';
                                 setTimeout(() => {
                                     input.style.animation = '';
@@ -1034,7 +1034,7 @@ export const Utilization = () => {
                                 position: 'fixed',
                                 top: '20px',
                                 right: '20px',
-                                backgroundColor: '#ff4d4d',
+                                backgroundColor: '#b91c1c',
                                 color: '#fff',
                                 padding: '12px 24px',
                                 borderRadius: '8px',
@@ -1132,7 +1132,7 @@ export const Utilization = () => {
                                         position: 'fixed',
                                         top: '20px',
                                         right: '20px',
-                                        backgroundColor: '#4caf50',
+                                        backgroundColor: '#15803d',
                                         color: '#fff',
                                         padding: '12px 24px',
                                         borderRadius: '8px',
@@ -1180,11 +1180,11 @@ export const Utilization = () => {
             tag: 'div',
             style: {
                 padding: '20px 24px',
-                borderTop: '1px solid #3a3a3a',
+                borderTop: '1px solid #e2e8f0',
                 display: 'flex',
                 justifyContent: 'flex-end',
                 gap: '12px',
-                backgroundColor: '#252525'
+                backgroundColor: '#f8fafc'
             },
             child: [cancelBtn, saveBtn]
         });
@@ -1192,7 +1192,7 @@ export const Utilization = () => {
         const modalContent = $({
             tag: 'div',
             style: {
-                backgroundColor: '#2a2a2a',
+                backgroundColor: '#ffffff',
                 width: '90%',
                 maxWidth: '500px',
                 borderRadius: '24px',
@@ -1200,7 +1200,7 @@ export const Utilization = () => {
                 flexDirection: 'column',
                 boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
                 overflow: 'hidden',
-                border: '1px solid #3a3a3a',
+                border: '1px solid #e2e8f0',
                 position: 'relative',
                 zIndex: '1'
             },
@@ -1213,7 +1213,7 @@ export const Utilization = () => {
                         maxHeight: '60vh',
                         overflowY: 'auto',
                         scrollbarWidth: 'thin',
-                        scrollbarColor: '#444 #2a2a2a',
+                        scrollbarColor: '#cbd5e1 #ffffff',
                         position: 'relative',
                         zIndex: '1'
                     },
@@ -1317,8 +1317,8 @@ export const Utilization = () => {
                                     justifyContent: 'center',
                                     height: '450px',
                                     width: '100%',
-                                    color: '#888',
-                                    fontFamily: 'Segoe UI, sans-serif',
+                                    color: '#64748b',
+                                    fontFamily: 'Inter, Segoe UI, sans-serif',
                                     textAlign: 'center'
                                 },
                                 child: [
@@ -1336,7 +1336,7 @@ export const Utilization = () => {
                                                 att: { className: 'fa-solid fa-hand-holding-heart' },
                                                 style: {
                                                     fontSize: '100px',
-                                                    color: 'deepskyblue',
+                                                    color: '#1d4ed8',
                                                     opacity: 0.2,
                                                     position: 'absolute',
                                                     left: '0',
@@ -1349,7 +1349,7 @@ export const Utilization = () => {
                                                 att: { className: 'fa-solid fa-people-arrows' },
                                                 style: {
                                                     fontSize: '90px',
-                                                    color: '#4caf50',
+                                                    color: '#15803d',
                                                     opacity: 0.2,
                                                     position: 'absolute',
                                                     right: '0',
@@ -1362,7 +1362,7 @@ export const Utilization = () => {
                                                 att: { className: 'fa-solid fa-seedling' },
                                                 style: {
                                                     fontSize: '70px',
-                                                    color: '#ff9800',
+                                                    color: '#a16207',
                                                     opacity: 0.25,
                                                     position: 'absolute',
                                                     left: '20px',
@@ -1397,14 +1397,14 @@ export const Utilization = () => {
                                                     display: 'flex',
                                                     alignItems: 'center',
                                                     justifyContent: 'center',
-                                                    border: '2px dashed deepskyblue',
+                                                    border: '2px dashed #1d4ed8',
                                                     animation: 'pulse 2s infinite'
                                                 },
                                                 child: [
                                                     $({
                                                         tag: 'span',
                                                         att: { className: 'fa-solid fa-chart-line' },
-                                                        style: { fontSize: '30px', color: 'deepskyblue' }
+                                                        style: { fontSize: '30px', color: '#1d4ed8' }
                                                     })
                                                 ]
                                             })
@@ -1417,7 +1417,7 @@ export const Utilization = () => {
                                             fontSize: '26px',
                                             marginBottom: '12px',
                                             fontWeight: '600',
-                                            color: '#fff',
+                                            color: '#0f172a',
                                             letterSpacing: '-0.5px'
                                         }
                                     }),
@@ -1467,8 +1467,8 @@ export const Utilization = () => {
                 justifyContent: 'space-between',
                 alignItems: 'center',
                 padding: '16px 24px',
-                backgroundColor: '#2a2a2a',
-                borderBottom: '1px solid #444',
+                backgroundColor: '#ffffff',
+                borderBottom: '1px solid #cbd5e1',
                 flexWrap: 'wrap',
                 gap: '15px'
             },
@@ -1493,14 +1493,14 @@ export const Utilization = () => {
                                 $({
                                     tag: 'span',
                                     att: { className: 'fa-solid fa-hands-helping' },
-                                    style: { color: 'deepskyblue', fontSize: '24px' }
+                                    style: { color: '#1d4ed8', fontSize: '24px' }
                                 }),
                                 $({
                                     tag: 'h2',
                                     text: 'Utilization & Extension',
                                     style: {
-                                        color: '#fff',
-                                        fontFamily: 'Segoe UI, sans-serif',
+                                        color: '#0f172a',
+                                        fontFamily: 'Inter, Segoe UI, sans-serif',
                                         fontSize: '24px',
                                         fontWeight: '600',
                                         margin: '0',
@@ -1511,13 +1511,13 @@ export const Utilization = () => {
                                     tag: 'span',
                                     att: { className: 'record-count' },
                                     style: {
-                                        backgroundColor: '#333',
-                                        color: '#aaa',
+                                        backgroundColor: '#f1f5f9',
+                                        color: '#475569',
                                         padding: '4px 12px',
                                         borderRadius: '20px',
                                         fontSize: '13px',
                                         fontFamily: 'monospace',
-                                        border: '1px solid #444'
+                                        border: '1px solid #cbd5e1'
                                     },
                                     text: '0 programs'
                                 })
@@ -1561,11 +1561,11 @@ export const Utilization = () => {
                                         className: 'utilization-search-input'
                                     },
                                     style: {
-                                        backgroundColor: '#333',
-                                        border: '1px solid #444',
+                                        backgroundColor: '#f1f5f9',
+                                        border: '1px solid #cbd5e1',
                                         borderRadius: '30px',
                                         padding: '10px 16px 10px 42px',
-                                        color: '#fff',
+                                        color: '#0f172a',
                                         fontSize: '14px',
                                         width: '260px',
                                         outline: 'none',
@@ -1587,7 +1587,7 @@ export const Utilization = () => {
                             tag: 'button',
                             att: { className: 'add-program-btn' },
                             style: {
-                                backgroundColor: 'deepskyblue',
+                                backgroundColor: '#1d4ed8',
                                 border: 'none',
                                 borderRadius: '30px',
                                 padding: '10px 20px',
@@ -1633,16 +1633,16 @@ export const Utilization = () => {
                     textAlign: 'left',
                     fontSize: '12px',
                     fontWeight: '600',
-                    color: '#aaa',
-                    backgroundColor: '#2d2d2d',
-                    borderBottom: '2px solid #444',
+                    color: '#475569',
+                    backgroundColor: '#f8fafc',
+                    borderBottom: '2px solid #cbd5e1',
                     whiteSpace: 'normal',
                     width: col.width,
                     minWidth: col.width,
                     position: 'sticky',
                     top: '0',
                     zIndex: '10',
-                    fontFamily: 'Segoe UI, sans-serif',
+                    fontFamily: 'Inter, Segoe UI, sans-serif',
                     textTransform: 'uppercase',
                     letterSpacing: '0.5px',
                     verticalAlign: 'middle'
@@ -1677,7 +1677,7 @@ export const Utilization = () => {
                             type: 'mouseenter',
                             method: (e) => {
                                 const icon = e.currentTarget.querySelector('.fa-solid');
-                                if (icon) icon.style.color = 'deepskyblue';
+                                if (icon) icon.style.color = '#1d4ed8';
                             }
                         },
                         event2: {
@@ -1734,12 +1734,12 @@ export const Utilization = () => {
                         alignItems: 'center',
                         gap: '4px',
                         padding: '4px 10px',
-                        backgroundColor: '#333',
+                        backgroundColor: '#f1f5f9',
                         borderRadius: '12px',
-                        color: 'deepskyblue',
+                        color: '#1d4ed8',
                         textDecoration: 'none',
                         fontSize: '11px',
-                        border: '1px solid #444',
+                        border: '1px solid #cbd5e1',
                         transition: 'all 0.2s ease',
                         cursor: 'pointer'
                     },
@@ -1757,15 +1757,15 @@ export const Utilization = () => {
                     event: {
                         type: 'mouseenter',
                         method: (e) => {
-                            e.currentTarget.style.backgroundColor = '#404040';
-                            e.currentTarget.style.borderColor = 'deepskyblue';
+                            e.currentTarget.style.backgroundColor = '#eaf2ff';
+                            e.currentTarget.style.borderColor = '#1d4ed8';
                         }
                     },
                     event2: {
                         type: 'mouseleave',
                         method: (e) => {
-                            e.currentTarget.style.backgroundColor = '#333';
-                            e.currentTarget.style.borderColor = '#444';
+                            e.currentTarget.style.backgroundColor = '#f1f5f9';
+                            e.currentTarget.style.borderColor = '#cbd5e1';
                         }
                     }
                 });
@@ -1780,12 +1780,12 @@ export const Utilization = () => {
             let cellStyle = {
                 padding: '16px 12px',
                 fontSize: '13px',
-                color: '#ddd',
-                borderBottom: '1px solid #444',
+                color: '#1e293b',
+                borderBottom: '1px solid #cbd5e1',
                 whiteSpace: 'normal',
                 width: col.width,
                 minWidth: col.width,
-                fontFamily: 'Segoe UI, sans-serif',
+                fontFamily: 'Inter, Segoe UI, sans-serif',
                 verticalAlign: 'middle',
                 wordBreak: 'break-word'
             };
@@ -1805,7 +1805,7 @@ export const Utilization = () => {
                                 tag: 'a',
                                 att: { href: url, target: '_blank' },
                                 style: {
-                                    color: 'deepskyblue', textDecoration: 'none',
+                                    color: '#1d4ed8', textDecoration: 'none',
                                     fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px',
                                     padding: '2px 0', transition: 'color 0.2s'
                                 },
@@ -1815,7 +1815,7 @@ export const Utilization = () => {
                                 ]
                             });
                             link.addEventListener('mouseenter', () => { link.style.color = '#fff'; });
-                            link.addEventListener('mouseleave', () => { link.style.color = 'deepskyblue'; });
+                            link.addEventListener('mouseleave', () => { link.style.color = '#1d4ed8'; });
                             linksContainer.appendChild(link);
                         });
                     } else {
@@ -1851,7 +1851,7 @@ export const Utilization = () => {
                             tag: 'a',
                             att: { href: fileMeta.view_url, target: '_blank' },
                             style: {
-                                color: 'deepskyblue', textDecoration: 'none',
+                                color: '#1d4ed8', textDecoration: 'none',
                                 fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px',
                                 padding: '4px 0', transition: 'color 0.2s'
                             },
@@ -1861,7 +1861,7 @@ export const Utilization = () => {
                             ]
                         });
                         link.addEventListener('mouseenter', () => { link.style.color = '#fff'; });
-                        link.addEventListener('mouseleave', () => { link.style.color = 'deepskyblue'; });
+                        link.addEventListener('mouseleave', () => { link.style.color = '#1d4ed8'; });
                         docsContainer.appendChild(link);
                     });
                 } else if (item.supportDocs) {
@@ -1871,7 +1871,7 @@ export const Utilization = () => {
                         const link = $({
                             tag: 'a',
                             att: { href: url, target: '_blank' },
-                            style: { color: 'deepskyblue', textDecoration: 'none', fontSize: '12px' },
+                            style: { color: '#1d4ed8', textDecoration: 'none', fontSize: '12px' },
                             text: `Doc ${idx + 1}`
                         });
                         docsContainer.appendChild(link);
@@ -1905,17 +1905,17 @@ export const Utilization = () => {
                             tag: 'a',
                             att: { href: fileMeta.view_url, target: '_blank' },
                             style: {
-                                color: '#ff9800', textDecoration: 'none',
+                                color: '#a16207', textDecoration: 'none',
                                 fontSize: '12px', display: 'flex', alignItems: 'center', gap: '6px',
                                 padding: '4px 0', transition: 'color 0.2s'
                             },
                             child: [
-                                $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#ff9800', fontSize: '12px' } }),
+                                $({ tag: 'span', att: { className: 'fa-solid fa-file-contract' }, style: { color: '#a16207', fontSize: '12px' } }),
                                 $({ tag: 'span', text: fileMeta.file_name || `Document ${idx + 1}` })
                             ]
                         });
                         link.addEventListener('mouseenter', () => { link.style.color = '#fff'; });
-                        link.addEventListener('mouseleave', () => { link.style.color = '#ff9800'; });
+                        link.addEventListener('mouseleave', () => { link.style.color = '#a16207'; });
                         docsContainer.appendChild(link);
                     });
                 } else {
@@ -1930,24 +1930,24 @@ export const Utilization = () => {
             }
             if (col.field === 'programTitle') {
                 cellContent = item['programTitle'] || item['productName'] || '—';
-                cellStyle.color = cellContent === '—' ? '#666' : '#ddd';
+                cellStyle.color = cellContent === '—' ? '#666' : '#1e293b';
             }
 
             if (col.field === 'patentNo') {
                 cellContent = item['patentNo'] || '—';
-                cellStyle.color = cellContent === '—' ? '#666' : '#ddd';
+                cellStyle.color = cellContent === '—' ? '#666' : '#1e293b';
                 cellStyle.fontSize = '12px';
             }
 
             if (col.field === 'benefitingIndustry') {
                 cellContent = item['benefitingIndustry'] || '—';
-                cellStyle.color = cellContent === '—' ? '#666' : '#ddd';
+                cellStyle.color = cellContent === '—' ? '#666' : '#1e293b';
                 cellStyle.fontSize = '12px';
             }
 
             if (col.field === 'researchTitle') {
                 cellContent = item['research_title'] || '—';
-                cellStyle.color = cellContent === '—' ? '#666' : 'deepskyblue';
+                cellStyle.color = cellContent === '—' ? '#666' : '#1d4ed8';
                 cellStyle.fontSize = '12px';
             }
 
@@ -1976,7 +1976,7 @@ export const Utilization = () => {
                     style: {
                         backgroundColor: 'transparent',
                         border: 'none',
-                        color: '#f39c12',
+                        color: '#a16207',
                         cursor: 'pointer',
                         padding: '8px',
                         borderRadius: '50%',
@@ -2067,7 +2067,7 @@ export const Utilization = () => {
                         ...cellStyle,
                         textAlign: 'center',
                         verticalAlign: 'middle',
-                        borderBottom: '1px solid #444'
+                        borderBottom: '1px solid #cbd5e1'
                     },
                     child: [
                         $({
@@ -2094,7 +2094,7 @@ export const Utilization = () => {
         return $({
             tag: 'tr',
             style: {
-                backgroundColor: '#2d2d2d',
+                backgroundColor: '#f8fafc',
                 transition: 'all 0.2s ease',
                 cursor: 'pointer'
             },
@@ -2102,13 +2102,13 @@ export const Utilization = () => {
             event: {
                 type: 'mouseenter',
                 method: (e) => {
-                    e.currentTarget.style.backgroundColor = '#333';
+                    e.currentTarget.style.backgroundColor = '#f1f5f9';
                 }
             },
             event2: {
                 type: 'mouseleave',
                 method: (e) => {
-                    e.currentTarget.style.backgroundColor = '#2d2d2d';
+                    e.currentTarget.style.backgroundColor = '#f8fafc';
                 }
             }
         });
@@ -2120,9 +2120,10 @@ export const Utilization = () => {
             tag: 'div',
             style: {
                 width: '100%',
-                height: 'calc(100% - 200px)',
+                flex: '1 1 auto',
+                minHeight: '0',
                 overflow: 'auto',
-                backgroundColor: '#2a2a2a',
+                backgroundColor: '#ffffff',
                 position: 'relative'
             },
             child: [
@@ -2132,7 +2133,8 @@ export const Utilization = () => {
                         width: '100%',
                         borderCollapse: 'separate',
                         borderSpacing: '0',
-                        tableLayout: 'fixed'
+                        tableLayout: 'fixed',
+                        minWidth: '1250px'
                     },
                     child: [
                         TableHeader(),
@@ -2152,11 +2154,11 @@ export const Utilization = () => {
         style: {
             width: '100%',
             height: '100%',
-            backgroundColor: '#2a2a2a',
+            backgroundColor: '#ffffff',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
-            fontFamily: 'Segoe UI, sans-serif'
+            fontFamily: 'Inter, Segoe UI, sans-serif'
         },
         externalStyle: '/client/component/rdeStaff/style/utilization.css',
         elementHandler: getMainContainer,
@@ -2190,9 +2192,9 @@ export const formatDateRange = (startDate, endDate) => {
 
 export const getBeneficiaryColor = (type) => {
     const colors = {
-        'industry': '#4caf50',
+        'industry': '#15803d',
         'community': '#2196f3',
-        'extension': '#ff9800',
+        'extension': '#a16207',
         'academic': '#9c27b0',
         'government': '#e91e63',
         'private': '#00bcd4'

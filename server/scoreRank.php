@@ -87,9 +87,6 @@ if (isset($_POST['scoreRank'])) {
         
         // Build query based on source table
         if ($isStudent) {
-            // Query from student_research_papers
-            // NOTE: Using 'approved' instead of 'accepted' for student papers
-            // Also using TRIM and REPLACE to handle category name mismatches
             $query = "SELECT 
                 c.id,
                 c.name,

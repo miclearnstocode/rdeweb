@@ -1120,21 +1120,25 @@ export const Summary = (eventIdParam, categoryIdParam) => {
 
             const rankData = response.data
             
+            // Get evaluator names from summaryData
             let evaluatorNames = []
             if (summaryData && summaryData.evaluators && summaryData.evaluators.length > 0) {
                 evaluatorNames = summaryData.evaluators.map(evalSheet => {
                     const evaluator = evalSheet.evaluator
                     return {
                         full: evaluator.name,
-                        number: evaluator.number
+                        number: evaluator.number,
+                        id: evaluator.id
                     }
                 })
             }
             
             const evaluatorCount = evaluatorNames.length
             
-            const finalRankWidth = 100
-            const averageRankWidth = 240
+            // Column widths
+            const finalRankWidth = 80
+            const averageRankWidth = 140
+            const totalRankScoreWidth = 100
             
             let maxTitleLength = 0
             const allDocs = Object.values(rankData.average_ranks || {})
@@ -1143,7 +1147,7 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                     maxTitleLength = doc.title.length
                 }
             })
-            let titleWidth = Math.min(600, Math.max(250, maxTitleLength * 7.5))
+            let titleWidth = Math.min(500, Math.max(200, maxTitleLength * 7.5))
             
             let maxEvalNameLength = 0
             evaluatorNames.forEach(evaluator => {
@@ -1151,15 +1155,16 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                     maxEvalNameLength = evaluator.full.length
                 }
             })
-            let evaluatorColWidth = Math.min(300, Math.max(200, maxEvalNameLength * 6.5))
-            let totalWidth = finalRankWidth + titleWidth + (evaluatorColWidth * evaluatorCount) + averageRankWidth + 40
+            let evaluatorColWidth = Math.min(250, Math.max(150, maxEvalNameLength * 6.5))
+            
+            let totalWidth = finalRankWidth + titleWidth + (evaluatorColWidth * evaluatorCount) + totalRankScoreWidth + averageRankWidth + 40
             
             const maxTotalWidth = 1300
             if (totalWidth > maxTotalWidth) {
                 const scaleFactor = (maxTotalWidth - 40) / (totalWidth - 40)
                 titleWidth = Math.floor(titleWidth * scaleFactor)
                 evaluatorColWidth = Math.floor(evaluatorColWidth * scaleFactor)
-                totalWidth = finalRankWidth + titleWidth + (evaluatorColWidth * evaluatorCount) + averageRankWidth + 40
+                totalWidth = finalRankWidth + titleWidth + (evaluatorColWidth * evaluatorCount) + totalRankScoreWidth + averageRankWidth + 40
             }
 
             const tableWrapper = $({
@@ -1181,6 +1186,7 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                 }
             })
 
+            // HEADER ROW
             const headerRow = $({
                 tag: 'div',
                 style: {
@@ -1247,6 +1253,23 @@ export const Summary = (eventIdParam, categoryIdParam) => {
             headerRow.appendChild($({
                 tag: 'div',
                 style: {
+                    width: `${totalRankScoreWidth}px`,
+                    padding: '10px 6px',
+                    textAlign: 'center',
+                    fontSize: '10px',
+                    color: '#475569',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.3px',
+                    flexShrink: 0,
+                    borderRight: '1px solid #e2e8f0',
+                    backgroundColor: '#fef3c7'
+                },
+                text: 'Total Rank Score'
+            }))
+            
+            headerRow.appendChild($({
+                tag: 'div',
+                style: {
                     width: `${averageRankWidth}px`,
                     padding: '10px 6px',
                     textAlign: 'center',
@@ -1258,13 +1281,38 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                     backgroundColor: '#fef3c7',
                     borderLeft: '1px solid #e2e8f0'
                 },
-                text: 'Average'
+                text: 'Average Rank'
             }))
 
             table.appendChild(headerRow)
 
-            const sortedDocs = Object.values(rankData.average_ranks || {}).sort((a, b) => a.final_rank - b.final_rank)
-
+            // Get the average_ranks object
+            const averageRanks = rankData.average_ranks || {}
+            
+            // Get document IDs and sort them by their column order (preserving the original order)
+            const docIds = Object.keys(averageRanks)
+            
+            // If we have documentColumns from the summary data, use that order
+            // Otherwise, sort by the document ID
+            let sortedDocIds = docIds
+            
+            if (documentColumns && documentColumns.length > 0) {
+                // Map document columns to their IDs
+                const docIdToColumn = {}
+                docIds.forEach(docId => {
+                    const doc = averageRanks[docId]
+                    if (doc && doc.column !== undefined) {
+                        docIdToColumn[docId] = doc.column
+                    }
+                })
+                
+                // Sort by column number
+                sortedDocIds = docIds.sort((a, b) => {
+                    const colA = docIdToColumn[a] || 999
+                    const colB = docIdToColumn[b] || 999
+                    return colA - colB
+                })
+            }
 
             const rankColors = {
                 1: { bg: '#fef9e7', border: '#f1c40f', text: '#7d6608' },
@@ -1273,7 +1321,10 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                 default: { bg: '#f8f9fa', border: '#e8ecf0', text: '#2c3e50' }
             }
 
-            sortedDocs.forEach((doc, index) => {
+            sortedDocIds.forEach((docId, index) => {
+                const doc = averageRanks[docId]
+                if (!doc) return
+                
                 const isEven = index % 2 === 0
                 const rowBg = isEven ? '#ffffff' : '#fafbfc'
                 
@@ -1283,7 +1334,7 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                         display: 'flex',
                         width: '100%',
                         backgroundColor: rowBg,
-                        borderBottom: index === sortedDocs.length - 1 ? 'none' : '1px solid #f0f2f5',
+                        borderBottom: index === sortedDocIds.length - 1 ? 'none' : '1px solid #f0f2f5',
                         transition: 'background-color 0.15s ease'
                     },
                     event: {
@@ -1377,13 +1428,16 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                     text: doc.title
                 }))
 
+                // Build rank map from final_ranks array - use column number as key
                 const rankByColumn = {}
                 if (doc.final_ranks && Array.isArray(doc.final_ranks)) {
-                    doc.final_ranks.forEach((rank, idx) => {
-                        rankByColumn[idx + 1] = rank
+                    doc.final_ranks.forEach((rankVal, idx) => {
+                        // The column number is idx + 1 (since columns start at 1)
+                        rankByColumn[idx + 1] = rankVal
                     })
                 }
 
+                // For each evaluator, display their rank for this document
                 for (let i = 1; i <= evaluatorNames.length; i++) {
                     const rankValue = rankByColumn[i] !== undefined ? rankByColumn[i] : ''
                     const isTop = rankValue === 1 || rankValue === 2 || rankValue === 3
@@ -1408,6 +1462,25 @@ export const Summary = (eventIdParam, categoryIdParam) => {
                     }))
                 }
 
+                // Total Rank Score column
+                const totalRankScore = doc.total_rank_score || 0
+                row.appendChild($({
+                    tag: 'div',
+                    style: {
+                        width: `${totalRankScoreWidth}px`,
+                        padding: '10px 6px',
+                        textAlign: 'center',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        color: '#1a2a3a',
+                        flexShrink: 0,
+                        borderRight: '1px solid #f0f2f5',
+                        backgroundColor: '#fef3c7'
+                    },
+                    text: totalRankScore.toFixed(1)
+                }))
+
+                // Average Rank column
                 const avgValue = doc.formatted_average || (doc.average ? doc.average.toFixed(1) : '0.0')
                 const avgNum = parseFloat(avgValue)
                 let avgColor = '#64748b'

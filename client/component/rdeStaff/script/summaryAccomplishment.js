@@ -11,7 +11,281 @@ import { publicationResearch } from "./accomplishmentReport/publicationRes.js";
 import { citationsResearch } from "./accomplishmentReport/citationsRes.js";
 import { PatentUM } from "./accomplishmentReport/ipAssets.js";
 
-export const SummaryAccomplishment = () => {
+import { onGoingResearch as submitter_onGoingResearch, reportSubmitter } from '../../userComponent/script/accomplishmentReport/onGoingRes.js';
+import { completedResearch as submitter_completedResearch } from '../../userComponent/script/accomplishmentReport/completedRes.js';
+import { conductedResearch as submitter_conductedResearch } from '../../userComponent/script/accomplishmentReport/conductedRes.js';
+import { trainingsAttended as submitter_trainingsAttended } from '../../userComponent/script/accomplishmentReport/trainingAttendedRes.js';
+import { igpResearch as submitter_igpResearch } from '../../userComponent/script/accomplishmentReport/igpRes.js';
+import { participationResearch as submitter_participationResearch } from '../../userComponent/script/accomplishmentReport/participationRes.js';
+import { facilitiesImprovement as submitter_facilitiesImprovement } from '../../userComponent/script/accomplishmentReport/facilitiesImprovement.js';
+import { facultyPresentation as submitter_facultyPresentation } from '../../userComponent/script/accomplishmentReport/presentationsRes.js';
+import { publicationResearch as submitter_publicationResearch } from '../../userComponent/script/accomplishmentReport/publicationRes.js';
+import { citationsResearch as submitter_citationsResearch } from '../../userComponent/script/accomplishmentReport/citationsRes.js';
+import { PatentUM as submitter_PatentUM } from '../../userComponent/script/accomplishmentReport/ipAssets.js';
+
+const submitterReports = {
+    ongoingResearch: ['ongoing', submitter_onGoingResearch],
+    completedResearch: ['completed', submitter_completedResearch],
+    conductedResearch: ['conducted', submitter_conductedResearch],
+    trainingsAttended: ['attended', submitter_trainingsAttended],
+    igpResearch: ['igp', submitter_igpResearch],
+    participationResearch: ['participation', submitter_participationResearch],
+    facilitiesImprovement: ['facilities', submitter_facilitiesImprovement],
+    facultyPresentation: ['presentations', submitter_facultyPresentation],
+    publicationResearch: ['publications', submitter_publicationResearch],
+    citationsResearch: ['citations', submitter_citationsResearch],
+    ipAssets: ['ip', submitter_PatentUM]
+};
+
+const endpoint = '/accomplishment-report-submissions';
+
+function element(tag, text = '', style = {}) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    Object.assign(node.style, style);
+    return node;
+}
+
+function button(text, primary = false) {
+    const node = element('button', text, {
+        border: '1px solid ' + (primary ? '#1d4ed8' : '#cbd5e1'),
+        borderRadius: '8px', padding: '8px 14px', cursor: 'pointer',
+        background: primary ? '#1d4ed8' : '#fff', color: primary ? '#fff' : '#1e293b'
+    });
+    node.type = 'button';
+    return node;
+}
+
+function field(label, name, maxLength, multiline = false) {
+    const wrapper = element('label', label, { display: 'grid', gap: '6px', fontWeight: '600' });
+    const input = element(multiline ? 'textarea' : 'input', '', {
+        padding: '9px 12px', border: '1px solid #cbd5e1', borderRadius: '8px',
+        color: '#0f172a', background: '#fff', width: '100%', minWidth: '0'
+    });
+    input.name = name;
+    input.required = true;
+    input.maxLength = maxLength;
+    if (multiline) input.rows = 4;
+    wrapper.append(input);
+    return wrapper;
+}
+
+async function request(action, data = new FormData()) {
+    data.set('action', action);
+    const response = await fetch(endpoint, {
+        method: 'POST', headers: { 'X-Requested-With': 'XMLHttpRequest' }, body: data
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || 'The report request failed.');
+    return result;
+}
+
+function reportDetails(report, summaryLabel = 'Report details and attachments') {
+    const details = element('details');
+    details.append(element('summary', 'Report details'), element('p', report.details, {
+        whiteSpace: 'pre-wrap', overflowWrap: 'anywhere'
+    }));
+    if (report.category) {
+        details.replaceChildren(element('summary', summaryLabel));
+        details.addEventListener('toggle', async () => {
+            if (!details.open || details.dataset.loaded) return;
+            details.dataset.loaded = 'true';
+            const content = element('div', 'Loading report…', { marginTop: '8px' });
+            details.append(content);
+            try {
+                const form = new FormData();
+                form.set('id', report.id);
+                const payload = await request('detail', form);
+                const fields = element('dl', '', { margin: '0', overflowWrap: 'anywhere' });
+                for (const [key, value] of payload.fields) {
+                    const label = key.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/[_\[\]]/g, ' ').trim();
+                    fields.append(element('dt', label, { textTransform: 'capitalize' }),
+                        element('dd', value, { whiteSpace: 'pre-wrap' }));
+                }
+                content.replaceChildren(fields);
+                for (const file of payload.attachments) {
+                    const download = button('Download ' + file.name);
+                    download.addEventListener('click', () => {
+                        const bytes = Uint8Array.from(atob(file.content), character => character.charCodeAt(0));
+                        const url = URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' }));
+                        const link = element('a');
+                        link.href = url;
+                        link.download = file.name;
+                        link.click();
+                        setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    });
+                    content.append(download);
+                }
+            } catch (error) {
+                content.textContent = error.message;
+                delete details.dataset.loaded;
+                details.addEventListener('toggle', () => content.remove(), { once: true });
+            }
+        });
+    }
+    return details;
+}
+
+function ReportHistory() {
+    const page = element('section', '', {
+        height: '100%', minHeight: '0', overflow: 'auto', padding: '24px',
+        colorScheme: 'light', background: '#fff', color: '#0f172a', fontFamily: 'Inter, Segoe UI, sans-serif'
+    });
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    const list = element('div', '', { display: 'grid', gap: '12px' });
+    const refresh = button('Refresh reports');
+    const heading = element('header', '', {
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap'
+    });
+    const headingText = element('h2', 'Submitted accomplishment reports', {
+        fontSize: '1.4rem', fontWeight: '600', margin: '0'
+    });
+    const navigation = element('div', '', { display: 'flex', gap: '8px', flexWrap: 'wrap' });
+    navigation.append(refresh);
+    heading.append(headingText, navigation);
+    Object.assign(heading.style, { paddingBottom: '16px', borderBottom: '1px solid #e2e8f0' });
+    page.append(heading, status);
+
+    const run = async (control, task) => {
+        control.disabled = true;
+        status.textContent = '';
+        try {
+            await task();
+        } catch (error) {
+            status.textContent = error.message;
+        } finally {
+            control.disabled = false;
+        }
+    };
+
+    const renderReport = (report) => {
+        const card = element('article', '', {
+            border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#f8fafc'
+        });
+        const title = element('h3', report.title, { fontSize: '1rem', margin: '0 0 8px', overflowWrap: 'anywhere' });
+        const statusText = { pending: 'Pending review', accepted: 'Accepted', rejected: 'Rejected' }[report.status];
+        const role = report.submitter_role === 'research_chair' ? 'Research Chair' : 'Faculty';
+        const byline = report.submitter_name + ' (' + role + ') · ' +
+            (report.category ? report.category.toUpperCase() + ' · ' : '');
+        card.append(title, element('p', byline + report.reporting_period + ' · ' + statusText, { color: '#475569' }));
+        card.append(reportDetails(report));
+        if (report.rejection_reason) {
+            card.append(element('p', 'Rejection reason: ' + report.rejection_reason, {
+                color: '#991b1b', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '12px'
+            }));
+        }
+        if (report.status === 'pending') {
+            const actions = element('div', '', { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' });
+            const accept = button('Accept', true);
+            const reject = button('Reject');
+            const rejection = element('form', '', { marginTop: '12px' });
+            rejection.hidden = true;
+            const send = button('Confirm rejection', true);
+            send.type = 'submit';
+            rejection.append(field('Reason for rejection', 'reason', 2000, true), send);
+            const save = async (decision, data = new FormData()) => {
+                accept.disabled = reject.disabled = send.disabled = true;
+                try {
+                    data.set('id', report.id);
+                    data.set('decision', decision);
+                    const result = await request('review', data);
+                    await loadReports(result.message);
+                } finally {
+                    accept.disabled = reject.disabled = send.disabled = false;
+                }
+            };
+            accept.addEventListener('click', () => run(accept, () => save('accepted')));
+            reject.addEventListener('click', () => {
+                rejection.hidden = !rejection.hidden;
+                if (!rejection.hidden) rejection.elements.reason.focus();
+            });
+            rejection.addEventListener('submit', (event) => {
+                event.preventDefault();
+                run(send, () => save('rejected', new FormData(rejection)));
+            });
+            actions.append(accept, reject);
+            card.append(actions, rejection);
+        }
+        return card;
+    };
+
+    let reports = [];
+    let latestLoad = 0;
+
+    const renderList = () => {
+        const visible = reports;
+        list.replaceChildren(...visible.map(renderReport));
+        if (!visible.length) {
+            list.append(element('p', 'No reports submitted yet.', { color: '#64748b' }));
+        }
+    };
+
+    async function loadReports(message = '') {
+        const load = ++latestLoad;
+        status.textContent = message || 'Loading reports…';
+        const result = await request('list');
+        if (load !== latestLoad) return;
+        reports = result.reports;
+        renderList();
+        status.textContent = message;
+    }
+
+    page.append(list);
+    refresh.addEventListener('click', () => run(refresh, loadReports));
+    run(refresh, loadReports);
+    return page;
+}
+
+function populateSubmissionTable(tableBody, records, category, message = 'No reports submitted yet.') {
+    const table = tableBody.closest('table');
+    const headers = table?.tHead?.rows[0];
+    if (!headers) return;
+    const width = Array.from(headers.cells).reduce((sum, cell) => sum + cell.colSpan, 0);
+    const cellStyle = {
+        padding: '12px', color: '#0f172a', background: '#fff', borderBottom: '1px solid #e2e8f0',
+        verticalAlign: 'top', whiteSpace: 'normal', overflowWrap: 'anywhere'
+    };
+    if (!records.length) {
+        const row = element('tr');
+        const cell = element('td', message, cellStyle);
+        cell.colSpan = width;
+        row.append(cell);
+        tableBody.replaceChildren(row);
+        return;
+    }
+
+    const titleColumn = ['attended', 'facilities'].includes(category) ? 2 : 1;
+    const statuses = { pending: 'Pending review', accepted: 'Accepted', rejected: 'Rejected' };
+    const columnNames = Array.from(headers.cells).flatMap(cell =>
+        Array(cell.colSpan).fill(cell.textContent.trim().toLowerCase()));
+    tableBody.replaceChildren(...records.map((report, index) => {
+        const row = element('tr');
+        const status = statuses[report.status] ?? report.status;
+        for (let column = 0; column < width; column++) {
+            const hasNumber = category !== 'ip' && column === 0;
+            const name = columnNames[column];
+            const cell = element('td', hasNumber ? String(index + 1) : '—', cellStyle);
+            if (column === titleColumn) {
+                const details = reportDetails(report, report.title);
+                const review = element('p', report.reporting_period + ' · ' + status, { margin: '8px 0' });
+                if (report.rejection_reason) {
+                    review.append(element('span', ' · ' + report.rejection_reason, { color: '#991b1b' }));
+                }
+                details.insertBefore(review, details.children[1] ?? null);
+                cell.replaceChildren(details);
+            } else if (name === 'status' || name === 'review status') {
+                cell.textContent = status;
+            } else if (name === 'remarks' && report.rejection_reason) {
+                cell.textContent = report.rejection_reason;
+            }
+            row.append(cell);
+        }
+        return row;
+    }));
+}
+
+const AccomplishmentSummary = (submitter = false) => {
     let mainContainer
     let tableBody
     let scrollContainer
@@ -156,6 +430,13 @@ export const SummaryAccomplishment = () => {
         showLoading()
 
         try {
+            if (submitter) {
+                const { reports } = await request('list');
+                const totals = Object.fromEntries(Object.entries(submitterReports).map(([key, [category]]) =>
+                    [key, reports.filter(report => report.category === category).length]));
+                updateStatsCards(totals);
+                return;
+            }
             // Build filter params for all requests
             const filterParams = new URLSearchParams()
             if (activeFilters.campus !== 'all') {
@@ -295,7 +576,7 @@ export const SummaryAccomplishment = () => {
     }
 
     const updateStatsCards = (stats) => {
-        const statsContainer = document.querySelector('.summary-stats-container')
+        const statsContainer = mainContainer?.querySelector('.summary-stats-container')
         if (!statsContainer) return
 
         statsContainer.innerHTML = ''
@@ -492,6 +773,38 @@ export const SummaryAccomplishment = () => {
         })
     }
 
+    const reportComponent = (stat, officeComponent) => {
+        if (!submitter) return officeComponent();
+        const [category, component] = submitterReports[stat.key];
+        const today = new Date();
+        const period = today.getFullYear() + ' Q' + (Math.floor(today.getMonth() / 3) + 1);
+        let tableBody;
+        let requested = 0;
+        const renderTable = async (target) => {
+            if (!target) return;
+            tableBody = target;
+            const version = ++requested;
+            try {
+                const { reports } = await request('list');
+                if (version !== requested) return;
+                const records = reports.filter(report => report.category === category);
+                populateSubmissionTable(target, records, category);
+                const count = report.querySelector('.record-count');
+                if (count) count.textContent = records.length + (records.length === 1 ? ' record' : ' records');
+            } catch (error) {
+                if (version === requested) populateSubmissionTable(target, [], category, error.message);
+            }
+        };
+        const submitReport = reportSubmitter(category, stat.label, () => period, () => {
+            fetchSummaryData();
+            renderTable(tableBody);
+        });
+        submitReport.renderTable = renderTable;
+        const report = component(submitReport);
+        renderTable(report.querySelector('table tbody'));
+        return report;
+    };
+
     const openDetailModal = (stat) => {
         if (modalElement) {
             modalElement.remove()
@@ -513,7 +826,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '10000',
+                    zIndex: submitter ? '990' : '10000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -594,7 +907,7 @@ export const SummaryAccomplishment = () => {
                                 },
                                 elementHandler: (el) => {
                                     // Append the onGoingResearch component
-                                    const ongoingComponent = onGoingResearch()
+                                    const ongoingComponent = reportComponent(stat, onGoingResearch)
                                     if (ongoingComponent) {
                                         el.appendChild(ongoingComponent)
                                     }
@@ -636,7 +949,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -716,7 +1029,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const completedComponent = completedResearch()
+                                    const completedComponent = reportComponent(stat, completedResearch)
                                     if (completedComponent) {
                                         el.appendChild(completedComponent)
                                     }
@@ -758,7 +1071,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -838,7 +1151,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const conductedComponent = conductedResearch()
+                                    const conductedComponent = reportComponent(stat, conductedResearch)
                                     if (conductedComponent) {
                                         el.appendChild(conductedComponent)
                                     }
@@ -880,7 +1193,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -960,7 +1273,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const trainingAttendedComponent = trainingsAttended()
+                                    const trainingAttendedComponent = reportComponent(stat, trainingsAttended)
                                     if (trainingAttendedComponent) {
                                         el.appendChild(trainingAttendedComponent)
                                     }
@@ -1002,7 +1315,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1082,7 +1395,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const igpResearchComponent = igpResearch()
+                                    const igpResearchComponent = reportComponent(stat, igpResearch)
                                     if (igpResearchComponent) {
                                         el.appendChild(igpResearchComponent)
                                     }
@@ -1124,7 +1437,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1204,7 +1517,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const participationResComponent = participationResearch()
+                                    const participationResComponent = reportComponent(stat, participationResearch)
                                     if (participationResComponent) {
                                         el.appendChild(participationResComponent)
                                     }
@@ -1246,7 +1559,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1326,7 +1639,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const facilitiesImprovementComponent = facilitiesImprovement()
+                                    const facilitiesImprovementComponent = reportComponent(stat, facilitiesImprovement)
                                     if (facilitiesImprovementComponent) {
                                         el.appendChild(facilitiesImprovementComponent)
                                     }
@@ -1368,7 +1681,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1448,7 +1761,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const facultyPresentationComponent = facultyPresentation()
+                                    const facultyPresentationComponent = reportComponent(stat, facultyPresentation)
                                     if (facultyPresentationComponent) {
                                         el.appendChild(facultyPresentationComponent)
                                     }
@@ -1490,7 +1803,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1570,7 +1883,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const publicationResearchComponent = publicationResearch()
+                                    const publicationResearchComponent = reportComponent(stat, publicationResearch)
                                     if (publicationResearchComponent) {
                                         el.appendChild(publicationResearchComponent)
                                     }
@@ -1612,7 +1925,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1692,7 +2005,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const citationsResearchComponent = citationsResearch()
+                                    const citationsResearchComponent = reportComponent(stat, citationsResearch)
                                     if (citationsResearchComponent) {
                                         el.appendChild(citationsResearchComponent)
                                     }
@@ -1734,7 +2047,7 @@ export const SummaryAccomplishment = () => {
                     display: 'flex',
                     justifyContent: 'center',
                     alignItems: 'center',
-                    zIndex: '1000',
+                    zIndex: submitter ? '990' : '1000',
                     opacity: '0',
                     transition: 'opacity 0.3s ease'
                 },
@@ -1814,7 +2127,7 @@ export const SummaryAccomplishment = () => {
                                     overflow: 'auto'
                                 },
                                 elementHandler: (el) => {
-                                    const ipAssetsComponent = PatentUM()
+                                    const ipAssetsComponent = reportComponent(stat, PatentUM)
                                     if (ipAssetsComponent) {
                                         el.appendChild(ipAssetsComponent)
                                     }
@@ -1857,7 +2170,7 @@ export const SummaryAccomplishment = () => {
                 display: 'flex',
                 justifyContent: 'center',
                 alignItems: 'center',
-                zIndex: '1000',
+                zIndex: submitter ? '990' : '1000',
                 opacity: '0',
                 transition: 'opacity 0.3s ease'
             },
@@ -2389,7 +2702,7 @@ export const SummaryAccomplishment = () => {
                         gap: '10px'
                     },
                     child: [
-                        $({
+                        submitter ? null : $({
                             tag: 'button',
                             att: { className: 'summary-export-btn' },
                             style: {
@@ -2499,7 +2812,7 @@ export const SummaryAccomplishment = () => {
         elementHandler: getMainContainer,
         child: [
             HeaderSection(),
-            FilterSection(),
+            submitter ? null : FilterSection(),
             StatsGrid()
         ]
     })
@@ -2508,6 +2821,41 @@ export const SummaryAccomplishment = () => {
 
     return summaryContainer
 }
+
+export const SummaryAccomplishment = () => {
+    const summary = AccomplishmentSummary();
+    const container = $({
+        tag: 'div',
+        style: { height: '100%', display: 'flex', flexDirection: 'column', minHeight: '0' }
+    });
+    const content = $({ tag: 'div', style: { flex: '1 1 0', minHeight: '0' } });
+    const controls = $({
+        tag: 'div',
+        style: { display: 'flex', gap: '8px', padding: '10px 24px', background: '#fff', borderBottom: '1px solid #e2e8f0' }
+    });
+    const overviewButton = $({ tag: 'button', text: 'Overview', att: { type: 'button', className: 'btn btn-outline-primary', 'aria-pressed': 'true' } });
+    const reviewButton = $({ tag: 'button', text: 'Review submissions', att: { type: 'button', className: 'btn btn-outline-primary', 'aria-pressed': 'false' } });
+    let review;
+    const show = (showReview) => {
+        if (showReview && !review) {
+            review = ReportHistory();
+            content.append(review);
+        }
+        summary.hidden = showReview;
+        summary.style.display = showReview ? 'none' : 'flex';
+        if (review) review.hidden = !showReview;
+        overviewButton.setAttribute('aria-pressed', String(!showReview));
+        reviewButton.setAttribute('aria-pressed', String(showReview));
+    };
+    overviewButton.addEventListener('click', () => show(false));
+    reviewButton.addEventListener('click', () => show(true));
+    controls.append(overviewButton, reviewButton);
+    content.append(summary);
+    container.append(controls, content);
+    return container;
+};
+
+export const AccomplishmentSubmissionPage = () => AccomplishmentSummary(true);
 
 export const getSummaryStats = (data) => {
     return {

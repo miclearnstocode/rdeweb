@@ -10,7 +10,10 @@ import { PosterSubmissionModal } from './userUploadComponent/posterSubmission.js
 //to be implemented:
 //Local Symposium Program
 //Local In-House Program
+//to do fix the print of comments
 
+
+//cannot submit the paper when the faculty is not in the list of faculty in the capsu.
 // View Researches Modal
 const openViewResearchesModal = () => {
     let currentModal = null
@@ -1218,7 +1221,6 @@ export const Research = () => {
 
         // Print from the rendered canvas - captures ONLY the A4 pages
         const printCommentsFromCanvas = () => {
-            // Get ALL .comment-page elements from the canvas
             const allPages = document.querySelectorAll('.comment-page');
             
             if (allPages.length === 0) {
@@ -1231,7 +1233,6 @@ export const Research = () => {
 
             console.log('Total pages found:', allPages.length);
 
-            // Build HTML with ONLY the pages (no UI elements)
             let pagesHTML = '';
             allPages.forEach((page, index) => {
                 const clone = page.cloneNode(true);
@@ -1242,7 +1243,6 @@ export const Research = () => {
                 pagesHTML += clone.outerHTML;
             });
 
-            // Create print window - clean with no UI
             const printWindow = window.open('', '_blank', 'width=900,height=700,toolbar=0,scrollbars=1,status=0');
             if (!printWindow) {
                 AlertModal({
@@ -1255,7 +1255,6 @@ export const Research = () => {
             const totalPages = allPages.length;
             const docTitle = doc.title || doc.doc_title || 'Document';
 
-            // Write ONLY the pages to the print window - no UI elements
             printWindow.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Review Comments - ' + docTitle + '</title>');
             printWindow.document.write(`
                 <style>
@@ -1577,10 +1576,9 @@ export const Research = () => {
         const updateFooterWithPrintButton = () => {
             if (!footerContainerRef) return;
             
-            // Clear footer
             footerContainerRef.innerHTML = '';
             
-            // Always show Print button if there are comments and not rejected
+            // Show Print button if there are comments and not rejected
             if (commentsData && commentsData.length > 0 && !isRejected) {
                 const printBtn = $({
                     tag: 'button',
@@ -1730,7 +1728,6 @@ export const Research = () => {
                 }
             });
             
-            // Show loading state in footer - just close button initially
             const closeBtn = $({
                 tag: 'button',
                 text: 'Close',
@@ -1765,43 +1762,55 @@ export const Research = () => {
             return footerContainerRef;
         };
 
+        // Display "No Comments" message
+        const displayNoComments = () => {
+            commentsBody.innerHTML = '';
+            commentsBody.appendChild($({
+                tag: 'div',
+                style: { 
+                    textAlign: 'center', 
+                    padding: '80px 20px', 
+                    color: '#94a3b8',
+                    fontFamily: 'Inter, sans-serif',
+                    backgroundColor: '#ffffff',
+                    borderRadius: '16px',
+                    width: '100%',
+                    maxWidth: '21cm',
+                    margin: '0 auto',
+                    boxShadow: '0 4px 24px rgba(0, 0, 0, 0.15)',
+                    minHeight: '29.7cm',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                },
+                child: [
+                    $({ 
+                        tag: 'i', 
+                        att: { className: 'fas fa-comments' }, 
+                        style: { fontSize: '64px', color: '#cbd5e1', marginBottom: '20px', display: 'block' } 
+                    }),
+                    $({ 
+                        tag: 'div', 
+                        text: 'No Comments Available',
+                        style: { fontSize: '20px', fontWeight: '600', color: '#475569' }
+                    }),
+                    $({ 
+                        tag: 'div', 
+                        text: 'Evaluators have not yet provided feedback on this submission.',
+                        style: { fontSize: '14px', color: '#94a3b8', marginTop: '8px', maxWidth: '400px' }
+                    })
+                ]
+            }));
+            updateFooterWithPrintButton();
+        };
+
         // Display comments in A4 canvas using the Print component
         const displayCommentsInCanvas = (data) => {
             commentsBody.innerHTML = '';
 
             if (!data || data.length === 0) {
-                commentsBody.appendChild($({
-                    tag: 'div',
-                    style: { 
-                        textAlign: 'center', 
-                        padding: '60px 20px', 
-                        color: '#94a3b8',
-                        fontFamily: 'Inter, sans-serif',
-                        backgroundColor: '#ffffff',
-                        borderRadius: '16px',
-                        width: '100%',
-                        maxWidth: '21cm',
-                        margin: '0 auto'
-                    },
-                    child: [
-                        $({ 
-                            tag: 'i', 
-                            att: { className: 'fas fa-comments' }, 
-                            style: { fontSize: '48px', color: '#cbd5e1', marginBottom: '16px', display: 'block' } 
-                        }),
-                        $({ 
-                            tag: 'div', 
-                            text: 'No comments available for this document',
-                            style: { fontSize: '16px', fontWeight: '500', color: '#64748b' }
-                        }),
-                        $({ 
-                            tag: 'div', 
-                            text: 'Evaluators have not yet provided feedback on this submission.',
-                            style: { fontSize: '13px', color: '#94a3b8', marginTop: '8px' }
-                        })
-                    ]
-                }));
-                updateFooterWithPrintButton();
+                displayNoComments();
                 return;
             }
 
@@ -1999,7 +2008,7 @@ export const Research = () => {
             updateFooterWithPrintButton();
         };
 
-        // Load comments from API
+        // Load comments from API - FIXED to properly handle status
         const loadComments = async () => {
             try {
                 const form = new FormData();
@@ -2013,9 +2022,18 @@ export const Research = () => {
 
                 if (response.ok) {
                     const data = await response.json();
-                    commentsData = data;
-                    isRejected = false;
-                    displayCommentsInCanvas(data);
+                    
+                    // Check if there are comments
+                    if (data && data.length > 0) {
+                        commentsData = data;
+                        isRejected = false;
+                        displayCommentsInCanvas(data);
+                    } else {
+                        // No comments found - show empty state
+                        commentsData = [];
+                        isRejected = false;
+                        displayNoComments();
+                    }
                 } else {
                     throw new Error('Failed to load comments');
                 }
@@ -2057,8 +2075,19 @@ export const Research = () => {
             }
         };
 
-        // Check if document is rejected first
+        // Check document status - FIXED to only check rejection for rejected docs
         const checkDocumentStatus = async () => {
+            // First check if document status is already known from the doc object
+            const docStatus = (doc.status || '').toLowerCase();
+            
+            // If document is accepted, skip rejection check and load comments directly
+            if (docStatus === 'accepted' || docStatus === 'accepted proposal' || docStatus === 'accepted paper') {
+                console.log('Document is accepted, loading comments directly...');
+                loadComments();
+                return;
+            }
+            
+            // Only check rejection for non-accepted documents
             try {
                 const form = new FormData();
                 form.append('rejectedComments', 'true');
@@ -2072,6 +2101,7 @@ export const Research = () => {
                 if (response.ok) {
                     const data = await response.json();
                     if (data.status) {
+                        // Document is rejected - show rejection reason
                         isRejected = true;
                         displayRejectionReason(data);
                         return;
@@ -2081,7 +2111,7 @@ export const Research = () => {
                 console.error('Error checking rejection status:', error);
             }
 
-            // Not rejected or error - load comments
+            // Not rejected - load comments
             loadComments();
         };
 
@@ -4832,9 +4862,11 @@ export const Research = () => {
     const createMainUI = () => {
         const container = $({
             tag: 'div',
+            att: { className: 'user-research-documents' },
             style: {
                 padding: '24px',
-                backgroundColor: 'transparent',
+                backgroundColor: '#ffffff',
+                colorScheme: 'light',
                 height: '100vh',
                 display: 'flex',
                 flexDirection: 'column',
@@ -4859,8 +4891,8 @@ export const Research = () => {
         const titleSection = $({
             tag: 'div',
             child: [
-                $({ tag: 'h1', text: 'Research Documents', style: { color: '#3b3b3b', fontSize: '30px', margin: 0, marginBottom: '8px' } }),
-                $({ tag: 'p', text: 'Manage and track all research submissions of this center', style: { color: '#3b3b3b', fontSize: '14px', margin: 0 } })
+                $({ tag: 'h1', text: 'Research Documents', style: { color: '#14243b', fontSize: '30px', margin: 0, marginBottom: '8px' } }),
+                $({ tag: 'p', text: 'Manage and track all research submissions of this center', style: { color: '#52657c', fontSize: '14px', margin: 0 } })
             ]
         })
 

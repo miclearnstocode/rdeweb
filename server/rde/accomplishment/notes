@@ -1,0 +1,66 @@
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 0);
+ini_set('log_errors', 1);
+ini_set('error_log', __DIR__ . '/facilities_errors.log');
+
+header('Content-Type: application/json; charset=utf-8');
+
+// Start output buffering with callback to catch errors
+ob_start(function ($buffer) {
+    if (
+        strpos($buffer, '<b>Warning</b>') !== false ||
+        strpos($buffer, '<b>Notice</b>') !== false ||
+        strpos($buffer, '<b>Fatal error</b>') !== false
+    ) {
+        error_log("HTML error in output buffer: " . substr($buffer, 0, 500));
+        return json_encode([
+            'success' => false,
+            'message' => 'Server error occurred',
+            'error_type' => 'html_error_in_response'
+        ]);
+    }
+    return $buffer;
+});
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+require_once __DIR__ . '/../../db.php';
+
+if (isset($_POST['addPresented'])) {
+    $response = new stdClass();
+    $response->list = [];
+    if ($con = new mysqli($host, $username, $pass, $dbName)) {
+        
+    }
+    echo json_encode($response);
+}
+
+if (isset($_POST['updatePresented'])) {
+    $response = new stdClass();
+    $response->list = [];
+    if ($con = new mysqli($host, $username, $pass, $dbName)) {
+
+    }
+    echo json_encode($response);
+}
+
+if (isset($_POST['fetchPresented'])) {
+    $response = new stdClass();
+    $response->list = [];
+    if ($con = new mysqli($host, $username, $pass, $dbName)) {
+
+    }
+    echo json_encode($response);
+}
+
+if (isset($_POST['deletePresented'])) {
+    $response = new stdClass();
+    $response->list = [];
+    if ($con = new mysqli($host, $username, $pass, $dbName)) {
+
+    }
+    echo json_encode($response);
+}

@@ -26,22 +26,12 @@ include('db.php');
 /** @var TYPE_NAME $emailPassword */
 
 
-
-
-
-
-
 /** @var TYPE_NAME $host */
-
 
 
 /** @var TYPE_NAME $username */
 
-
-
 /** @var TYPE_NAME $pass */
-
-
 
 /** @var TYPE_NAME $dbName */
 
@@ -2013,18 +2003,8 @@ if(isset($_POST['removeQueDocs'])){
 }
 
 
-
-
-
-
-
 /*
 
  * please fix this queries lapit nalang deadline mo!!!
 
  */
-
-
-
-
-

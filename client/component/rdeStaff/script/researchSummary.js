@@ -22,9 +22,9 @@ export const Summary = () => {
 
     // Index types with their colors (matched with publication module)
     const indexTypes = [
-        { value: 'refereed', label: 'Refereed', color: '#ffffff', bgColor: '#2a2a2a' },
-        { value: 'scopus', label: 'Scopus', color: '#000000', bgColor: '#ffd700' },
-        { value: 'wos', label: 'WOS', color: '#ffffff', bgColor: '#4caf50' }
+        { value: 'refereed', label: 'Refereed', color: '#334155', bgColor: '#e2e8f0' },
+        { value: 'scopus', label: 'Scopus', color: '#854d0e', bgColor: '#fef3c7' },
+        { value: 'wos', label: 'WOS', color: '#166534', bgColor: '#dcfce7' }
     ];
 
     // Header columns based on structure provided by user
@@ -138,24 +138,24 @@ export const Summary = () => {
             return $({
                 tag: 'div',
                 style: {
-                    flex: '1', minWidth: '200px', backgroundColor: '#333',
+                    flex: '1', minWidth: '200px', backgroundColor: '#f8fafc',
                     borderRadius: '16px', padding: '20px', display: 'flex',
-                    flexDirection: 'column', gap: '12px', border: '1px solid #444',
-                    boxShadow: '0 4px 6px rgba(0,0,0,0.1)', transition: 'transform 0.2s ease'
+                    flexDirection: 'column', gap: '12px', border: '1px solid #e2e8f0',
+                    boxShadow: '0 2px 6px rgba(15,23,42,0.06)', transition: 'transform 0.2s ease'
                 },
                 child: [
                     $({
                         tag: 'div',
                         style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
                         child: [
-                            $({ tag: 'span', text: title, style: { color: '#aaa', fontSize: '13px', fontWeight: '500' } }),
+                            $({ tag: 'span', text: title, style: { color: '#475569', fontSize: '13px', fontWeight: '500' } }),
                             $({ tag: 'span', att: { className: `fa-solid ${icon}` }, style: { color: color, fontSize: '18px' } })
                         ]
                     }),
                     $({
                         tag: 'div',
                         text: value.toString(),
-                        style: { color: '#fff', fontSize: '28px', fontWeight: '700', fontFamily: 'Segoe UI, sans-serif' }
+                        style: { color: '#0f172a', fontSize: '28px', fontWeight: '700', fontFamily: 'Inter, Segoe UI, sans-serif' }
                     })
                 ]
             });
@@ -165,16 +165,16 @@ export const Summary = () => {
             tag: 'div',
             att: { className: 'stats-row-container' },
             style: {
-                display: 'flex', gap: '20px', padding: '24px',
-                backgroundColor: '#2a2a2a', overflowX: 'auto',
-                borderBottom: '1px solid #444'
+                display: 'flex', flex: '0 0 auto', gap: '20px', padding: '24px',
+                backgroundColor: '#ffffff', overflowX: 'auto',
+                borderBottom: '1px solid #e2e8f0'
             },
             child: [
-                createStatCard('Total Research', researchData.length, 'fa-book', '#00bcd4'),
-                createStatCard('Patents', stats.patents, 'fa-file-invoice', '#ff9800'),
-                createStatCard('Utility Models', stats.utilityModels, 'fa-cogs', '#e91e63'),
-                createStatCard('Copyrights', stats.copyrights, 'fa-copyright', '#9c27b0'),
-                createStatCard('Extension Services', stats.extensionServices, 'fa-hand-holding-heart', '#4caf50')
+                createStatCard('Total Research', researchData.length, 'fa-book', '#1d4ed8'),
+                createStatCard('Patents', stats.patents, 'fa-file-invoice', '#a16207'),
+                createStatCard('Utility Models', stats.utilityModels, 'fa-cogs', '#be185d'),
+                createStatCard('Copyrights', stats.copyrights, 'fa-copyright', '#7e22ce'),
+                createStatCard('Extension Services', stats.extensionServices, 'fa-hand-holding-heart', '#15803d')
             ]
         });
     };
@@ -186,7 +186,7 @@ export const Summary = () => {
             style: {
                 display: 'flex', flexDirection: 'column', alignItems: 'center',
                 justifyContent: 'center', height: '200px', width: '100%',
-                color: '#888', fontFamily: 'Segoe UI, sans-serif'
+                color: '#64748b', fontFamily: 'Inter, Segoe UI, sans-serif'
             },
             child: [
                 $({
@@ -209,8 +209,8 @@ export const Summary = () => {
             tag: 'input',
             att: { type: 'text', placeholder: 'Search research...', className: 'research-search-input' },
             style: {
-                backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid #444',
-                borderRadius: '20px', padding: '8px 16px', color: '#fff',
+                backgroundColor: '#f8fafc', border: '1px solid #e2e8f0',
+                borderRadius: '20px', padding: '8px 16px', color: '#0f172a',
                 fontSize: '14px', width: '250px', outline: 'none', transition: 'all 0.3s ease'
             },
             event: {
@@ -228,8 +228,8 @@ export const Summary = () => {
         });
 
         const filterSelectStyle = {
-            backgroundColor: 'rgba(255,255,255,0.1)', border: '1px solid #444',
-            borderRadius: '20px', padding: '8px 16px', color: '#afafafff',
+            backgroundColor: '#f8fafc', border: '1px solid #e2e8f0',
+            borderRadius: '20px', padding: '8px 16px', color: '#334155',
             fontSize: '13px', outline: 'none', cursor: 'pointer',
             transition: 'all 0.3s ease', appearance: 'none',
             backgroundImage: 'url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'white\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3e%3cpolyline points=\'6 9 12 15 18 9\'%3e%3c/polyline%3e%3c/svg%3e")',
@@ -259,17 +259,17 @@ export const Summary = () => {
         return $({
             tag: 'div',
             style: {
-                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                padding: '16px 24px', backgroundColor: '#2a2a2a', borderBottom: '1px solid #444'
+                display: 'flex', flex: '0 0 auto', justifyContent: 'space-between', alignItems: 'center',
+                padding: '16px 24px', backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0'
             },
             child: [
                 $({
                     tag: 'div',
                     style: { display: 'flex', alignItems: 'center', gap: '12px' },
                     child: [
-                        $({ tag: 'span', att: { className: 'fa-solid fa-chart-line' }, style: { color: '#4caf50', fontSize: '20px' } }),
-                        $({ tag: 'h2', text: 'Overall Research Summary', style: { color: '#fff', fontSize: '20px', fontWeight: '500', margin: '0' } }),
-                        $({ tag: 'span', att: { className: 'research-count' }, style: { backgroundColor: '#444', color: '#ddd', padding: '2px 8px', borderRadius: '12px', fontSize: '12px' }, text: '0 records' })
+                        $({ tag: 'span', att: { className: 'fa-solid fa-chart-line' }, style: { color: '#15803d', fontSize: '20px' } }),
+                        $({ tag: 'h2', text: 'Overall Research Summary', style: { color: '#0f172a', fontSize: '20px', fontWeight: '500', margin: '0' } }),
+                        $({ tag: 'span', att: { className: 'research-count' }, style: { backgroundColor: '#eff6ff', color: '#1e40af', padding: '2px 8px', borderRadius: '12px', fontSize: '12px' }, text: '0 records' })
                     ]
                 }),
                 $({
@@ -290,15 +290,15 @@ export const Summary = () => {
                 tag: 'th',
                 style: {
                     padding: '12px 8px', textAlign: 'left', fontSize: '12px', fontWeight: '600',
-                    color: '#bbb', backgroundColor: '#333', borderBottom: '2px solid #444',
+                    color: '#475569', backgroundColor: '#f8fafc', borderBottom: '2px solid #e2e8f0',
                     whiteSpace: 'nowrap', minWidth: col.width, position: 'sticky', top: '0', zIndex: '10',
-                    fontFamily: 'Segoe UI, sans-serif', textTransform: 'uppercase', letterSpacing: '0.5px'
+                    fontFamily: 'Inter, Segoe UI, sans-serif', textTransform: 'uppercase', letterSpacing: '0.5px'
                 },
                 child: [$({ tag: 'span', text: col.header })]
             });
         });
 
-        return $({ tag: 'thead', child: [$({ tag: 'tr', style: { backgroundColor: '#333' }, child: headerCells })] });
+        return $({ tag: 'thead', child: [$({ tag: 'tr', style: { backgroundColor: '#f8fafc' }, child: headerCells })] });
     };
 
     const createIndexBadge = (indexType) => {
@@ -307,8 +307,8 @@ export const Summary = () => {
 
         const indexConfig = indexTypes.find(i => i.value === val) || {
             label: indexType,
-            bgColor: '#2d2d2d',
-            color: '#ffffff'
+            bgColor: '#f1f5f9',
+            color: '#334155'
         };
 
         return $({
@@ -322,8 +322,8 @@ export const Summary = () => {
                 display: 'inline-block',
                 backgroundColor: indexConfig.bgColor,
                 color: indexConfig.color,
-                border: !indexTypes.some(i => i.value === val) ? '1px solid #444' : 'none',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+                border: !indexTypes.some(i => i.value === val) ? '1px solid #e2e8f0' : 'none',
+                boxShadow: 'none'
             },
             text: indexConfig.label
         });
@@ -335,7 +335,7 @@ export const Summary = () => {
             tag: 'div',
             att: { className: 'completed-research-file-viewer' },
             style: {
-                position: 'fixed', inset: '0', backgroundColor: 'rgba(0,0,0,0.88)',
+                position: 'fixed', inset: '0', backgroundColor: 'rgba(15,23,42,0.65)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: '9999', padding: '20px'
             },
             event: {
@@ -348,8 +348,8 @@ export const Summary = () => {
                 $({
                     tag: 'div',
                     style: {
-                        width: '90vw', maxWidth: '1040px', minWidth: '720px', maxHeight: '80vh', minHeight: '660px', height: 'auto', backgroundColor: '#111',
-                        border: '1px solid #333', borderRadius: '16px', overflow: 'hidden', display: 'flex',
+                        width: '94vw', maxWidth: '1040px', maxHeight: '90vh', height: 'auto', backgroundColor: '#ffffff',
+                        border: '1px solid #f8fafc', borderRadius: '16px', overflow: 'hidden', display: 'flex',
                         flexDirection: 'column', boxSizing: 'border-box'
                     },
                     child: [
@@ -357,16 +357,16 @@ export const Summary = () => {
                             tag: 'div',
                             style: {
                                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-                                padding: '14px 18px', backgroundColor: '#171717', borderBottom: '1px solid #333'
+                                padding: '14px 18px', backgroundColor: '#f8fafc', borderBottom: '1px solid #f8fafc'
                             },
                             child: [
-                                $({ tag: 'div', text: label, style: { color: '#fff', fontSize: '14px', fontWeight: '600' } }),
+                                $({ tag: 'div', text: label, style: { color: '#0f172a', fontSize: '14px', fontWeight: '600' } }),
                                 $({
                                     tag: 'button',
                                     text: 'Close',
                                     style: {
-                                        backgroundColor: 'transparent', border: '1px solid #444',
-                                        borderRadius: '12px', color: '#ddd', padding: '8px 14px', cursor: 'pointer'
+                                        backgroundColor: 'transparent', border: '1px solid #e2e8f0',
+                                        borderRadius: '12px', color: '#334155', padding: '8px 14px', cursor: 'pointer'
                                     },
                                     event: {
                                         type: 'click',
@@ -377,7 +377,7 @@ export const Summary = () => {
                         }),
                         $({
                             tag: 'div',
-                            style: { flex: '1 1 auto', minHeight: '520px', height: 'calc(80vh - 72px)', overflow: 'hidden', backgroundColor: '#000' },
+                            style: { flex: '1 1 auto', minHeight: '0', height: 'calc(80vh - 72px)', overflow: 'hidden', backgroundColor: '#f1f5f9' },
                             child: isImage ? [
                                 $({
                                     tag: 'img',
@@ -434,11 +434,11 @@ export const Summary = () => {
                         att: { type: 'button', title: item.name },
                         style: {
                             width: '36px', height: '36px', display: 'inline-flex', alignItems: 'center',
-                            justifyContent: 'center', color: '#00bcd4', backgroundColor: 'rgba(0,188,212,0.08)',
-                            border: '1px solid rgba(0,188,212,0.2)', borderRadius: '50%', cursor: 'pointer',
+                            justifyContent: 'center', color: '#1d4ed8', backgroundColor: 'rgba(29,78,216,0.08)',
+                            border: '1px solid rgba(29,78,216,0.2)', borderRadius: '50%', cursor: 'pointer',
                             padding: '0', transition: 'transform 0.15s ease'
                         },
-                        child: [$({ tag: 'span', att: { className: 'fa-solid fa-file-lines' }, style: { color: '#00bcd4', fontSize: '16px' } })],
+                        child: [$({ tag: 'span', att: { className: 'fa-solid fa-file-lines' }, style: { color: '#1d4ed8', fontSize: '16px' } })],
                         event: {
                             type: 'click',
                             method: (e) => {
@@ -484,11 +484,11 @@ export const Summary = () => {
             return $({
                 tag: 'td',
                 style: {
-                    padding: '12px 8px', fontSize: '13px', color: '#ddd',
-                    borderBottom: '1px solid #444',
+                    padding: '12px 8px', fontSize: '13px', color: '#334155',
+                    borderBottom: '1px solid #e2e8f0',
                     whiteSpace: isWrappingField ? 'normal' : 'nowrap',
                     wordBreak: isUrlField ? 'break-all' : (isWrappingField ? 'break-word' : 'normal'),
-                    fontFamily: 'Segoe UI, sans-serif', verticalAlign: 'top',
+                    fontFamily: 'Inter, Segoe UI, sans-serif', verticalAlign: 'top',
                     maxWidth: col.width
                 },
                 child: typeof content === 'object' ? [content] : [],
@@ -507,8 +507,8 @@ export const Summary = () => {
         return $({
             tag: 'div',
             style: {
-                width: '100%', height: 'calc(100% - 73px)', overflow: 'auto',
-                backgroundColor: '#2a2a2a', position: 'relative'
+                width: '100%', flex: '1 1 0', minHeight: '0', overflow: 'auto',
+                backgroundColor: '#ffffff', position: 'relative'
             },
             child: [
                 $({
@@ -522,7 +522,7 @@ export const Summary = () => {
 
     return $({
         tag: 'div',
-        style: { width: '100%', height: '100%', backgroundColor: '#2a2a2a', display: 'flex', flexDirection: 'column', overflow: 'hidden' },
+        style: { width: '100%', height: '100%', backgroundColor: '#ffffff', color: '#0f172a', colorScheme: 'light', fontFamily: 'Inter, Segoe UI, sans-serif', display: 'flex', flexDirection: 'column', overflow: 'hidden' },
         elementHandler: getMainContainer,
         child: [SearchBar(), StatsRow(), DataTable()]
     });

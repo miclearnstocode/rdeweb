@@ -1,3 +1,4 @@
+import { AccomplishmentSubmissionPage } from './rdeStaff/script/summaryAccomplishment.js';
 import { $, UnderConstruction } from '../lib/lib.js';
 import { NavBar } from "./researchChairComponent/supportComponents/researchChairNavigation.js";
 import { Frame } from "./researchChairComponent/supportComponents/researchChairFrame.js";
@@ -6,6 +7,7 @@ import { ResearchChairSubmission } from "./researchChairComponent/researchChairS
 import { Error } from "../error.js";
 import { Header } from "./otherComponent/header.js";
 import { ResearchChairSettings } from "./researchChairComponent/supportComponents/settings.js";
+import { QuarterlyMonitoringComponent } from "./rdeStaff/script/quarterlyMonitoring.js";
 
 const tabs = {
     'event-documents-tab': {
@@ -16,6 +18,24 @@ const tabs = {
         page: ResearchChairSubmission,
         disabled: false,
         index: 0
+    },
+    'accomplishment-tab': {
+        url: '/research-chair/accomplishmentReport',
+        urlPattern: '/research-chair/accomplishmentReport',
+        label: 'Accomplishment Reports',
+        icon: 'fa fa-chart-bar',
+        page: AccomplishmentSubmissionPage,
+        disabled: false,
+        index: 2
+    },
+    'quarterly-monitoring-tab': {
+        url: '/research-chair/quarterlyMonitoring',
+        urlPattern: '/research-chair/quarterlyMonitoring',
+        label: 'Quarterly Monitoring',
+        icon: 'fa fa-line-chart',
+        page: () => QuarterlyMonitoringComponent({ submissionMode: true }),
+        disabled: false,
+        index: 3
     },
     'settings-tab': {
         url: '/research-chair/settings',
@@ -29,7 +49,7 @@ const tabs = {
 }
 
 // Order of tabs for display
-const tabOrder = ['event-documents-tab', 'settings-tab'];
+const tabOrder = ['event-documents-tab', 'accomplishment-tab', 'quarterly-monitoring-tab', 'settings-tab'];
 
 export const ResearchChairPanel = () => {
 

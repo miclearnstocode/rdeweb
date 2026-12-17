@@ -38,7 +38,7 @@ function uploadResearchToDrive($tempFilePath, $fileName, $eventName, $centerName
         }
 
         $fileSize = filesize($tempFilePath);
-        if ($fileSize > 10 * 1024 * 1024) {
+        if ($fileSize > 40 * 1024 * 1024) {
             throw new Exception("File too large: " . round($fileSize / 1024 / 1024, 2) . "MB");
         }
 
@@ -4167,8 +4167,8 @@ if (isset($_POST['submitRevision'])) {
             exit();
         }
 
-        if ($fileSize > 10 * 1024 * 1024) { // 10MB limit
-            $response->message = "File size must not exceed 10MB.";
+        if ($fileSize > 40 * 1024 * 1024) {
+            $response->message = "File size must not exceed 40MB.";
             echo json_encode($response);
             exit();
         }
@@ -5533,8 +5533,8 @@ if (isset($_POST['updatePoster'])) {
             throw new Exception("Only PDF files are allowed.");
         }
 
-        if ($file['size'] > 10 * 1024 * 1024) {
-            throw new Exception("File size exceeds 10MB limit.");
+        if ($file['size'] > 40 * 1024 * 1024) {
+            throw new Exception("File size exceeds 40MB limit.");
         }
 
         $con = new mysqli($host, $username, $pass, $dbName);

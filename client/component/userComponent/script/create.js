@@ -4,13 +4,15 @@ import {ApprovalComponent} from "../APPROVAL/approval.js";
 export const Create = () => {
 
     const current = window.location.href.replace(window.location.origin, '').split('/')[3]
+    const isProposalPage = current === 'share' || current === 'approval';
     let currentApprovalDocs=0
     const Bot = ({text, event, url,botId}) => {
 
         const getBot = (button) => {
             if (current === url.split('/')[3]) {
                 button.className += ' activeBotNav'
-                button.getElementsByTagName('div')[0].style.color = 'deepskyblue'
+                if (isProposalPage) button.setAttribute('aria-current', 'page')
+                button.firstElementChild.style.color = 'deepskyblue'
             }
             if(botId===1){
                 const req= new Request('/approval')
@@ -42,10 +44,11 @@ export const Create = () => {
             }
         }
         return ($({
-            tag: 'div',
+            tag: isProposalPage ? 'button' : 'div',
             att: {
                 className: 'botNavApp',
-                innerHTML: `<div style="font-size: 1vw">${text}</div>`
+                ...(isProposalPage ? { type: 'button' } : {}),
+                innerHTML: isProposalPage ? `<span>${text}</span>` : `<div style="font-size: 1vw">${text}</div>`
             },
             elementHandler: getBot,
             event: {
@@ -697,7 +700,7 @@ export const Create = () => {
 
             const Label = () => {
                 return ($({
-                    tag: 'div',
+                    tag: 'h2',
                     att: {
                         className: 'rightLeb'
                     },
@@ -712,7 +715,7 @@ export const Create = () => {
             return ($({
                 tag: 'div',
                 att: {
-                    className: 'divShare '
+                    className: 'divShare proposal-share__upload'
                 },
                 child: [
                     Label(),
@@ -724,7 +727,7 @@ export const Create = () => {
         const rightPart = () => {
             const Label = () => {
                 return ($({
-                    tag: 'div',
+                    tag: 'h2',
                     style:{
                         fontSize:'1.1vw',
                         height:'2vw'
@@ -765,8 +768,9 @@ export const Create = () => {
                             type: 'search',
                             id: 'search-document',
                             name: 'searchDocument',
-                            placeholder:'Search Document'
+                            placeholder:'Search documents'
                         },
+                        elementHandler: (el) => el.setAttribute('aria-label', 'Search documents'),
                         event:{
                             type:'input',
                             method:(event)=>{
@@ -859,9 +863,8 @@ export const Create = () => {
                             fontFamily:'monospace',
                             fontSize:'1vw'
                         },
-                        att:{
-                            innerHTML:`<i> " ${info} " </i>`
-                        }
+                        att: { className: 'proposal-share__document-title' },
+                        text: info
                     })
 
                     const Status=()=>{
@@ -875,9 +878,8 @@ export const Create = () => {
                                 width:'55%',
                                 fontSize:'1vw'
                             },
-                            att:{
-                                innerHTML:`<span></span>STATUS : </span><span>${(status===null)? "Pending":status}</span>`
-                            }
+                            att: { className: 'proposal-share__state' },
+                            text: status || 'Pending'
                         })
 
                         return($({
@@ -1794,9 +1796,9 @@ export const Create = () => {
                             return ($({
                                 tag: 'td',
                                 att: {
-                                    className: 'docsDetails',
-                                    innerHTML:`<i>" ${info} "</i>`
+                                    className: 'docsDetails proposal-share__document-title'
                                 },
+                                text: info,
                                 style: {
                                     width: 'auto'
                                 },
@@ -2158,9 +2160,8 @@ export const Create = () => {
                                     margin:'auto',
                                     width:'50%'
                                 },
-                                att:{
-                                    innerHTML:`<span></span>STATUS : </span><span>${(status===null)? "Pending":status}</span>`
-                                }
+                                att: { className: 'proposal-share__state' },
+                            text: status || 'Pending'
                             })
                             const track=$({
                                 tag:'div',
@@ -2228,6 +2229,11 @@ export const Create = () => {
                         body: form
                     }).then(res => res.json())
                         .then(data => {
+                            if (!Array.isArray(data)) throw new Error('Invalid document response');
+                            if (!data.length) {
+                                container.appendChild($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No documents submitted yet.' }));
+                                return;
+                            }
                             let revData = data.reverse()
                             revData.forEach(val => {
                                 // create a script to display approval sign
@@ -2289,6 +2295,9 @@ export const Create = () => {
 
                             })
                         })
+                        .catch(() => {
+                            container.appendChild($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load document status. Refresh to try again.' }));
+                        })
                 }
 
                 return ($({
@@ -2305,7 +2314,7 @@ export const Create = () => {
             return ($({
                 tag: 'div',
                 att: {
-                    className: 'divShare'
+                    className: 'divShare proposal-share__status'
                 },
                 child: [
                     Label(),
@@ -2330,6 +2339,14 @@ export const Create = () => {
     }
 
     const Approval = () => {
+        let approvalList;
+        let searchQuery = '';
+
+        const filterApprovals = () => {
+            approvalList?.querySelectorAll('.appMessage').forEach(message => {
+                message.hidden = !message.textContent.toLowerCase().includes(searchQuery);
+            });
+        };
 
         const header = () => {
 
@@ -2347,8 +2364,15 @@ export const Create = () => {
                         id: 'search-documents',
                         name: 'searchDocuments',
                         className: 'inS',
-                        placeholder:'Search documents'
-
+                        placeholder: 'Search documents'
+                    },
+                    elementHandler: el => el.setAttribute('aria-label', 'Search documents awaiting approval'),
+                    event: {
+                        type: 'input',
+                        method: event => {
+                            searchQuery = event.target.value.trim().toLowerCase();
+                            filterApprovals();
+                        }
                     }
                 })
 
@@ -3024,7 +3048,7 @@ export const Create = () => {
                     return ($({
                         tag: 'div',
                         att: {
-                            className: 'appViewer'
+                            className: 'appViewer proposal-approval-viewer'
                         },
                         elementHandler: getViewerMain,
                         child: [
@@ -3034,20 +3058,28 @@ export const Create = () => {
                         ]
                     }))
                 }
-                const dat=date.split(' ')[0]
+                const dat=(date || '').split(' ')[0]
                 let dateFormat,d
                 dateFormat=dat.split('-')
-                let FinalDate=`${MONTHS[dateFormat[1]-1]} ${dateFormat[2]}, ${dateFormat[0]}`
+                let FinalDate = dateFormat.length === 3 ? `${MONTHS[dateFormat[1]-1]} ${dateFormat[2]}, ${dateFormat[0]}` : '—'
 
                 return ($({
                     tag: 'table',
                     att: {
-                        className: 'appMessage'
+                        className: 'appMessage',
+                        tabIndex: 0
                     },
                     event: {
                         type: 'click',
                         method: () => {
                             document.body.appendChild(Viewer())
+                        },
+                        type2: 'keydown',
+                        method2: event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                document.body.appendChild(Viewer());
+                            }
                         }
                     },
                     child: [
@@ -3095,6 +3127,7 @@ export const Create = () => {
             }
 
             const getCont = async (div) => {
+                approvalList = div;
                 const form = new FormData()
                 form.append('perUserApproval', 'true')
                 await fetch('/approval', {
@@ -3102,7 +3135,10 @@ export const Create = () => {
                     body: form
                 }).then(res => res.json())
                     .then(data => {
-
+                        if (!Array.isArray(data)) throw new Error('Invalid approval response');
+                        if (!data.length) {
+                            div.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No documents awaiting approval.' }));
+                        }
                         data.forEach(val => {
 
                             div.appendChild(appMessage({
@@ -3115,7 +3151,9 @@ export const Create = () => {
                                 requiredSign:val.requiredSign
                             }))
                         })
+                        filterApprovals();
                     })
+                    .catch(() => div.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load documents awaiting approval.' })));
             }
 
             return ($({
@@ -3132,8 +3170,9 @@ export const Create = () => {
         const finishedDocs=()=>{
 
             const label=$({
-                tag:'div',
-                text:'Signed Document',
+                tag:'h2',
+                att: { className: 'rightLeb' },
+                text:'Signed Documents',
                 style:{
                     fontFamily:'arial black,sans-serif',
                     color:'lightskyblue',
@@ -3183,9 +3222,8 @@ export const Create = () => {
                                         fontFamily:'arial,sans-serif',
                                         color:'lightskyblue'
                                     },
-                                    att:{
-                                        innerHTML:`Title: <span style="text-overflow: ellipsis;overflow:hidden;white-space: nowrap; color: #bbb">${title}</span>`
-                                    }
+                                    att: { className: 'proposal-approval__signed-title' },
+                                    text: title || 'Untitled document'
                                 }),
                                 $({
                                     tag:'div',
@@ -3193,9 +3231,8 @@ export const Create = () => {
                                         fontFamily:'arial,sans-serif',
                                         color:'lightskyblue'
                                     },
-                                    att:{
-                                        innerHTML:`Status: <span style="text-overflow: ellipsis;overflow:hidden;white-space: nowrap; color: #bbb">${Status}</span>`
-                                    }
+                                    att: { className: 'proposal-approval__signed-state' },
+                                    text: Status || 'Signed'
                                 }),
 
                             ]
@@ -3213,6 +3250,10 @@ export const Create = () => {
                         body:form
                     }).then(res=>res.json())
                         .then(data=>{
+                            if (!Array.isArray(data)) throw new Error('Invalid signed documents response');
+                            if (!data.length) {
+                                el.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No signed documents yet.' }));
+                            }
                             data.forEach(val=>{
                                 el.appendChild(Docs({
                                     title:val.title,
@@ -3221,6 +3262,7 @@ export const Create = () => {
                                 }))
                             })
                         })
+                        .catch(() => el.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load signed documents.' })));
                 }
                 return($({
                     tag:'div',
@@ -3231,12 +3273,14 @@ export const Create = () => {
                         margin:'auto',
                         overflowY: 'auto'
                     },
+                    att: { className: 'proposal-approval__signed-list' },
                     elementHandler:getdocs
                 }))
             }
 
             return($({
-                tag:'div',
+                tag:'section',
+                att: { className: 'divShare proposal-approval__signed' },
                 style:{
                     width:'48%',
                     height:'100%',
@@ -3251,6 +3295,7 @@ export const Create = () => {
 
         return ($({
             tag:'div',
+            att: { className: 'shareFrame proposal-approval__grid' },
             style:{
                 width:'100%',
                 display:'flex',
@@ -3260,9 +3305,10 @@ export const Create = () => {
                 $({
                     tag: 'div',
                     att: {
-                        className: ' appRovFrame'
+                        className: 'divShare appRovFrame proposal-approval__pending'
                     },
                     child: [
+                        $({ tag: 'h2', att: { className: 'rightLeb' }, text: 'For Approval' }),
                         header(),
                         container()
                     ]
@@ -3336,8 +3382,9 @@ export const Create = () => {
 
         tag: 'div',
         att: {
-            className: 'createFrame'
+            className: isProposalPage ? 'createFrame proposal-share' : 'createFrame'
         },
+        externalStyle: isProposalPage ? '/client/component/userComponent/userComponentStyle/share.css' : undefined,
         child: [
             Nav(),
             Frame()

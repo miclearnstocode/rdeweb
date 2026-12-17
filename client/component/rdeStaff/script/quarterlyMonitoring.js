@@ -3,7 +3,7 @@ import { Publication } from "./publication.js";
 import { PresentationResearch } from "./presentationResearch.js";
 import { PatentUM } from "./patentUM.js";
 
-export const QuarterlyMonitoringComponent = () => {
+export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) => {
     let mainContainer
     let tableBody
     let scrollContainer
@@ -12,7 +12,7 @@ export const QuarterlyMonitoringComponent = () => {
     let monitoringData = []
     let filteredData = []
     let currentQuarter = 'Q1'
-    let currentYear = '2026'
+    let currentYear = String(new Date().getFullYear())
     let currentCategory = 'All Categories'
     let currentCenter = 'All Centers'
     let currentCampus = 'All Campuses'
@@ -157,7 +157,10 @@ export const QuarterlyMonitoringComponent = () => {
             const formData = new FormData()
 
             // Determine which action to use
-            if (searchMode || search) {
+            if (submissionMode) {
+                formData.append('action', 'fetch_user_monitoring')
+                if (search || searchTerm) formData.append('search', search || searchTerm)
+            } else if (searchMode || search) {
                 formData.append('action', 'search_monitoring')
                 if (search) {
                     formData.append('search', search)
@@ -449,7 +452,7 @@ export const QuarterlyMonitoringComponent = () => {
                                 // Title
                                 $({
                                     tag: 'div',
-                                    text: 'No Monitoring Data Found',
+                                    text: submissionMode ? 'No Quarterly Monitoring Projects Found' : 'No Monitoring Data Found',
                                     style: {
                                         fontSize: '24px',
                                         marginBottom: '12px',
@@ -461,7 +464,9 @@ export const QuarterlyMonitoringComponent = () => {
                                 // Subtitle
                                 $({
                                     tag: 'div',
-                                    text: 'Click the Actions to edit project monitoring details',
+                                    text: submissionMode
+                                        ? 'No quarterly monitoring projects are available for your account and selected year.'
+                                        : 'Click the Actions to edit project monitoring details',
                                     style: {
                                         fontSize: '14px',
                                         color: '#6c757d',
@@ -674,29 +679,40 @@ export const QuarterlyMonitoringComponent = () => {
                 child: [
                     $({
                         tag: 'button',
-                        text: item.readyForSymposium ? 'Ready for Official Completion' : 'Mark as Ready',
+                        att: submissionMode ? { disabled: true } : {},
+                        text: submissionMode
+                            ? ({ pending: 'Pending Review', accepted: 'Accepted', rejected: 'Rejected' }[item.submissionStatus] || 'Not Submitted')
+                            : (item.readyForSymposium ? 'Ready for Official Completion' : 'Mark as Ready'),
+                        title: submissionMode && item.rejectionReason
+                            ? item.rejectionReason
+                            : (submissionMode ? 'RDE Office review status' : ''),
                         style: {
                             padding: '6px 12px',
-                            backgroundColor: item.readyForSymposium ? '#28a745' : 'transparent',
-                            border: item.readyForSymposium ? 'none' : '1px solid #28a745',
+                            backgroundColor: submissionMode
+                                ? ({ pending: '#fff3cd', accepted: '#d1e7dd', rejected: '#f8d7da' }[item.submissionStatus] || '#f8f9fa')
+                                : (item.readyForSymposium ? '#28a745' : 'transparent'),
+                            border: submissionMode ? '1px solid #dee2e6' : (item.readyForSymposium ? 'none' : '1px solid #28a745'),
                             borderRadius: '6px',
-                            color: item.readyForSymposium ? '#ffffff' : '#28a745',
+                            color: submissionMode
+                                ? ({ pending: '#664d03', accepted: '#0f5132', rejected: '#842029' }[item.submissionStatus] || '#495057')
+                                : (item.readyForSymposium ? '#ffffff' : '#28a745'),
                             fontSize: '11px',
                             fontWeight: '600',
-                            cursor: 'pointer',
+                            cursor: submissionMode ? 'default' : 'pointer',
                             transition: 'all 0.2s ease'
                         },
                         event: {
                             type: 'click',
                             method: (e) => {
                                 e.stopPropagation()
+                                if (submissionMode) return
                                 markReadyForSymposium(item)
                             }
                         },
                         event2: {
                             type: 'mouseenter',
                             method: (e) => {
-                                if (!item.readyForSymposium) {
+                                if (!submissionMode && !item.readyForSymposium) {
                                     e.target.style.backgroundColor = '#28a745'
                                     e.target.style.color = '#ffffff'
                                 }
@@ -705,7 +721,7 @@ export const QuarterlyMonitoringComponent = () => {
                         event3: {
                             type: 'mouseleave',
                             method: (e) => {
-                                if (!item.readyForSymposium) {
+                                if (!submissionMode && !item.readyForSymposium) {
                                     e.target.style.backgroundColor = 'transparent'
                                     e.target.style.color = '#28a745'
                                 }
@@ -739,6 +755,32 @@ export const QuarterlyMonitoringComponent = () => {
     }
 
     const createActionButtons = (item) => {
+        if (!submissionMode) {
+            return $({
+                tag: 'button',
+                text: 'Review',
+                att: { type: 'button' },
+                title: `Review reports for ${item.title || 'this project'}`,
+                style: {
+                    padding: '7px 12px',
+                    border: '1px solid #0d6efd',
+                    borderRadius: '7px',
+                    backgroundColor: '#ffffff',
+                    color: '#0d6efd',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    cursor: 'pointer'
+                },
+                event: {
+                    type: 'click',
+                    method: (event) => {
+                        event.stopPropagation()
+                        openSubmissionReview()
+                    }
+                }
+            })
+        }
+
         return $({
             tag: 'div',
             style: {
@@ -751,8 +793,8 @@ export const QuarterlyMonitoringComponent = () => {
                     tag: 'span',
                     att: { className: 'fa-solid fa-pen' },
                     style: {
-                        color: '#6c757d',
-                        cursor: 'pointer',
+                        color: submissionMode && item.submissionStatus === 'pending' ? '#adb5bd' : '#6c757d',
+                        cursor: submissionMode && item.submissionStatus === 'pending' ? 'not-allowed' : 'pointer',
                         padding: '8px',
                         borderRadius: '50%',
                         fontSize: '16px',
@@ -764,11 +806,17 @@ export const QuarterlyMonitoringComponent = () => {
                         alignItems: 'center',
                         justifyContent: 'center'
                     },
-                    title: 'Edit',
+                    title: submissionMode
+                        ? (item.submissionStatus === 'pending' ? 'Submission pending review' : item.submissionStatus === 'rejected' ? 'Resubmit rejected report' : 'Submit quarterly report')
+                        : 'Edit',
                     event: {
                         type: 'click',
                         method: (e) => {
                             e.stopPropagation()
+                            if (submissionMode && item.submissionStatus === 'pending') {
+                                showNotification('This quarter is pending RDE Office review', 'info')
+                                return
+                            }
                             openEditModal(item)
                         }
                     },
@@ -890,7 +938,7 @@ export const QuarterlyMonitoringComponent = () => {
                             child: [
                                 $({
                                     tag: 'h2',
-                                    text: `Edit Quarterly Report - ${currentQuarter} ${currentYear}`,
+                                    text: `${submissionMode ? 'Submit' : 'Edit'} Quarterly Report - ${currentQuarter} ${currentYear}`,
                                     style: {
                                         margin: '0',
                                         fontSize: '18px',
@@ -1600,7 +1648,7 @@ export const QuarterlyMonitoringComponent = () => {
                                         $({
                                             tag: 'button',
                                             att: { type: 'button' },
-                                            text: 'Save Changes',
+                                            text: submissionMode ? 'Submit to RDE Office' : 'Save Changes',
                                             style: {
                                                 padding: '10px 28px',
                                                 backgroundColor: '#0d6efd',
@@ -1653,7 +1701,15 @@ export const QuarterlyMonitoringComponent = () => {
     const saveMonitoringData = async () => {
         const form = document.getElementById('monitoring-form')
         const formData = new FormData(form)
-        formData.append('action', 'save')
+        if (submissionMode) {
+            formData.set('action', 'submit')
+            formData.set('research_id', formData.get('project_id'))
+            formData.set('start_date', formData.get('startDate') || '')
+            formData.set('fund_source', formData.get('fundSource') || '')
+            formData.set('status_value', formData.get('status') || '')
+        } else {
+            formData.append('action', 'save')
+        }
 
         showLoading()
         try {
@@ -1666,10 +1722,10 @@ export const QuarterlyMonitoringComponent = () => {
 
             if (result.success) {
                 closeModal()
-                showNotification('Monitoring data saved successfully', 'success')
+                showNotification(submissionMode ? 'Quarterly report submitted to the RDE Office' : 'Monitoring data saved successfully', 'success')
                 await refreshData()
             } else {
-                showNotification('Error saving monitoring data', 'error')
+                showNotification(result.message || (submissionMode ? 'Unable to submit quarterly report' : 'Error saving monitoring data'), 'error')
             }
         } catch (error) {
             console.error('Error saving monitoring data:', error)
@@ -1688,6 +1744,217 @@ export const QuarterlyMonitoringComponent = () => {
         const center = currentCenter === 'All Centers' ? null : currentCenter
         const campus = currentCampus === 'All Campuses' ? null : currentCampus
         await fetchMonitoringData(null, 'next', null, category, currentQuarter, currentYear, center, campus)
+    }
+
+    const openSubmissionReview = async () => {
+        const modal = document.createElement('div')
+        Object.assign(modal.style, {
+            position: 'fixed',
+            inset: '0',
+            zIndex: '5000',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '24px',
+            backgroundColor: 'rgba(0, 0, 0, 0.5)'
+        })
+
+        const dialog = document.createElement('section')
+        Object.assign(dialog.style, {
+            display: 'flex',
+            flexDirection: 'column',
+            width: 'min(1200px, 96vw)',
+            height: 'min(900px, 92vh)',
+            overflow: 'hidden',
+            borderRadius: '16px',
+            backgroundColor: '#ffffff',
+            color: '#0f172a',
+            fontFamily: 'Inter, Segoe UI, sans-serif'
+        })
+
+        const header = document.createElement('header')
+        Object.assign(header.style, {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            padding: '16px 20px',
+            borderBottom: '1px solid #e2e8f0'
+        })
+        const heading = document.createElement('h2')
+        heading.textContent = 'Quarterly report review'
+        heading.style.margin = '0'
+        const close = document.createElement('button')
+        close.type = 'button'
+        close.textContent = 'Close'
+        Object.assign(close.style, {
+            padding: '8px 14px',
+            border: '1px solid #cbd5e1',
+            borderRadius: '8px',
+            backgroundColor: '#ffffff',
+            cursor: 'pointer'
+        })
+        close.addEventListener('click', () => modal.remove())
+        header.append(heading, close)
+
+        const message = document.createElement('p')
+        message.setAttribute('role', 'status')
+        message.style.padding = '0 20px'
+        const submissions = document.createElement('div')
+        Object.assign(submissions.style, {
+            display: 'grid',
+            alignContent: 'start',
+            gap: '12px',
+            padding: '0 20px 20px',
+            overflowY: 'auto'
+        })
+        dialog.append(header, message, submissions)
+        modal.append(dialog)
+        document.body.append(modal)
+
+        const makeButton = (text, primary = false) => {
+            const button = document.createElement('button')
+            button.type = 'button'
+            button.textContent = text
+            Object.assign(button.style, {
+                padding: '8px 14px',
+                border: `1px solid ${primary ? '#1d4ed8' : '#cbd5e1'}`,
+                borderRadius: '8px',
+                backgroundColor: primary ? '#1d4ed8' : '#ffffff',
+                color: primary ? '#ffffff' : '#1e293b',
+                cursor: 'pointer'
+            })
+            return button
+        }
+
+        const review = async (control, id, decision, reason = '') => {
+            control.disabled = true
+            const formData = new FormData()
+            formData.set('action', 'review_submission')
+            formData.set('id', id)
+            formData.set('decision', decision)
+            formData.set('reason', reason)
+            try {
+                const response = await fetch('/quarterlyMonitoring', { method: 'POST', body: formData })
+                const result = await response.json()
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'The review decision could not be saved.')
+                }
+                await refreshData()
+                await loadSubmissions(result.message || 'Decision saved.')
+            } catch (error) {
+                console.error('Error reviewing quarterly report:', error)
+                message.textContent = error.message || 'The review decision could not be saved.'
+                control.disabled = false
+            }
+        }
+
+        const createSubmissionCard = (submission) => {
+            const card = document.createElement('article')
+            Object.assign(card.style, {
+                border: '1px solid #e2e8f0',
+                borderRadius: '12px',
+                padding: '16px',
+                backgroundColor: '#f8fafc'
+            })
+            const title = document.createElement('h3')
+            title.textContent = submission.title || 'Untitled project'
+            Object.assign(title.style, { margin: '0 0 8px', fontSize: '1rem' })
+            const role = submission.submitter_role === 'research_chair' ? 'Research Chair' : 'Faculty'
+            const summary = document.createElement('p')
+            summary.textContent = `${submission.submitter_name} (${role}) · ${submission.quarter} ${submission.year} · ${submission.submission_status}`
+            summary.style.color = '#475569'
+            const fields = document.createElement('dl')
+            Object.assign(fields.style, {
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+                gap: '8px 16px',
+                margin: '12px 0'
+            })
+            const values = [
+                ['Start date', submission.start_date || '—'],
+                ['Location', submission.location || '—'],
+                ['Fund source', submission.fund_source || '—'],
+                ['Completion', submission.completion == null ? '—' : `${submission.completion}%`],
+                ['Status', submission.status_value || '—'],
+                ['Remarks', submission.remarks || '—'],
+                ['Measures', submission.measures || '—']
+            ]
+            values.forEach(([label, value]) => {
+                const term = document.createElement('dt')
+                term.textContent = label
+                term.style.fontWeight = '700'
+                const description = document.createElement('dd')
+                description.textContent = value
+                Object.assign(description.style, { margin: '0', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+                fields.append(term, description)
+            })
+            card.append(title, summary, fields)
+
+            if (submission.submission_status === 'pending') {
+                const actions = document.createElement('div')
+                Object.assign(actions.style, { display: 'flex', gap: '8px', flexWrap: 'wrap' })
+                const accept = makeButton('Accept', true)
+                accept.addEventListener('click', () => review(accept, submission.id, 'accepted'))
+                const reject = makeButton('Reject')
+                const rejectionForm = document.createElement('form')
+                Object.assign(rejectionForm.style, { display: 'grid', gap: '8px', marginTop: '12px' })
+                rejectionForm.hidden = true
+                const reason = document.createElement('textarea')
+                reason.name = 'reason'
+                reason.required = true
+                reason.maxLength = 2000
+                reason.rows = 3
+                reason.placeholder = 'Enter a reason for rejection'
+                Object.assign(reason.style, {
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    padding: '8px',
+                    border: '1px solid #cbd5e1',
+                    borderRadius: '8px'
+                })
+                const confirm = makeButton('Confirm rejection', true)
+                confirm.type = 'submit'
+                reject.addEventListener('click', () => {
+                    rejectionForm.hidden = !rejectionForm.hidden
+                    if (!rejectionForm.hidden) reason.focus()
+                })
+                rejectionForm.addEventListener('submit', (event) => {
+                    event.preventDefault()
+                    if (reason.value.trim()) review(confirm, submission.id, 'rejected', reason.value.trim())
+                })
+                actions.append(accept, reject)
+                rejectionForm.append(reason, confirm)
+                card.append(actions, rejectionForm)
+            } else if (submission.rejection_reason) {
+                const reason = document.createElement('p')
+                reason.textContent = `Rejection reason: ${submission.rejection_reason}`
+                reason.style.color = '#991b1b'
+                card.append(reason)
+            }
+            return card
+        }
+
+        async function loadSubmissions(statusMessage = '') {
+            message.textContent = statusMessage || 'Loading submitted reports…'
+            try {
+                const formData = new FormData()
+                formData.set('action', 'list_submissions')
+                const response = await fetch('/quarterlyMonitoring', { method: 'POST', body: formData })
+                const result = await response.json()
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Unable to load quarterly reports.')
+                }
+                submissions.replaceChildren(...result.submissions.map(createSubmissionCard))
+                message.textContent = statusMessage || (result.submissions.length
+                    ? 'Accept a report to add its data to the monitoring table, or reject it with a reason.'
+                    : 'No quarterly reports have been submitted yet.')
+            } catch (error) {
+                console.error('Error loading quarterly reports:', error)
+                message.textContent = error.message || 'Unable to load quarterly reports.'
+            }
+        }
+
+        loadSubmissions()
     }
 
     const updateFilterButtons = (activeFilter) => {
@@ -2111,7 +2378,27 @@ export const QuarterlyMonitoringComponent = () => {
                             }
                         })
                     )
-                })
+                }),
+                ...(!submissionMode ? [$({
+                    tag: 'button',
+                    text: 'Review Submissions',
+                    att: { type: 'button' },
+                    style: {
+                        padding: '10px 16px',
+                        border: '1px solid #0d6efd',
+                        borderRadius: '10px',
+                        backgroundColor: '#0d6efd',
+                        color: '#ffffff',
+                        fontSize: '13px',
+                        fontWeight: '600',
+                        cursor: 'pointer',
+                        whiteSpace: 'nowrap'
+                    },
+                    event: {
+                        type: 'click',
+                        method: openSubmissionReview
+                    }
+                })] : [])
             ]
         })
     }
@@ -2601,7 +2888,7 @@ export const QuarterlyMonitoringComponent = () => {
             'Remarks',
             'Measures',
             'Actions',
-            'Mark As'
+            submissionMode ? 'Submission Status' : 'Mark As'
         ]
 
         fixedHeaders.forEach(header => {

@@ -1,4 +1,3 @@
-// researchEditModal.js
 import { $, ConfirmationAlert, Waiting, AlertModal, CustomModal, FileViewerModal } from '../../../lib/lib.js';
 
 export const ResearchEditModal = {
@@ -104,7 +103,6 @@ export const ResearchEditModal = {
                 }
             });
 
-            // Helper function to create file upload field
             const createFileUploadField = (label, fieldName, existingUrl, existingName, isRequired = false, isOptional = false) => {
                 const wrapper = $({
                     tag: 'div',

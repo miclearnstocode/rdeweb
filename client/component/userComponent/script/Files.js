@@ -8,14 +8,15 @@ export const Files=()=>{
             docs=el
         }
         const exit=$({
-            tag:'div',
+            tag:'button',
+            att: { type: 'button', className: 'system-files__close' },
 
             style:{
                 margin:'auto',
                 cursor: 'pointer',
                 display:'flex',
                 justifyContent:'center',
-                color:'deepskyblue'
+                color:'#1758bd'
             },
             event:{
                 type:'click',
@@ -41,7 +42,7 @@ export const Files=()=>{
                         margin:'auto',
                         marginLeft:'.5vw'
                     },
-                    text:'EXIT'
+                    text:'Close preview'
                 })
             ]
         })
@@ -52,10 +53,11 @@ export const Files=()=>{
                 position:'absolute',
                 left:'0',
                 top:'0',
-                backgroundColor:'#555',
+                backgroundColor:'#ffffff',
                 height:'100%',
                 width:'100%',
             },
+            att: { className: 'system-files__viewer' },
             elementHandler:getDocs,
             child:[
                 $({
@@ -64,7 +66,7 @@ export const Files=()=>{
                         width:'100%',
                         height:'90%',
                         margin:'auto',
-                        backgroundColor:'#333',
+                        backgroundColor:'#ffffff',
                     },
                     child:[
                         $({
@@ -123,7 +125,7 @@ export const Files=()=>{
                             marginBottom:'.5vh',
                             whiteSpace: 'nowrap',
                             color:'grey',
-                            textShadow:'-.1vw .1vh .3vw black, -.1vw .1vh .3vw #444'
+                            textShadow:'-.1vw .1vh .3vw black, -.1vw .1vh .3vw #e2e8f0'
                         },
                         att:{
                             className:'fa-solid fa-file-pdf'
@@ -133,9 +135,9 @@ export const Files=()=>{
                     $({
                         tag:'div',
                         style:{
-                            borderBottom:'solid thin lightskyblue',
-                            borderTop:'solid thin lightskyblue ',
-                            color:'lightskyblue',
+                            borderBottom:'solid thin #1758bd',
+                            borderTop:'solid thin #1758bd ',
+                            color:'#1758bd',
                             fontFamily:'monospace',
                             fontSize:'1vw'
                         },
@@ -170,7 +172,7 @@ export const Files=()=>{
 
             const Date=$({
                 tag:'div',
-                text:date.split(' ')[0],
+                text:date?.split(' ')[0] || '—',
                 style:{
 
                     width:'15%',
@@ -179,7 +181,7 @@ export const Files=()=>{
             })
             const Title=$({
                 tag:'div',
-                text:title,
+                text:title || 'Untitled document',
                 style:{
                     width:'55%',
                     textOverflow:'ellipsis',
@@ -196,7 +198,7 @@ export const Files=()=>{
             })
 
             return($({
-                tag:'div',
+                tag:'button',
                 style:{
                     width:'98%',
                     margin:'1vh auto',
@@ -209,7 +211,8 @@ export const Files=()=>{
                     fontSize:'1vw',
                 },
                 att:{
-                    className:'comListClas'
+                    className:'comListClas',
+                    type:'button'
                 },
                 child:[
                     Date,
@@ -246,21 +249,22 @@ export const Files=()=>{
 
             return($({
                 tag:'div',
+                att: { className: 'system-files__heading' },
                 style:{
                     height:'5%',
                     width:'100%',
-                    backgroundColor:'#444',
+                    backgroundColor:'#e2e8f0',
                     margin:'auto',
                     display: 'flex',
                 },
                 child:[
                     $({
-                        tag:'div',
-                        text:'Document',
+                        tag:'h2',
+                        text:'Documents',
                         style:{
                             margin:'auto',
                             fontFamily:'arial black, sans-serif',
-                            color:'#bbb',
+                            color:'#334155',
                             fontSize:'1.4vw'
                         }
                     })
@@ -293,11 +297,11 @@ export const Files=()=>{
                     style:{
                         width:'fit-content',
                         height:'fit-content',
-                        border:'solid thin #999',
+                        border:'solid thin #52657c',
                         margin:'auto',
                         marginLeft:'1vw',
                         display:'flex',
-                        backgroundColor:'#111',
+                        backgroundColor:'#f5f8fc',
                         borderRadius:'.5vw'
 
                     },
@@ -314,23 +318,21 @@ export const Files=()=>{
                                 paddingRight:'1vw',
                                 paddingLeft:'1vw',
                                 borderRadius: '1vw',
-                                color:'#bbb',
+                                color:'#334155',
                                 fontSize:'1.2vw'
                             },
                             att:{
-                                placeholder:'Enter text here'
+                                placeholder:'Search documents',
+                                type:'search'
                             },
+                            elementHandler: (input) => input.setAttribute('aria-label', 'Search documents'),
                             event:{
                                 type:'input',
                                 method:(ev)=>{
-                                    const child=bodyPCon.childNodes
-                                    for(let x=0;x<child.length;x++){
-                                        if(child[x].innerText.toUpperCase().replace(' ','').includes(ev.target.value.toUpperCase().replace(' ',''))){
-                                            child[x].style.display='block'
-                                        }else {
-                                            child[x].style.display='none'
-                                        }
-                                    }
+                                    const query = ev.target.value.trim().toLowerCase();
+                                    bodyPCon?.querySelectorAll('.comListClas').forEach(row => {
+                                        row.hidden = !row.textContent.toLowerCase().includes(query);
+                                    });
                                 }
                             }
                         })
@@ -343,11 +345,11 @@ export const Files=()=>{
                         style:{
                             width:'fit-content',
                             height:'fit-content',
-                            border:'solid thin #999',
+                            border:'solid thin #52657c',
                             margin:'auto',
                             marginLeft:'1vw',
                             display:'flex',
-                            backgroundColor:'#111',
+                            backgroundColor:'#f5f8fc',
                             borderRadius:'.5vw'
                         },
                         child:[
@@ -358,7 +360,7 @@ export const Files=()=>{
                                     fontSize:'1.5vw',
                                     marginLeft:'1vw',
                                     marginRight:'1vw',
-                                    color:'#999',
+                                    color:'#52657c',
                                 },
                                 att:{
                                     className:'fa-solid fa-file-circle-exclamation'
@@ -374,7 +376,7 @@ export const Files=()=>{
                                     border:'none',
                                     outline:'none',
                                     backgroundColor:'transparent',
-                                    color:'#bbb',
+                                    color:'#334155',
                                     fontSize:'1vw'
                                 },
                                 event:{
@@ -384,11 +386,12 @@ export const Files=()=>{
                                     }
                                 },
                                 elementHandler:(el)=>{
+                                    el.setAttribute('aria-label', 'Document type');
                                     el.appendChild($({
                                         tag:'option',
                                         text:"All Document",
                                         style:{
-                                            backgroundColor:'#222'
+                                            backgroundColor:'#ffffff'
                                         }
                                     }))
                                     const req=new Request('/getDocType')
@@ -405,7 +408,7 @@ export const Files=()=>{
                                                 tag:'option',
                                                 text:val.name,
                                                 style:{
-                                                    backgroundColor:'#222'
+                                                    backgroundColor:'#ffffff'
                                                 }
                                             }))
                                         })
@@ -472,7 +475,7 @@ export const Files=()=>{
                                     marginBottom:'auto',
                                     marginLeft:'1vw',
                                     marginRight:'1vw',
-                                    color:'lightskyblue',
+                                    color:'#1758bd',
                                     cursor: 'pointer'
                                 }
                             }),
@@ -482,6 +485,7 @@ export const Files=()=>{
 
                 return($({
                     tag:'div',
+                    att: { className: 'system-files__toolbar' },
                     style:{
                         height:'10%',
                         width:'100%',
@@ -519,8 +523,7 @@ export const Files=()=>{
                                 campus:val.campus,
                                 docId:val.docid,
                                 title:val.title,
-                             //   docType:val.doc_type
-                                docType:"Sample document Type",
+                                docType:val.doc_type || 'Communication',
                             }),el.childNodes[0])
                             /*
                             el.insertBefore(File({
@@ -537,11 +540,11 @@ export const Files=()=>{
 
                 return($({
                     tag:'div',
+                    att: { className: 'system-files__list' },
                     style:{
                         width:'100%',
                         height:'90%',
-                        backgroundColor:'rgba(100,100,100,0.3)',
-                        boxShadow: 'inset .3vw .3vw 2vh .1vh black',
+                        backgroundColor:'#ffffff',
                         overflowY:'auto',
                     },
                     elementHandler:getFileHolder,
@@ -550,11 +553,12 @@ export const Files=()=>{
             }
             return($({
                 tag:'div',
+                att: { className: 'system-files__body' },
                 style:{
                     height:'95%',
                     width:'100%',
                     margin:'auto',
-                    backgroundColor:'rgba(0,0,0,0.2)',
+                    backgroundColor:'#ffffff',
                 },
                 child:[
 
@@ -565,12 +569,13 @@ export const Files=()=>{
         }
 
         return($({
-            tag:'div',
+            tag:'section',
+            att: { className: 'system-files__panel' },
             style:{
                 width:'59%',
                 height: '98%',
                 margin: 'auto',
-                border:'solid thin #444',
+                border:'solid thin #e2e8f0',
             },
             child:[
                 headTab(),
@@ -588,13 +593,14 @@ export const Files=()=>{
         }
 
         return($({
-            tag:'div',
+            tag:'section',
+            att: { className: 'system-files__panel system-files__other' },
             style:{
                 width:'39%',
                 height: '98%',
                 border:'solid thin rgba(200,200,200,0.2)',
                 margin:'auto',
-                backgroundColor: 'rgba(0,0,0,0.2)'
+                backgroundColor: '#ffffff'
             },
             child:[
                 $({
@@ -603,10 +609,11 @@ export const Files=()=>{
                         fontFamily:'Segoe UI Historic, Segoe UI, Helvetica, Arial, sans-serif',
                         fontSize:'1vw',
                         fontWeight:'bold',
-                        color:'#999',
+                        color:'#52657c',
                         margin:'1vh auto',
                         textAlign:'center'
                     },
+                    att: { className: 'system-files__other-heading' },
                     text:'All Communication Files'
                 })
             ]
@@ -616,12 +623,13 @@ export const Files=()=>{
 
     return($({
         tag:'div',
+        att: { className: 'system-files' },
         style:{
             height:'100%',
             width: '100%',
             display:'flex',
             justifyContent:'center',
-            backgroundColor:'#333',
+            backgroundColor:'#ffffff',
             position: 'relative'
         },
         elementHandler:getFramFile,

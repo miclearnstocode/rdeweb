@@ -569,3 +569,7 @@
 .shadow-hover:hover {
     box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
 }
+.modern-user-panel:has(> .modern-frame > .page-wrapper > .user-research-documents),
+.modern-frame:has(> .page-wrapper > .user-research-documents) {
+    background: #fff;
+}

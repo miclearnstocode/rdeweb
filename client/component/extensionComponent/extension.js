@@ -732,7 +732,7 @@ const openViewExtensionModal = () => {
 
 export const Extension = () => {
     // Utility to update stats cards
-    const updateStatsFromData = (total, pending, accepted, rejected) => {
+    const updateStatsFromData = (total, pending, accepted, rejected, eventType = '') => {
         const statsContainer = document.querySelector('.stats-container')
         if (!statsContainer) return
 
@@ -742,6 +742,27 @@ export const Extension = () => {
             statValues[1].innerText = pending
             statValues[2].innerText = accepted
             statValues[3].innerText = rejected
+        }
+
+        // Update stat labels based on event type
+        const statLabels = statsContainer.querySelectorAll('.stat-label')
+        const statSubLabels = statsContainer.querySelectorAll('.stat-sub-label')
+        
+        const isSymposium = eventType && eventType.toLowerCase().includes('symposium')
+        const statusLabels = isSymposium 
+            ? ['Pending Paper', 'Accepted Paper', 'Rejected Paper']
+            : ['Pending Proposal', 'Accepted Proposal', 'Rejected Proposal']
+        
+        if (statLabels.length >= 4) {
+            statLabels[1].innerText = statusLabels[0]
+            statLabels[2].innerText = statusLabels[1]
+            statLabels[3].innerText = statusLabels[2]
+        }
+        
+        if (statSubLabels.length >= 4) {
+            statSubLabels[1].innerText = isSymposium ? 'Awaiting paper review' : 'Awaiting proposal review'
+            statSubLabels[2].innerText = isSymposium ? 'Approved papers' : 'Approved proposals'
+            statSubLabels[3].innerText = isSymposium ? 'Returned for revision' : 'Returned for revision'
         }
     }
 
@@ -785,12 +806,26 @@ export const Extension = () => {
         date_completed: null
     }
 
-    // Status badge styling
-    const getStatusBadge = (status) => {
+    // Status badge styling with dynamic labels
+    const getStatusBadge = (status, eventType = '') => {
+        const isSymposium = eventType && eventType.toLowerCase().includes('symposium')
+        
         const styles = {
-            pending: { bg: '#E6A017', text: 'Pending Proposal', icon: 'fa-clock' },
-            accepted: { bg: '#2E7D32', text: 'Proposal Accepted', icon: 'fa-check-circle' },
-            rejected: { bg: '#D32F2F', text: 'Rejected Proposal', icon: 'fa-times-circle' },
+            pending: { 
+                bg: '#E6A017', 
+                text: isSymposium ? 'Pending Paper' : 'Pending Proposal', 
+                icon: 'fa-clock' 
+            },
+            accepted: { 
+                bg: '#2E7D32', 
+                text: isSymposium ? 'Paper Accepted' : 'Proposal Accepted', 
+                icon: 'fa-check-circle' 
+            },
+            rejected: { 
+                bg: '#D32F2F', 
+                text: isSymposium ? 'Paper Rejected' : 'Proposal Rejected', 
+                icon: 'fa-times-circle' 
+            },
             review: { bg: '#1976D2', text: 'Under Review', icon: 'fa-eye' },
             revision_pending: { bg: '#7B1FA2', text: 'Waiting for Revised Paper', icon: 'fa-exclamation-circle' },
             revision_submitted: { bg: '#4527A0', text: 'Revised Paper Submitted', icon: 'fa-paper-plane' },
@@ -1947,9 +1982,52 @@ export const Extension = () => {
             titleCellContent.appendChild(titleText)
         }
 
+        // ===== CREATE EVENT NAME CELL WITH ICON =====
+        const eventName = doc.eventName
+
+        // Determine icon based on event name
+        const isSymposiumEvent = eventName && eventName.toLowerCase().includes('symposium')
+        const isInHouseEvent = eventName && eventName.toLowerCase().includes('in-house')
+        const isPosterEvent = eventName && eventName.toLowerCase().includes('poster')
+
+        let iconClass = 'fa-calendar-alt'
+        let iconColor = '#1976D2'
+
+        if (isSymposiumEvent) {
+            iconClass = 'fa-microphone'
+            iconColor = '#9C27B0'
+        } else if (isInHouseEvent) {
+            iconClass = 'fa-building'
+            iconColor = '#4CAF50'
+        } else if (isPosterEvent) {
+            iconClass = 'fa-image'
+            iconColor = '#E91E63'
+        }
+
+        const eventNameCell = $({
+            tag: 'div',
+            style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+            },
+            child: [
+                $({
+                    tag: 'i',
+                    att: { className: `fas ${iconClass}` },
+                    style: { color: iconColor, fontSize: '14px', width: '16px' }
+                }),
+                $({
+                    tag: 'span',
+                    text: eventName,
+                    style: { fontWeight: '500' }
+                })
+            ]
+        })
+
         const cells = [
-            doc.eventName || '—',
-            getStatusBadge(status),
+            eventNameCell,  // Now using the DOM element with icon
+            getStatusBadge(status, doc.eventName),
             titleCellContent,
             doc.presenter || '—',
             doc.author || '—',
@@ -4117,11 +4195,89 @@ export const Extension = () => {
         })
 
         const stats = [
-            { label: 'Total Documents', value: '0', icon: 'fa-file-alt', color: '#2196F3' },
-            { label: 'Pending Proposal/Paper', value: '0', icon: 'fa-clock', color: '#FF9800' },
-            { label: 'Accepted Proposal/Paper', value: '0', icon: 'fa-check-circle', color: '#4CAF50' },
-            { label: 'Rejected Proposal/Paper', value: '0', icon: 'fa-times-circle', color: '#f44336' }
+            { label: 'Total Documents', value: '0', icon: 'fa-file-alt', color: '#1976D2', bgColor: '#E3F2FD', filter: 'all' },
+            { label: 'Pending Proposal/Paper', value: '0', icon: 'fa-clock', color: '#FF9800', bgColor: '#FFF3E0', filter: 'pending' },
+            { label: 'Accepted Proposal/Paper', value: '0', icon: 'fa-check-circle', color: '#4CAF50', bgColor: '#E8F5E9', filter: 'accepted' },
+            { label: 'Rejected Proposal/Paper', value: '0', icon: 'fa-times-circle', color: '#f44336', bgColor: '#FFEBEE', filter: 'rejected' }
         ]
+
+        const activeFilters = { status: 'all', search: '' }
+
+        const filterTable = (statusFilter = 'all', searchTerm = '') => {
+            activeFilters.status = statusFilter
+            activeFilters.search = searchTerm.toLowerCase().trim()
+            
+            const rows = documentsTable.querySelectorAll('tbody tr:not(.empty-state-row):not(.loading-row)')
+            let visibleCount = 0
+            
+            rows.forEach(row => {
+                let showRow = true
+                
+                // Status filter
+                if (statusFilter !== 'all') {
+                    const statusCell = row.cells[1]
+                    if (statusCell) {
+                        const statusText = statusCell.innerText.toLowerCase()
+                        const statusMap = {
+                            'pending': ['pending proposal', 'pending paper'],
+                            'accepted': ['accepted proposal', 'accepted paper'],
+                            'rejected': ['rejected proposal', 'rejected paper']
+                        }
+                        const matchingStatuses = statusMap[statusFilter] || []
+                        const isMatching = matchingStatuses.some(s => statusText.includes(s))
+                        if (!isMatching) {
+                            showRow = false
+                        }
+                    }
+                }
+                
+                // Search filter
+                if (showRow && searchTerm.trim() !== '') {
+                    const searchableText = row.innerText.toLowerCase()
+                    if (!searchableText.includes(searchTerm.toLowerCase().trim())) {
+                        showRow = false
+                    }
+                }
+                
+                row.style.display = showRow ? '' : 'none'
+                if (showRow) visibleCount++
+            })
+            
+            // Show empty message if no results
+            const emptyRow = documentsTable.querySelector('.filter-empty-row')
+            if (visibleCount === 0) {
+                if (!emptyRow) {
+                    const newEmptyRow = $({
+                        tag: 'tr',
+                        att: { className: 'filter-empty-row' },
+                        child: [
+                            $({
+                                tag: 'td',
+                                att: { colSpan: 8 },
+                                style: { padding: '60px', textAlign: 'center', color: '#666' },
+                                child: [
+                                    $({ tag: 'i', att: { className: 'fas fa-search' }, style: { fontSize: '48px', display: 'block', marginBottom: '16px', color: '#94a3b8' } }),
+                                    $({ tag: 'div', text: 'No matching documents found', style: { fontSize: '16px', marginBottom: '8px', color: '#1a2a3a', fontWeight: '500' } }),
+                                    $({ tag: 'div', text: statusFilter !== 'all' ? `Try clearing the "${statusFilter}" filter` : 'Try adjusting your search', style: { fontSize: '14px', color: '#94a3b8' } })
+                                ]
+                            })
+                        ]
+                    })
+                    documentsTable.querySelector('tbody').appendChild(newEmptyRow)
+                }
+            } else {
+                if (emptyRow) emptyRow.remove()
+            }
+            
+            // Update stats with visible count
+            const statsContainer = document.querySelector('.stats-container')
+            if (statsContainer) {
+                const statValues = statsContainer.querySelectorAll('.stat-value')
+                if (statValues.length >= 4) {
+                    statValues[0].innerText = visibleCount
+                }
+            }
+        }
 
         stats.forEach((stat, index) => {
             const card = $({
@@ -4133,41 +4289,86 @@ export const Extension = () => {
                     border: '1px solid #e8ecf0',
                     boxShadow: '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)',
                     transition: 'all 0.3s ease',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    position: 'relative'
+                },
+                att: { 
+                    className: 'stat-card',
+                    'data-filter': stat.filter 
                 },
                 event: {
-                    type: 'mouseenter',
-                    method: (e) => {
+                    type: 'click',
+                    method: () => {
+                        // Reset active state on all cards
+                        const allCards = statsContainer.querySelectorAll('.stat-card')
+                        allCards.forEach(c => {
+                            c.style.borderColor = '#e8ecf0'
+                            c.style.backgroundColor = '#ffffff'
+                            c.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)'
+                        })
+                        
+                        // Highlight clicked card
+                        card.style.borderColor = stat.color
+                        card.style.backgroundColor = stat.bgColor
+                        card.style.boxShadow = `0 4px 16px ${stat.color}25`
+                        
+                        // Apply filter
+                        const filter = stat.filter
+                        const searchInput = document.querySelector('.table-search-input')
+                        if (searchInput) {
+                            searchInput.value = ''
+                        }
+                        filterTable(filter, '')
+                    },
+                    type2: 'mouseenter',
+                    method2: (e) => {
                         e.currentTarget.style.transform = 'translateY(-4px)';
                         e.currentTarget.style.boxShadow = '0 12px 24px rgba(0,0,0,0.08), 0 4px 8px rgba(0,0,0,0.04)';
                         e.currentTarget.style.borderColor = stat.color;
                     },
-                    type2: 'mouseleave',
-                    method2: (e) => {
-                        e.currentTarget.style.transform = 'translateY(0)';
-                        e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)';
-                        e.currentTarget.style.borderColor = '#e8ecf0';
+                    type3: 'mouseleave',
+                    method3: (e) => {
+                        // Only reset if not actively selected
+                        if (e.currentTarget.style.borderColor !== stat.color || !e.currentTarget.style.borderColor.includes(stat.color)) {
+                            e.currentTarget.style.transform = 'translateY(0)';
+                            e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)';
+                            e.currentTarget.style.borderColor = '#e8ecf0';
+                            e.currentTarget.style.backgroundColor = '#ffffff';
+                        }
                     }
                 },
                 child: [
                     $({
                         tag: 'div',
-                        style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' },
+                        style: { 
+                            display: 'flex', 
+                            alignItems: 'center', 
+                            justifyContent: 'space-between', 
+                            marginBottom: '16px' 
+                        },
                         child: [
                             $({
                                 tag: 'span',
                                 text: stat.label,
-                                style: { color: '#5a6874', fontSize: '14px', fontWeight: '500', letterSpacing: '0.3px' }
+                                style: { 
+                                    color: '#5a6874', 
+                                    fontSize: '14px', 
+                                    fontWeight: '500', 
+                                    letterSpacing: '0.3px' 
+                                },
+                                att: { className: 'stat-label' }
                             }),
                             $({
                                 tag: 'div',
                                 style: {
-                                    backgroundColor: `${stat.color}10`,
+                                    backgroundColor: stat.bgColor,
                                     borderRadius: '12px',
                                     padding: '8px',
                                     display: 'flex',
                                     alignItems: 'center',
-                                    justifyContent: 'center'
+                                    justifyContent: 'center',
+                                    width: '40px',
+                                    height: '40px'
                                 },
                                 child: [
                                     $({
@@ -4182,7 +4383,12 @@ export const Extension = () => {
                     $({
                         tag: 'div',
                         text: stat.value,
-                        style: { color: '#1a2a3a', fontSize: '32px', fontWeight: '700', letterSpacing: '-0.5px' },
+                        style: { 
+                            color: '#1a2a3a', 
+                            fontSize: '32px', 
+                            fontWeight: '700', 
+                            letterSpacing: '-0.5px' 
+                        },
                         att: { className: 'stat-value' }
                     }),
                     $({
@@ -4192,7 +4398,8 @@ export const Extension = () => {
                             $({
                                 tag: 'span',
                                 text: index === 0 ? 'Total submissions' : index === 1 ? 'Awaiting review' : index === 2 ? 'Approved documents' : 'Returned for revision',
-                                style: { color: '#8a9aa8', fontSize: '12px', fontWeight: '400' }
+                                style: { color: '#8a9aa8', fontSize: '12px', fontWeight: '400' },
+                                att: { className: 'stat-sub-label' }
                             })
                         ]
                     })
@@ -4212,6 +4419,114 @@ export const Extension = () => {
                 boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
             }
         })
+
+        // ===== SEARCH BAR (Moved here after tableContainer is defined) =====
+        const searchBarWrapper = $({
+            tag: 'div',
+            style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+                marginBottom: '16px',
+                padding: '0 4px'
+            }
+        })
+
+        const searchIcon = $({
+            tag: 'i',
+            att: { className: 'fas fa-search' },
+            style: { color: '#94a3b8', fontSize: '16px' }
+        })
+
+        const searchInput = $({
+            tag: 'input',
+            att: { 
+                type: 'text', 
+                placeholder: 'Search by event name, campus, author, co-author, presenter, or title...',
+                className: 'table-search-input'
+            },
+            style: {
+                flex: 1,
+                padding: '12px 16px',
+                backgroundColor: '#f8fafc',
+                border: '1px solid #e8ecf0',
+                borderRadius: '12px',
+                color: '#1a2a3a',
+                fontSize: '14px',
+                transition: 'all 0.2s ease',
+                outline: 'none'
+            },
+            event: {
+                type: 'focus',
+                method: (e) => {
+                    e.currentTarget.style.borderColor = '#1976D2';
+                    e.currentTarget.style.backgroundColor = '#ffffff';
+                    e.currentTarget.style.boxShadow = '0 0 0 4px rgba(25, 118, 210, 0.1)';
+                },
+                type2: 'blur',
+                method2: (e) => {
+                    e.currentTarget.style.borderColor = '#e8ecf0';
+                    e.currentTarget.style.backgroundColor = '#f8fafc';
+                    e.currentTarget.style.boxShadow = 'none';
+                },
+                type3: 'input',
+                method3: (e) => {
+                    // Reset active stat card when searching
+                    const allCards = statsContainer.querySelectorAll('.stat-card')
+                    allCards.forEach(c => {
+                        c.style.borderColor = '#e8ecf0'
+                        c.style.backgroundColor = '#ffffff'
+                        c.style.boxShadow = '0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.03)'
+                    })
+                    filterTable('all', e.target.value)
+                }
+            }
+        })
+
+        const clearSearchBtn = $({
+            tag: 'button',
+            style: {
+                display: 'none',
+                background: 'transparent',
+                border: 'none',
+                color: '#94a3b8',
+                cursor: 'pointer',
+                padding: '8px',
+                fontSize: '14px',
+                borderRadius: '8px',
+                transition: 'all 0.2s ease'
+            },
+            child: [
+                $({ tag: 'i', att: { className: 'fas fa-times-circle' }, style: { fontSize: '18px' } })
+            ],
+            event: {
+                type: 'click',
+                method: () => {
+                    searchInput.value = ''
+                    clearSearchBtn.style.display = 'none'
+                    filterTable('all', '')
+                },
+                type2: 'mouseenter',
+                method2: (e) => {
+                    e.currentTarget.style.color = '#ef4444'
+                    e.currentTarget.style.backgroundColor = '#fef2f2'
+                },
+                type3: 'mouseleave',
+                method3: (e) => {
+                    e.currentTarget.style.color = '#94a3b8'
+                    e.currentTarget.style.backgroundColor = 'transparent'
+                }
+            }
+        })
+
+        // Show clear button when typing
+        searchInput.addEventListener('input', (e) => {
+            clearSearchBtn.style.display = e.target.value.length > 0 ? 'block' : 'none'
+        })
+
+        searchBarWrapper.appendChild(searchIcon)
+        searchBarWrapper.appendChild(searchInput)
+        searchBarWrapper.appendChild(clearSearchBtn)
 
         const table = $({
             tag: 'table',
@@ -4268,8 +4583,7 @@ export const Extension = () => {
         container.appendChild(header)
         container.appendChild(statsContainer)
         container.appendChild(tableContainer)
-
-
+        container.insertBefore(searchBarWrapper, tableContainer)
 
         const showEmptyState = () => {
             const emptyRow = $({ tag: 'tr', att: { className: 'empty-state-row' } })

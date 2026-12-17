@@ -1054,6 +1054,7 @@ class CompletedResearchAPI {
             
             $whereSql = implode(" AND ", $whereClauses);
             
+            // Include rf.center and paper_trail_no for lookup
             $query = "SELECT 
                         rf.id,
                         rf.author,
@@ -1102,6 +1103,45 @@ class CompletedResearchAPI {
                 throw new Exception("Query failed: " . $this->con->error);
             }
             
+            // Collect all paper_trail_no to lookup centers for in-house papers
+            $paperTrailNos = [];
+            $rows = [];
+            while ($row = $result->fetch_assoc()) {
+                $rows[] = $row;
+                if (!empty($row['paper_trail_no'])) {
+                    $paperTrailNos[] = $row['paper_trail_no'];
+                }
+            }
+            
+            // If we have paper trail numbers, lookup their centers from the researchfile table
+            $centerLookup = [];
+            if (!empty($paperTrailNos)) {
+                $placeholders = implode(',', array_fill(0, count($paperTrailNos), '?'));
+                $lookupQuery = "SELECT paper_trail_no, center, campus 
+                            FROM researchfile 
+                            WHERE paper_trail_no IN ($placeholders) 
+                            AND event_id IS NOT NULL 
+                            AND event_id != '' 
+                            AND (center IS NOT NULL AND center != '')";
+                
+                $stmt = $this->con->prepare($lookupQuery);
+                if ($stmt) {
+                    $types = str_repeat('s', count($paperTrailNos));
+                    $stmt->bind_param($types, ...$paperTrailNos);
+                    $stmt->execute();
+                    $lookupResult = $stmt->get_result();
+                    
+                    while ($lookupRow = $lookupResult->fetch_assoc()) {
+                        $paperTrailNos[] = $lookupRow['paper_trail_no'];
+                        $centerLookup[$lookupRow['paper_trail_no']] = [
+                            'center' => $lookupRow['center'],
+                            'campus' => $lookupRow['campus']
+                        ];
+                    }
+                    $stmt->close();
+                }
+            }
+            
             // Collect data
             $exportData = [];
             $formatDate = function($date) {
@@ -1109,11 +1149,11 @@ class CompletedResearchAPI {
                 return date('M-d-Y', strtotime($date));
             };
             
-            while ($row = $result->fetch_assoc()) {
-                // Parse authors - improved version with comma separation
+            foreach ($rows as $row) {
+                // Parse authors
                 $authors = [];
                 
-                // Helper function to extract names from string with newlines
+                // Helper function to extract names
                 $extractNames = function($input) use (&$authors) {
                     if (empty($input) || $input === 'NULL' || $input === null) {
                         return;
@@ -1121,14 +1161,12 @@ class CompletedResearchAPI {
                     
                     $input = trim($input);
                     
-                    // Check if it's JSON
                     if (strpos($input, '[') === 0 || strpos($input, '{') === 0) {
                         $decoded = json_decode($input, true);
                         if (is_array($decoded)) {
                             foreach ($decoded as $item) {
                                 if (!empty($item) && $item !== 'NULL') {
                                     $item = trim($item);
-                                    // Split by newlines if present
                                     if (strpos($item, "\n") !== false || strpos($item, "\r") !== false) {
                                         $parts = preg_split('/\r\n|\r|\n/', $item);
                                         foreach ($parts as $part) {
@@ -1146,24 +1184,20 @@ class CompletedResearchAPI {
                         }
                     }
                     
-                    // Split by newlines
                     if (strpos($input, "\n") !== false || strpos($input, "\r") !== false) {
                         $parts = preg_split('/\r\n|\r|\n/', $input);
                         foreach ($parts as $part) {
                             $part = trim($part);
                             if (!empty($part) && $part !== 'NULL') {
-                                // Remove quotes if present
                                 $part = trim($part, '"\'');
                                 $authors[] = $part;
                             }
                         }
                     } else {
-                        // Split by commas
                         $parts = explode(',', $input);
                         foreach ($parts as $part) {
                             $part = trim($part);
                             if (!empty($part) && $part !== 'NULL') {
-                                // Remove quotes if present
                                 $part = trim($part, '"\'');
                                 $authors[] = $part;
                             }
@@ -1187,26 +1221,37 @@ class CompletedResearchAPI {
                     return !empty($name) && $name !== 'NULL' && $name !== '—' && $name !== '""' && $name !== "''";
                 })));
                 
-                // Format authors with commas - each author with a comma at the end (except last)
+                // Format authors with semicolon separator
                 $authorsStr = '';
                 if (!empty($authors)) {
-                    $formattedAuthors = [];
-                    $totalAuthors = count($authors);
-                    foreach ($authors as $index => $author) {
-                        $author = trim($author);
-                        // Remove extra quotes if present
-                        $author = trim($author, '"\'');
-                        if (!empty($author)) {
-                            // Add comma after each author except the last one
-                            if ($index < $totalAuthors - 1) {
-                                $formattedAuthors[] = $author . ',';
-                            } else {
-                                $formattedAuthors[] = $author;
+                    $authorsStr = implode('; ', $authors);
+                }
+                
+                // Determine campus/center:
+                // 1. First try the current row's campus
+                // 2. If empty, try the current row's center
+                // 3. If still empty, lookup by paper_trail_no from the lookup table
+                $campusValue = $row['campus'] ?? '';
+                if (empty($campusValue) || $campusValue === 'NULL' || $campusValue === '—') {
+                    $campusValue = $row['center'] ?? '';
+                    if (empty($campusValue) || $campusValue === 'NULL' || $campusValue === '—') {
+                        // Lookup by paper_trail_no
+                        $paperTrailNo = $row['paper_trail_no'] ?? '';
+                        if (!empty($paperTrailNo) && isset($centerLookup[$paperTrailNo])) {
+                            $lookupData = $centerLookup[$paperTrailNo];
+                            // Prefer campus from lookup, then center
+                            if (!empty($lookupData['campus']) && $lookupData['campus'] !== 'NULL' && $lookupData['campus'] !== '—') {
+                                $campusValue = $lookupData['campus'];
+                            } elseif (!empty($lookupData['center']) && $lookupData['center'] !== 'NULL' && $lookupData['center'] !== '—') {
+                                $campusValue = $lookupData['center'];
                             }
                         }
                     }
-                    // Join with line breaks for Excel display
-                    $authorsStr = implode("\n", $formattedAuthors);
+                }
+                
+                // Final fallback
+                if (empty($campusValue) || $campusValue === 'NULL' || $campusValue === '—') {
+                    $campusValue = '—';
                 }
                 
                 // Build row data based on selected columns
@@ -1217,7 +1262,7 @@ class CompletedResearchAPI {
                             $rowData[$label] = $row['paper_trail_no'] ?? '—';
                             break;
                         case 'campus':
-                            $rowData[$label] = $row['campus'] ?? '—';
+                            $rowData[$label] = $campusValue;
                             break;
                         case 'category':
                             $rowData[$label] = $row['category'] ?? '—';

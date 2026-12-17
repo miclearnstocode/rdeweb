@@ -1,0 +1,614 @@
+.modern-user-panel:has(> .modern-frame > .page-wrapper > .proposal-share),
+.modern-frame:has(> .page-wrapper > .proposal-share) {
+    background: #fff;
+}
+
+.proposal-share {
+    --share-ink: #14243b;
+    --share-muted: #52657c;
+    --share-border: #dce5ef;
+    --share-accent: #1758bd;
+    --share-soft: #f5f8fc;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid var(--share-border);
+    border-radius: 18px;
+    color: var(--share-ink);
+    color-scheme: light;
+    font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.proposal-share .navApp {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    height: auto;
+    padding: 12px clamp(14px, 2.4vw, 28px);
+    border-bottom: 1px solid var(--share-border);
+    background: #fff;
+}
+
+.proposal-share .botNavApp {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    height: auto;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--share-muted);
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.proposal-share .botNavApp:hover,
+.proposal-share .activeBotNav {
+    border-color: #d4e4fd;
+    background: #edf4ff;
+    color: var(--share-accent);
+}
+
+.proposal-share .activeBotNav > span {
+    color: inherit !important;
+}
+
+.proposal-share .botNavApp > div {
+    position: static !important;
+    padding: 1px 6px !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #eaf2ff !important;
+    color: var(--share-accent) !important;
+    font-size: .75rem !important;
+}
+
+.proposal-share .framesCrea {
+    width: 100%;
+    min-width: 0;
+    flex: 1 0 auto;
+    background: #fff;
+}
+
+.proposal-share .shareFrame {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(14px, 2vw, 24px);
+    width: 100%;
+    height: auto;
+    padding: clamp(14px, 2.4vw, 28px);
+}
+
+.proposal-share .divShare {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    margin: 0;
+    padding: clamp(14px, 2vw, 22px);
+    border: 1px solid var(--share-border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(24 55 88 / 5%);
+}
+
+.proposal-share .rightLeb {
+    height: auto !important;
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--share-border);
+    color: var(--share-ink);
+    font: 650 1.13rem/1.4 Inter, "Segoe UI", sans-serif !important;
+    text-align: left;
+}
+
+.proposal-share__upload form {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.proposal-share__upload form > div {
+    min-width: 0;
+    margin: 0 !important;
+    color: var(--share-ink) !important;
+}
+
+.proposal-share__upload form > div > div {
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    color: var(--share-ink);
+    font-size: .9rem !important;
+}
+
+.proposal-share__upload form > div > div > i:not([class]) {
+    color: var(--share-muted) !important;
+    font: inherit !important;
+}
+
+.proposal-share__upload form > div:has(#approval-file-input),
+.proposal-share__upload form > div > div:has(> :is(input[type="search"], select, textarea)) {
+    box-sizing: border-box;
+    align-items: center;
+    width: 100% !important;
+    min-height: 44px;
+    margin: 6px 0 0 !important;
+    padding: 8px 12px !important;
+    border: 1px solid var(--share-border) !important;
+    border-radius: 9px;
+    background: var(--share-soft) !important;
+}
+
+.proposal-share__upload form > div:has(#approval-file-input) {
+    min-height: 64px;
+    border-style: dashed !important;
+    border-color: #a8c5ee !important;
+    background: #f3f8ff !important;
+}
+
+.proposal-share__upload #approval-file-input {
+    position: absolute;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    visibility: visible !important;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.proposal-share__upload div:has(> #approval-file-input) {
+    height: 42px;
+}
+
+.proposal-share__upload #approval-file-input + div {
+    display: grid;
+    align-items: center;
+    padding: 0 6px;
+    overflow: hidden;
+    color: var(--share-ink) !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+}
+
+.proposal-share__upload form :is(input[type="search"], select, textarea) {
+    min-width: 0;
+    color: var(--share-ink) !important;
+    font: 400 .9rem/1.45 Inter, "Segoe UI", sans-serif !important;
+}
+
+.proposal-share__upload form textarea {
+    min-height: 92px;
+}
+
+.proposal-share__upload form .fa-solid {
+    color: var(--share-accent) !important;
+    font-size: 1rem !important;
+}
+
+.proposal-share__upload .SubmitApproval input[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 16px;
+    border: 1px solid var(--share-accent);
+    border-radius: 8px;
+    background: var(--share-accent);
+    color: #fff;
+    font: 650 .95rem/1.4 Inter, "Segoe UI", sans-serif;
+    cursor: pointer;
+}
+
+.proposal-share__upload .SubmitApproval input[type="submit"]:hover {
+    background: #12499f;
+}
+
+.proposal-share :is(button, a, input, select, textarea):focus-visible {
+    outline: 2px solid var(--share-accent);
+    outline-offset: 2px;
+}
+
+.proposal-share__upload :is(div:has(> #approval-file-input), div:has(> input[type="search"]), div:has(> textarea), div:has(> select)):focus-within {
+    outline: 2px solid var(--share-accent);
+    outline-offset: 2px;
+}
+
+.proposal-share .searchBarRight {
+    display: flex;
+    width: 100%;
+    height: auto;
+    background: transparent;
+}
+
+.proposal-share .searchHolderBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--share-border);
+    border-radius: 9px;
+    background: var(--share-soft);
+    color: var(--share-muted);
+}
+
+.proposal-share .inputrightBox,
+.proposal-share .inputrightBox:focus {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--share-ink);
+    font: 400 .9rem Inter, "Segoe UI", sans-serif;
+}
+
+.proposal-share .fileContent {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    width: 100%;
+    height: auto;
+    max-height: max(290px, 58vh);
+    margin: 12px 0 0;
+    overflow: auto;
+    border: 0;
+    background: transparent !important;
+}
+
+.proposal-share .docsStatTable {
+    width: 100%;
+    margin: 0;
+    border: 1px solid var(--share-border);
+    border-spacing: 0;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--share-ink);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.proposal-share .docsStatTable:hover {
+    border-color: #a8c5ee;
+    background: #f7faff;
+}
+
+.proposal-share .docsStatTable td {
+    padding: 8px 10px;
+    color: var(--share-ink);
+    font: 400 .875rem/1.45 Inter, "Segoe UI", sans-serif;
+}
+
+.proposal-share .docsStatTable .fa-file-pdf {
+    color: var(--share-accent) !important;
+    font-size: 1.35rem !important;
+}
+
+.proposal-share .proposal-share__document-title {
+    padding: 0 !important;
+    color: var(--share-ink) !important;
+    font: 600 .9rem/1.45 Inter, "Segoe UI", sans-serif !important;
+    overflow-wrap: anywhere;
+}
+
+.proposal-share .notSave {
+    border-inline-start: 3px solid var(--share-accent);
+}
+
+.proposal-share .docsRBot {
+    color: var(--share-accent);
+    font-size: .875rem;
+}
+
+.proposal-share .trackerPanel {
+    display: none;
+}
+
+.proposal-share .trackerPanelShow {
+    display: block;
+    max-height: 260px;
+    overflow: auto;
+}
+
+.proposal-share .docsReturn {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    display: flex;
+    gap: 16px;
+    align-items: stretch;
+    padding: clamp(12px, 3vw, 36px);
+    overflow: auto;
+    background: rgb(13 27 47 / 72%);
+}
+
+.proposal-share .docsReturn .objectHolder {
+    flex: 1 1 65%;
+    min-width: 0;
+    background: #fff;
+    border-radius: 12px;
+}
+
+.proposal-share .docsReturn .objectViewerReturn {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    border: 0;
+}
+
+.proposal-share .docsReturn .returnControl {
+    flex: 0 1 34%;
+    min-width: 0;
+    overflow: auto;
+    padding: 16px;
+    background: #fff;
+    color: var(--share-ink);
+    border-radius: 12px;
+}
+
+.proposal-share__empty {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed var(--share-border);
+    border-radius: 9px;
+    color: var(--share-muted);
+    font-size: .9rem;
+}
+
+@media (max-width: 900px) {
+    .proposal-share .shareFrame {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .proposal-share .fileContent {
+        max-height: none;
+    }
+
+    .proposal-share .docsReturn {
+        flex-direction: column;
+    }
+}
+
+.proposal-share .proposal-share__state {
+    display: inline-block;
+    width: auto !important;
+    margin-inline: 0 auto !important;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: #eaf2ff;
+    color: #17468b !important;
+    font: 600 .75rem/1.4 Inter, "Segoe UI", sans-serif !important;
+}
+
+.proposal-share .docsStatTable td > div:has(> .proposal-share__state) {
+    height: auto !important;
+    min-height: 26px;
+}
+
+.proposal-share .docsReturn :is(.closeDocs, .saveToSystem, .printOut) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    margin-block: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--share-border);
+    border-radius: 8px;
+    background: #f4f8ff;
+    color: var(--share-accent);
+    text-decoration: none;
+}
+
+.proposal-share .proposal-approval__grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.proposal-share .proposal-approval__signed {
+    width: auto !important;
+    height: auto !important;
+}
+
+.proposal-share .headerApp {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 0 12px;
+    border: 0;
+    background: #fff;
+}
+
+.proposal-share .holderSearch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 42px;
+    height: auto;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--share-border);
+    border-radius: 9px;
+    background: var(--share-soft);
+}
+
+.proposal-share .holderSearch:focus-within {
+    border-color: var(--share-accent);
+}
+
+.proposal-share .holderSearch .ic {
+    margin: 0;
+    color: var(--share-muted);
+    font-size: 1rem;
+}
+
+.proposal-share .inS,
+.proposal-share .inS:focus {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--share-ink);
+    font: 400 .9rem Inter, "Segoe UI", sans-serif;
+}
+
+.proposal-share .approvalContainer,
+.proposal-share .proposal-approval__signed-list {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    width: 100%;
+    height: auto !important;
+    max-height: min(56vh, 650px);
+    margin: 0;
+    overflow: auto;
+    border: 0 !important;
+    background: #fff;
+}
+
+.proposal-share .appMessage,
+.proposal-share .finDoxCont {
+    box-sizing: border-box;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 10px 12px;
+    border: 1px solid var(--share-border) !important;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: none;
+}
+
+.proposal-share .appMessage {
+    table-layout: auto;
+    border-spacing: 6px 3px;
+}
+
+.proposal-share .appMessage[hidden] {
+    display: none !important;
+}
+
+.proposal-share .appMessage:hover,
+.proposal-share .appMessage:focus-visible {
+    border-color: #a8c5ee !important;
+    outline-offset: -2px;
+    background: #f5f9ff;
+}
+
+.proposal-share .appMessage:focus-visible {
+    outline: 2px solid var(--share-accent);
+}
+
+.proposal-share .appMessage .fa-file-pdf,
+.proposal-share .finDoxCont .fa-file-pdf {
+    width: 34px !important;
+    color: var(--share-accent) !important;
+    font-size: 1.35rem !important;
+}
+
+.proposal-share .appMessage .labelSms,
+.proposal-share .appMessage .contentSms {
+    font: 400 .875rem/1.45 Inter, "Segoe UI", sans-serif;
+}
+
+.proposal-share .appMessage .labelSms {
+    color: var(--share-muted);
+}
+
+.proposal-share .appMessage .contentSms {
+    color: var(--share-ink);
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.proposal-share .finDoxCont {
+    align-items: center;
+    gap: 8px;
+}
+
+.proposal-share .finDoxCont > div:nth-child(2) {
+    min-width: 0;
+}
+
+.proposal-share .proposal-approval__signed-title {
+    color: var(--share-ink) !important;
+    font: 600 .9rem/1.45 Inter, "Segoe UI", sans-serif !important;
+    overflow-wrap: anywhere;
+}
+
+.proposal-share .proposal-approval__signed-state {
+    color: var(--share-muted) !important;
+    font: 400 .8rem/1.45 Inter, "Segoe UI", sans-serif !important;
+}
+
+.proposal-approval-viewer.appViewer {
+    position: fixed;
+    z-index: 1100;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    background: #f5f8fc;
+    color: #14243b;
+    color-scheme: light;
+}
+
+.proposal-approval-viewer .canvasHold,
+.proposal-approval-viewer .controlDiv {
+    border: 1px solid #dce5ef;
+    background: #fff;
+    box-shadow: none;
+}
+
+.proposal-approval-viewer .controlDiv {
+    min-height: 44px;
+    overflow-x: auto;
+}
+
+.proposal-approval-viewer :is(.controllBot, .mainControl, .exitViewApp, .iconMainControl, .decSub) {
+    color: #1758bd;
+}
+
+.proposal-approval-viewer :is(.iconMainControl, .decBot) {
+    background: #edf4ff;
+}
+
+.proposal-approval-viewer :is(.decNOte, .instruction) {
+    border-color: #dce5ef;
+    background: #fff;
+    color: #14243b;
+}
+
+.proposal-approval-viewer .noteTextArea {
+    background: #f5f8fc;
+    color: #14243b;
+}
+
+@media (max-width: 900px) {
+    .proposal-share .proposal-approval__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .proposal-share .approvalContainer,
+    .proposal-share .proposal-approval__signed-list {
+        max-height: none;
+    }
+}

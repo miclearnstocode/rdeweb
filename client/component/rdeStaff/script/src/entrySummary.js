@@ -1,13 +1,8 @@
-import { $, Base, ConfirmationAlert, Current, Path, Request, SearchMethod, TimeConvert, Waiting, CustomModal, DragDropUpload } from "../../../../lib/lib.js";
+import { $, ConfirmationAlert, Request, SearchMethod, Waiting, CustomModal, DragDropUpload } from "../../../../lib/lib.js";
 import { Print } from "../../../otherComponent/comment.js";
 import { PrintSummary } from "../../../otherComponent/ReviewTemplate.js";
-import { Route, Router } from "../../../../lib/Router.js";
-import { RankDocs } from "./docsRank.js";
-import { FinalRanking, RankPerCriteria, ScoreRankAVe } from "./rankAlgo.js";
-import { Summary } from "./Summary.js";
 import { PrintResearch } from "../../../otherComponent/researchSummary.js";
 import { PosterForwarded } from "./posterForwarded.js"
-import { PrintResearchZoom } from "../../../otherComponent/researchSummaryZoom.js";
 
 export const Content = (mainFrame, leftPDiv = null) => {
     let researchBody, endorseBody, serch, Bod
@@ -3902,20 +3897,55 @@ export const Content = (mainFrame, leftPDiv = null) => {
                             <title>Certificates - ${eventDetails.name}</title>
                             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
                             <style>
-                                body {
-                                    margin: 0;
-                                    padding: 0;
-                                    background-color: #333;
-                                    font-family: 'Times New Roman', serif;
+                                @page {
+                                    size: landscape;
+                                    margin: 0 !important;
                                 }
                                 @media print {
+                                    html, body {
+                                        margin: 0 !important;
+                                        padding: 0 !important;
+                                        width: 100% !important;
+                                        height: 100% !important;
+                                    }
                                     body {
                                         background-color: white;
                                     }
                                     .no-print {
                                         display: none !important;
                                     }
+                                    .certificate-page {
+                                        margin: 0 !important;
+                                        padding: 0 !important;
+                                        page-break-after: always !important;
+                                        page-break-inside: avoid !important;
+                                        width: 100% !important;
+                                        height: 100% !important;
+                                    }
+                                    .certificate-background {
+                                        margin: 0 !important;
+                                        padding: 0 !important;
+                                        width: 100% !important;
+                                        height: 100% !important;
+                                        top: 0 !important;
+                                        left: 0 !important;
+                                        right: 0 !important;
+                                        bottom: 0 !important;
+                                    }
+                                    .certificate-background img {
+                                        width: 100% !important;
+                                        height: 100% !important;
+                                        object-fit: cover !important;
+                                    }
                                 }
+
+                                body {
+                                    margin: 0;
+                                    padding: 0;
+                                    background-color: #333;
+                                    font-family: 'Times New Roman', serif;
+                                }
+
                                 .print-controls {
                                     position: fixed;
                                     bottom: 20px;
@@ -3924,6 +3954,7 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     display: flex;
                                     gap: 10px;
                                 }
+
                                 .print-btn {
                                     padding: 12px 24px;
                                     background-color: #FFD700;
@@ -3938,12 +3969,16 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     gap: 8px;
                                     box-shadow: 0 2px 10px rgba(0,0,0,0.3);
                                 }
+
                                 .print-btn:hover {
                                     background-color: #FFC800;
                                 }
+
                                 .certificate-container {
-                                    padding: 20px;
+                                    padding: 0 !important;
+                                    margin: 0 !important;
                                 }
+
                                 .certificate-page {
                                     position: relative;
                                     width: 29.7cm;
@@ -3954,12 +3989,13 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     overflow: hidden;
                                     background: white;
                                 }
+
                                 .certificate-background {
                                     position: absolute;
                                     top: 0;
                                     left: 0;
                                     right: 0;
-                                    bottom:0;
+                                    bottom: 0;
                                     width: 100%;
                                     height: 100%;
                                     z-index: 1;
@@ -3967,12 +4003,14 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     background-position: center;
                                     background-repeat: no-repeat;
                                 }
+
                                 .certificate-background img {
                                     width: 100%;
                                     height: 100%;
                                     object-fit: cover;
                                     display: block;
                                 }
+
                                 .certificate-content {
                                     position: absolute;
                                     top: 0;
@@ -3989,6 +4027,7 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     box-sizing: border-box;
                                     padding: 20px;
                                 }
+
                                 .category-separator {
                                     position: relative;
                                     width: 29.7cm;
@@ -4004,6 +4043,7 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     border: 3px solid #FFD700;
                                     border-radius: 10px;
                                 }
+
                                 .category-separator h1 {
                                     font-size: 48px;
                                     color: #2c3e50;
@@ -4012,21 +4052,19 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                     letter-spacing: 5px;
                                     margin-bottom: 20px;
                                 }
+
                                 .category-separator .subtitle {
                                     font-size: 24px;
                                     color: #666;
                                     font-family: 'Times New Roman', serif;
                                 }
+
                                 @media screen {
                                     .certificate-page, .category-separator {
                                         box-shadow: 0 0 10px rgba(0,0,0,0.3);
                                         margin: 20px auto;
                                         border: 1px solid #ccc;
                                     }
-                                }
-                                @page {
-                                    size: landscape;
-                                    margin: 0;
                                 }
                             </style>
                         </head>
@@ -4122,7 +4160,6 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                                 ? item.researchers.join(', ')
                                                 : (item.researchers || '');
                                             
-                                            // FIX: Use researcherCount from the data to determine label
                                             const researcherCount = item.researcherCount || 0;
                                             const researcherLabel = researcherCount === 1 ? 'RESEARCHER' : 'RESEARCHERS';
                                             
@@ -4153,7 +4190,7 @@ export const Content = (mainFrame, leftPDiv = null) => {
                                                         \${info.event}
                                                     </div>
                                                     <div style="font-size: 16px; color: #666; margin-bottom: 20px; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);">
-                                                        \${info.date || ''} at \${info.venue || ''}
+                                                        \${info.date || ''} \${(info.venue || '').toLowerCase().includes('zoom') ? 'via' : 'at'} \${info.venue || ''}
                                                     </div>
                                                 </div>
                                             \`;

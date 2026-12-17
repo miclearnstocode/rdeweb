@@ -1,24 +1,20 @@
-import {$} from "../lib/lib.js";
-import {Route, Switch} from "../lib/Router.js";
-import {showPasswordResetModal} from "./Code.js";
+import { $ } from "../lib/lib.js";
+import { Route, Switch } from "../lib/Router.js";
+import { showPasswordResetModal } from "./Code.js";
 
 export const Retrieval = () => {
     // Check if we're in a modal context or page context
     const isModalContext = window.location.pathname === '/account/Login?';
-    
-    // If we're on the login page, we don't need to render anything
-    // The modal will handle everything
+
     if (isModalContext) {
-        // Return empty div - modal handles everything
         return $({
             tag: 'div',
             style: { display: 'none' }
         });
     }
-    
-    // For backward compatibility or direct access to /accountSupport
+
     const codeState = (sessionStorage.getItem('code_retrieval') !== undefined);
-    
+
     return $({
         tag: 'div',
         style: {
@@ -42,8 +38,6 @@ export const Retrieval = () => {
                                 margin: '0 auto'
                             },
                             child: [
-                                // This will be replaced by the modal approach
-                                // But kept for backward compatibility
                                 showEmailForm()
                             ]
                         })
@@ -86,31 +80,30 @@ export const Retrieval = () => {
     });
 };
 
-// Helper function for email form (backward compatibility)
 const showEmailForm = () => {
     let email = '';
-    
+
     const submitEmail = async () => {
         if (!email) {
             showErrorModal('Please enter your email address');
             return;
         }
-        
+
         let loading = createLoadingOverlay();
         document.body.appendChild(loading);
-        
+
         const form = new FormData();
         form.append('codeRequest', '1');
         form.append('userEmail', email);
-        
+
         try {
             const res = await fetch('/accountRetrieval', {
                 method: 'POST',
                 body: form
             });
-            
+
             loading.remove();
-            
+
             if (res.ok) {
                 const data = await res.json();
                 if (data.status) {
@@ -129,7 +122,7 @@ const showEmailForm = () => {
             showErrorModal('Network error. Please try again.');
         }
     };
-    
+
     return $({
         tag: 'div',
         style: {
@@ -220,32 +213,31 @@ const showEmailForm = () => {
     });
 };
 
-// Helper function for code verification form (backward compatibility)
 const showCodeVerificationForm = () => {
     let code = '';
     const email = sessionStorage.getItem('code_retrieval');
-    
+
     const verifyCode = async () => {
         if (!code || code.length !== 6) {
             showErrorModal('Please enter a valid 6-digit code');
             return;
         }
-        
+
         let loading = createLoadingOverlay();
         document.body.appendChild(loading);
-        
+
         const form = new FormData();
         form.append('codeSession', '1');
         form.append('securityCode', code);
-        
+
         try {
             const res = await fetch('/sessionStorage', {
                 method: 'POST',
                 body: form
             });
-            
+
             loading.remove();
-            
+
             if (res.ok) {
                 const data = await res.json();
                 if (data.status) {
@@ -263,7 +255,7 @@ const showCodeVerificationForm = () => {
             showErrorModal('Network error. Please try again.');
         }
     };
-    
+
     return $({
         tag: 'div',
         style: {
@@ -334,7 +326,7 @@ const showCodeVerificationForm = () => {
                     justifyContent: 'center',
                     marginBottom: '1rem'
                 },
-                child: Array(6).fill().map((_, i) => 
+                child: Array(6).fill().map((_, i) =>
                     $({
                         tag: 'input',
                         att: {
@@ -358,21 +350,18 @@ const showCodeVerificationForm = () => {
                             type: 'input',
                             method: (e) => {
                                 e.target.value = e.target.value.replace(/[^0-9]/g, '');
-                                // Update code variable
                                 let fullCode = '';
                                 for (let j = 0; j < 6; j++) {
                                     const input = document.getElementById(`digit-${j}`);
                                     if (input) fullCode += input.value;
                                 }
                                 code = fullCode;
-                                
-                                // Auto-focus next
+
                                 if (e.target.value && i < 5) {
                                     const next = document.getElementById(`digit-${i + 1}`);
                                     if (next) next.focus();
                                 }
-                                
-                                // Auto-submit if all filled
+
                                 if (fullCode.length === 6) {
                                     setTimeout(verifyCode, 100);
                                 }
@@ -415,37 +404,36 @@ const showCodeVerificationForm = () => {
     });
 };
 
-// Helper function for password reset form (backward compatibility)
 const showPasswordResetForm = () => {
     let password = '';
     let confirmPassword = '';
     const username = sessionStorage.getItem('userName');
-    
+
     const updatePassword = async () => {
         if (!password || password.length < 8) {
             showErrorModal('Password must be at least 8 characters');
             return;
         }
-        
+
         if (password !== confirmPassword) {
             showErrorModal('Passwords do not match');
             return;
         }
-        
+
         let loading = createLoadingOverlay();
         document.body.appendChild(loading);
-        
+
         const req = new Request('/accountRetrieval');
         req.Post([
             { name: 'changePass', value: '1' },
             { name: 'password', value: password }
         ]);
         req.Json();
-        
+
         try {
             const data = await req.Send();
             loading.remove();
-            
+
             if (data.status) {
                 sessionStorage.removeItem('code_retrieval');
                 sessionStorage.removeItem('passGrant');
@@ -461,7 +449,7 @@ const showPasswordResetForm = () => {
             showErrorModal('Network error. Please try again.');
         }
     };
-    
+
     return $({
         tag: 'div',
         style: {
@@ -588,11 +576,10 @@ const showPasswordResetForm = () => {
     });
 };
 
-// Helper functions for modals
 const showErrorModal = (message) => {
     const modalContent = document.createElement('div');
     modalContent.innerHTML = `<p style="color: #88aaff; text-align: center;">${message}</p>`;
-    
+
     CustomModal({
         title: 'Error',
         content: modalContent,
@@ -603,7 +590,7 @@ const showErrorModal = (message) => {
 const showSuccessModal = (message, onConfirm) => {
     const modalContent = document.createElement('div');
     modalContent.innerHTML = `<p style="color: #88aaff; text-align: center;">${message}</p>`;
-    
+
     CustomModal({
         title: 'Success',
         content: modalContent,
@@ -640,7 +627,7 @@ const createLoadingOverlay = () => {
     loading.style.alignItems = 'center';
     loading.style.justifyContent = 'center';
     loading.style.zIndex = '99999';
-    
+
     const spinner = document.createElement('div');
     spinner.style.width = '50px';
     spinner.style.height = '50px';
@@ -648,7 +635,7 @@ const createLoadingOverlay = () => {
     spinner.style.borderTopColor = '#00aaff';
     spinner.style.borderRadius = '50%';
     spinner.style.animation = 'spin 1s linear infinite';
-    
+
     loading.appendChild(spinner);
     return loading;
 };

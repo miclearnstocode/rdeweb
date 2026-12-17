@@ -43,6 +43,8 @@ const LazyUser = async () => {
     return UserPanel;
 };
 
+const LazyResearchChair = () => lazyLoad('/client/component/researchChair.js', 'ResearchChairPanel');
+
 const LazyExtensionChair = async () => {
     const ExtensionUserPanel = await lazyLoad('/client/component/extensionUser.js', 'ExtensionUserPanel');
     return ExtensionUserPanel;
@@ -130,7 +132,7 @@ const routes = {
     protected: {
         '/admin': { loader: LazyAdmin },
         '/user': { loader: LazyUser },
-        '/research-chair': { loader: LazyUser },
+        '/research-chair': { loader: LazyResearchChair },
         '/extension-chair': { loader: LazyExtensionChair },
         '/evaluator': { loader: LazyEvaluator },
         '/rdeOffice': { loader: LazyRdeOffice },

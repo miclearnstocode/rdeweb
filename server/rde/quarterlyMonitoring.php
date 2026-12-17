@@ -49,6 +49,464 @@ require_once(__DIR__ . '/../db.php');
 
 $action = $_POST['action'] ?? '';
 
+if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_submission', 'fetch_user_monitoring'], true)) {
+    $isLoggedIn = ($_SESSION['login'] ?? false) === true;
+    $accountId = filter_var($_SESSION['userId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $role = $_SESSION['userType'] ?? '';
+    $isChair = ($_SESSION['isResearchChair'] ?? false) === true;
+    $isOffice = $role === 'RDEOFFICE' && !$isChair;
+    $name = trim((string)($_SESSION['userFulname'] ?? '')) ?: (string)($_SESSION['userName'] ?? '');
+    $center = trim((string)($_SESSION['userCenter'] ?? ''));
+
+    if (!$isLoggedIn || !$accountId || (!$isOffice && !$isChair && $role !== 'CAPSUUSERS')) {
+        echo json_encode(['success' => false, 'message' => 'Sign in with an authorized account']);
+        exit;
+    }
+
+    $conn->query("CREATE TABLE IF NOT EXISTS quarterly_monitoring_submissions (
+        id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        research_id INT NOT NULL,
+        submitter_id BIGINT UNSIGNED NOT NULL,
+        submitter_role ENUM('faculty','research_chair') NOT NULL,
+        submitter_name VARCHAR(255) NOT NULL,
+        quarter ENUM('Q1','Q2','Q3','Q4') NOT NULL,
+        year SMALLINT UNSIGNED NOT NULL,
+        start_date DATE NULL,
+        location VARCHAR(255) NULL,
+        fund_source VARCHAR(255) NULL,
+        completion DECIMAL(5,2) NULL,
+        status_value VARCHAR(100) NULL,
+        remarks TEXT NULL,
+        measures TEXT NULL,
+        submission_status ENUM('pending','accepted','rejected') NOT NULL DEFAULT 'pending',
+        rejection_reason TEXT NULL,
+        reviewed_by BIGINT UNSIGNED NULL,
+        reviewed_at DATETIME NULL,
+        submitted_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        INDEX research_quarter (research_id, quarter, year),
+        INDEX submission_status (submission_status, id)
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    if ($action === 'list_research') {
+        if ($isOffice) {
+            echo json_encode(['success' => false, 'message' => 'RDE staff review submissions from this page']);
+            exit;
+        }
+
+        $research = [];
+        if ($isChair) {
+            if ($center === '') {
+                echo json_encode(['success' => true, 'research' => []]);
+                exit;
+            }
+            $statement = $conn->prepare("SELECT rf.id, rf.title, rf.author, rf.category, rf.center
+                FROM researchfile rf
+                INNER JOIN event_list el ON rf.event_id = el.id
+                WHERE (el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')
+                  AND (rf.center = ? OR rf.center LIKE ?)
+                ORDER BY rf.id DESC");
+            $centerLike = '%' . $center . '%';
+            $statement->bind_param('ss', $center, $centerLike);
+        } else {
+            $statement = $conn->prepare("SELECT rf.id, rf.title, rf.author, rf.category, rf.center
+                FROM researchfile rf
+                INNER JOIN event_list el ON rf.event_id = el.id
+                WHERE (el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')
+                  AND (rf.senderid = ? OR TRIM(LOWER(rf.author)) = TRIM(LOWER(?)))
+                ORDER BY rf.id DESC");
+            $statement->bind_param('is', $accountId, $name);
+        }
+        $statement->execute();
+        $result = $statement->get_result();
+        while ($row = $result->fetch_assoc()) {
+            $research[] = $row;
+        }
+        echo json_encode(['success' => true, 'research' => $research]);
+        exit;
+    }
+
+    if ($action === 'list_submissions') {
+        $submitterRole = $isChair ? 'research_chair' : 'faculty';
+        $fields = "s.id, s.research_id, s.submitter_name, s.submitter_role, s.quarter, s.year,
+            s.start_date, s.location, s.fund_source, s.completion, s.status_value, s.remarks, s.measures,
+            s.submission_status, s.rejection_reason, s.reviewed_at, s.submitted_at,
+            rf.title, rf.author";
+        $source = "quarterly_monitoring_submissions s
+            INNER JOIN researchfile rf ON rf.id = s.research_id";
+        if ($isOffice) {
+            $query = "SELECT $fields FROM $source ORDER BY FIELD(s.submission_status,'pending','accepted','rejected'), s.id DESC";
+            $result = $conn->query($query);
+        } else {
+            $query = "SELECT $fields FROM $source WHERE s.submitter_role = ? AND s.submitter_id = ? ORDER BY s.id DESC";
+            $statement = $conn->prepare($query);
+            $statement->bind_param('si', $submitterRole, $accountId);
+            $statement->execute();
+            $result = $statement->get_result();
+        }
+        $submissions = $result->fetch_all(MYSQLI_ASSOC);
+        echo json_encode(['success' => true, 'submissions' => $submissions]);
+        exit;
+    }
+
+    if ($action === 'submit') {
+        if ($isOffice) {
+            echo json_encode(['success' => false, 'message' => 'RDE staff cannot submit monitoring data']);
+            exit;
+        }
+        $researchId = filter_var($_POST['research_id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $quarter = $_POST['quarter'] ?? '';
+        $year = filter_var($_POST['year'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
+        $completion = isset($_POST['completion']) && $_POST['completion'] !== ''
+            ? filter_var($_POST['completion'], FILTER_VALIDATE_FLOAT)
+            : null;
+        $statusValue = trim((string)($_POST['status_value'] ?? ''));
+        $remarks = trim((string)($_POST['remarks'] ?? ''));
+        $measures = trim((string)($_POST['measures'] ?? ''));
+        $startDate = trim((string)($_POST['start_date'] ?? ''));
+        $location = trim((string)($_POST['location'] ?? ''));
+        $fundSource = trim((string)($_POST['fund_source'] ?? ''));
+        if (!$researchId || !in_array($quarter, ['Q1','Q2','Q3','Q4'], true) || !$year) {
+            echo json_encode(['success' => false, 'message' => 'Select a project, quarter, and year']);
+            exit;
+        }
+        if ($completion !== null && ($completion === false || $completion < 0 || $completion > 100)) {
+            echo json_encode(['success' => false, 'message' => 'Completion must be from 0 to 100']);
+            exit;
+        }
+
+        $submitterRole = $isChair ? 'research_chair' : 'faculty';
+        if ($isChair && $center === '') {
+            echo json_encode(['success' => false, 'message' => 'Your account is not assigned to a research center']);
+            exit;
+        }
+        $ownership = $conn->prepare("SELECT rf.id
+            FROM researchfile rf
+            INNER JOIN event_list el ON rf.event_id = el.id
+            WHERE rf.id = ?
+              AND (el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')
+              AND " . ($isChair ? "(rf.center = ? OR rf.center LIKE ?)" : "(rf.senderid = ? OR TRIM(LOWER(rf.author)) = TRIM(LOWER(?)))"));
+        if ($isChair) {
+            $centerLike = '%' . $center . '%';
+            $ownership->bind_param('iss', $researchId, $center, $centerLike);
+        } else {
+            $ownership->bind_param('iis', $researchId, $accountId, $name);
+        }
+        $ownership->execute();
+        if (!$ownership->get_result()->fetch_assoc()) {
+            echo json_encode(['success' => false, 'message' => 'You cannot submit monitoring data for this project']);
+            exit;
+        }
+
+        $duplicate = $conn->prepare("SELECT id FROM quarterly_monitoring_submissions
+            WHERE research_id = ? AND quarter = ? AND year = ? AND submission_status = 'pending'
+            LIMIT 1");
+        $duplicate->bind_param('isi', $researchId, $quarter, $year);
+        $duplicate->execute();
+        if ($duplicate->get_result()->fetch_assoc()) {
+            echo json_encode(['success' => false, 'message' => 'This quarter already has a pending submission']);
+            exit;
+        }
+
+        $statement = $conn->prepare("INSERT INTO quarterly_monitoring_submissions
+            (research_id, submitter_id, submitter_role, submitter_name, quarter, year,
+             start_date, location, fund_source, completion, status_value, remarks, measures)
+            VALUES (?, ?, ?, ?, ?, ?, NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''), ?, NULLIF(?, ''), NULLIF(?, ''), NULLIF(?, ''))");
+        $statement->bind_param('iisssisssdsss', $researchId, $accountId, $submitterRole, $name, $quarter, $year,
+            $startDate, $location, $fundSource, $completion, $statusValue, $remarks, $measures);
+        $res = $statement->execute();
+        echo json_encode(['success' => $res, 'message' => $res ? 'Quarterly data submitted to the RDE Office' : 'Submission failed']);
+        exit;
+    }
+
+    if ($action === 'review_submission') {
+        if (!$isOffice) {
+            echo json_encode(['success' => false, 'message' => 'Only RDE staff can review submissions']);
+            exit;
+        }
+        $id = filter_var($_POST['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $decision = $_POST['decision'] ?? '';
+        $reason = trim((string)($_POST['reason'] ?? ''));
+        if (!$id || !in_array($decision, ['accepted','rejected'], true)) {
+            echo json_encode(['success' => false, 'message' => 'Select a valid submission and decision']);
+            exit;
+        }
+        if ($decision === 'rejected' && $reason === '') {
+            echo json_encode(['success' => false, 'message' => 'Enter a rejection reason']);
+            exit;
+        }
+
+        $statement = $conn->prepare("SELECT * FROM quarterly_monitoring_submissions
+            WHERE id = ? AND submission_status = 'pending'");
+        $statement->bind_param('i', $id);
+        $statement->execute();
+        $submission = $statement->get_result()->fetch_assoc();
+        if (!$submission) {
+            echo json_encode(['success' => false, 'message' => 'This submission is no longer pending']);
+            exit;
+        }
+
+        $conn->begin_transaction();
+        try {
+            $review = $conn->prepare("UPDATE quarterly_monitoring_submissions
+                SET submission_status = ?, rejection_reason = NULLIF(?, ''), reviewed_by = ?, reviewed_at = NOW()
+                WHERE id = ? AND submission_status = 'pending'");
+            $review->bind_param('ssii', $decision, $reason, $accountId, $id);
+            $review->execute();
+            if ($review->affected_rows !== 1) {
+                throw new RuntimeException('This submission is no longer pending');
+            }
+
+            if ($decision === 'accepted') {
+                $qPrefix = strtolower($submission['quarter']);
+                $completionCol = $qPrefix . '_completion';
+                $statusCol = $qPrefix . '_status';
+                $remarksCol = $qPrefix . '_remarks';
+                $measuresCol = $qPrefix . '_measures';
+                $researchId = (int)$submission['research_id'];
+                $meta = $conn->prepare("SELECT title, author, coauthor, date_started FROM researchfile WHERE id = ?");
+                $meta->bind_param('i', $researchId);
+                $meta->execute();
+                $metaData = $meta->get_result()->fetch_assoc();
+
+                $check = $conn->prepare("SELECT id FROM research_monitoring WHERE research_id = ?");
+                $check->bind_param('i', $researchId);
+                $check->execute();
+                $exists = $check->get_result()->fetch_assoc();
+                $startDate = $submission['start_date'] ?: ($metaData['date_started'] ?? date('Y-m-d'));
+                $location = $submission['location'] ?: '';
+                $fundSource = $submission['fund_source'] ?: '';
+                $completion = $submission['completion'];
+                $statusValue = $submission['status_value'];
+                $remarks = $submission['remarks'];
+                $measures = $submission['measures'];
+
+                if ($exists) {
+                    $update = $conn->prepare("UPDATE research_monitoring SET
+                        start_date = COALESCE(NULLIF(?, ''), start_date),
+                        location = COALESCE(NULLIF(?, ''), location),
+                        fund_source = COALESCE(NULLIF(?, ''), fund_source),
+                        $completionCol = ?, $statusCol = ?, $remarksCol = ?, $measuresCol = ?
+                        WHERE research_id = ?");
+                    $update->bind_param('sssdsssi', $startDate, $location, $fundSource, $completion, $statusValue, $remarks, $measures, $researchId);
+                    $update->execute();
+                } else {
+                    $projectTitle = $metaData['title'] ?? 'Untitled Project';
+                    $researcherNames = [ucwords(strtolower(trim($metaData['author'] ?? '')))];
+                    $coauthors = json_decode($metaData['coauthor'] ?? '', true);
+                    if (is_array($coauthors)) {
+                        foreach ($coauthors as $coauthor) {
+                            if (trim((string)$coauthor) !== '') {
+                                $researcherNames[] = ucwords(strtolower(trim($coauthor)));
+                            }
+                        }
+                    }
+                    $researchers = implode(', ', array_filter($researcherNames));
+                    $insert = $conn->prepare("INSERT INTO research_monitoring
+                        (research_id, project_title, researchers, start_date, location, fund_source,
+                         $completionCol, $statusCol, $remarksCol, $measuresCol)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                    $insert->bind_param('issssdssss', $researchId, $projectTitle, $researchers, $startDate, $location,
+                        $fundSource, $completion, $statusValue, $remarks, $measures);
+                    $insert->execute();
+                }
+            }
+            $conn->commit();
+            echo json_encode(['success' => true, 'message' => 'Decision saved']);
+        } catch (Throwable $error) {
+            $conn->rollback();
+            error_log('Quarterly submission review failed: ' . $error->getMessage());
+            echo json_encode(['success' => false, 'message' => 'Decision could not be saved']);
+        }
+        exit;
+    }
+}
+
+if ($action === 'fetch_user_monitoring') {
+    $accountId = (int)($_SESSION['userId'] ?? 0);
+    $isChair = ($_SESSION['isResearchChair'] ?? false) === true;
+    if (($_SESSION['userType'] ?? '') === 'RDEOFFICE' && !$isChair) {
+        echo json_encode(['success' => false, 'message' => 'RDE staff review reports from the Monitoring screen']);
+        exit;
+    }
+    $userName = trim((string)($_SESSION['userFulname'] ?? '')) ?: (string)($_SESSION['userName'] ?? '');
+    $userCenter = trim((string)($_SESSION['userCenter'] ?? ''));
+    $quarter = $_POST['quarter'] ?? 'Q1';
+    $year = filter_var($_POST['year'] ?? date('Y'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 2000, 'max_range' => 2100]]);
+    $search = trim((string)($_POST['search'] ?? ''));
+    $category = trim((string)($_POST['category'] ?? ''));
+    $center = trim((string)($_POST['center'] ?? ''));
+    $campus = trim((string)($_POST['campus'] ?? ''));
+    $cursor = filter_var($_POST['cursor'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+    $direction = ($_POST['direction'] ?? 'next') === 'prev' ? 'prev' : 'next';
+    $limit = 20;
+
+    if (!$year || !in_array($quarter, ['Q1', 'Q2', 'Q3', 'Q4'], true)) {
+        echo json_encode(['success' => false, 'message' => 'Select a valid quarter and year']);
+        exit;
+    }
+
+    $where = ["(el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')", 'YEAR(el.date) = ?'];
+    $params = [$year];
+    $types = 'i';
+    if ($isChair) {
+        if ($userCenter === '') {
+            $where[] = '1 = 0';
+        } else {
+            $where[] = '(rf.center = ? OR rf.center LIKE ?)';
+            $params[] = $userCenter;
+            $params[] = '%' . $userCenter . '%';
+            $types .= 'ss';
+        }
+    } else {
+        $where[] = '(rf.senderid = ? OR TRIM(LOWER(rf.author)) = TRIM(LOWER(?)))';
+        $params[] = $accountId;
+        $params[] = $userName;
+        $types .= 'is';
+    }
+    if ($search !== '') {
+        $where[] = '(rf.title LIKE ? OR rf.author LIKE ? OR rf.coauthor LIKE ?)';
+        $searchLike = '%' . $search . '%';
+        array_push($params, $searchLike, $searchLike, $searchLike);
+        $types .= 'sss';
+    }
+    if ($category !== '' && $category !== 'All Categories') {
+        $where[] = 'rf.category = ?';
+        $params[] = $category;
+        $types .= 's';
+    }
+    if ($center !== '' && $center !== 'All Centers') {
+        $where[] = 'rf.center LIKE ?';
+        $params[] = '%' . $center . '%';
+        $types .= 's';
+    }
+    if ($campus !== '' && $campus !== 'All Campuses') {
+        $where[] = 'rf.campus = ?';
+        $params[] = $campus;
+        $types .= 's';
+    }
+    $baseWhere = implode(' AND ', $where);
+    $baseParams = $params;
+    $baseTypes = $types;
+    if ($cursor) {
+        $where[] = $direction === 'next' ? 'rf.id < ?' : 'rf.id > ?';
+        $params[] = $cursor;
+        $types .= 'i';
+    }
+    $order = $direction === 'next' ? 'DESC' : 'ASC';
+    $query = "SELECT rf.id, rf.title, rf.author, rf.coauthor, rf.date_started, rf.category, rf.center, rf.campus,
+            rm.location, rm.start_date AS monitor_start_date, rm.fund_source,
+            rm.q1_completion, rm.q1_status, rm.q1_remarks, rm.q1_measures,
+            rm.q2_completion, rm.q2_status, rm.q2_remarks, rm.q2_measures,
+            rm.q3_completion, rm.q3_status, rm.q3_remarks, rm.q3_measures,
+            rm.q4_completion, rm.q4_status, rm.q4_remarks, rm.q4_measures, rm.official_completion_date
+        FROM researchfile rf
+        INNER JOIN event_list el ON rf.event_id = el.id
+        LEFT JOIN research_monitoring rm ON rf.id = rm.research_id
+        WHERE " . implode(' AND ', $where) . "
+        ORDER BY rf.id $order LIMIT " . ($limit + 1);
+    $statement = $conn->prepare($query);
+    if ($types !== '') $statement->bind_param($types, ...$params);
+    $statement->execute();
+    $result = $statement->get_result();
+    $rows = [];
+    while ($row = $result->fetch_assoc()) $rows[] = $row;
+    $hasMore = count($rows) > $limit;
+    if ($hasMore) array_pop($rows);
+    if ($direction === 'prev') $rows = array_reverse($rows);
+
+    $totalStatement = $conn->prepare("SELECT COUNT(*) AS total FROM researchfile rf
+        INNER JOIN event_list el ON rf.event_id = el.id WHERE $baseWhere");
+    if ($baseTypes !== '') $totalStatement->bind_param($baseTypes, ...$baseParams);
+    $totalStatement->execute();
+    $total = (int)($totalStatement->get_result()->fetch_assoc()['total'] ?? 0);
+
+    $submitterId = $accountId;
+    $submissionStatement = $conn->prepare("SELECT research_id, start_date, location, fund_source, completion,
+        status_value, remarks, measures, submission_status, rejection_reason
+        FROM quarterly_monitoring_submissions
+        WHERE submitter_id = ? AND quarter = ? AND year = ?
+        ORDER BY id DESC");
+    $submissionStatement->bind_param('isi', $submitterId, $quarter, $year);
+    $submissionStatement->execute();
+    $submissionResult = $submissionStatement->get_result();
+    $submissions = [];
+    while ($submission = $submissionResult->fetch_assoc()) {
+        if (!isset($submissions[$submission['research_id']])) {
+            $submissions[$submission['research_id']] = $submission;
+        }
+    }
+
+    $data = [];
+    foreach ($rows as $row) {
+        $researchers = [ucwords(strtolower(trim($row['author'] ?? '')))];
+        $coauthors = json_decode($row['coauthor'] ?? '', true);
+        if (is_array($coauthors)) {
+            foreach ($coauthors as $coauthor) {
+                if (trim((string)$coauthor) !== '') $researchers[] = ucwords(strtolower(trim($coauthor)));
+            }
+        } elseif (trim((string)($row['coauthor'] ?? '')) !== '' && $row['coauthor'] !== '[]') {
+            $researchers[] = ucwords(strtolower(trim($row['coauthor'])));
+        }
+        $item = [
+            'id' => $row['id'],
+            'title' => $row['title'],
+            'researchers' => implode(', ', array_filter($researchers)),
+            'startDate' => $row['monitor_start_date'] ?: $row['date_started'],
+            'category' => $row['category'],
+            'center' => $row['center'],
+            'campus' => $row['campus'],
+            'location' => $row['location'] ?? '—',
+            'fundSource' => $row['fund_source'] ?? '—',
+            'readyForSymposium' => !empty($row['official_completion_date']),
+            'submissionStatus' => 'not_submitted',
+            'rejectionReason' => '',
+            'quarters' => []
+        ];
+        foreach (['q1', 'q2', 'q3', 'q4'] as $prefix) {
+            $item['quarters'][$prefix] = [
+                'completion' => $row[$prefix . '_completion'],
+                'status' => $row[$prefix . '_status'],
+                'remarks' => $row[$prefix . '_remarks'],
+                'measures' => $row[$prefix . '_measures']
+            ];
+        }
+        $submission = $submissions[$row['id']] ?? null;
+        if ($submission) {
+            $item['submissionStatus'] = $submission['submission_status'];
+            $item['rejectionReason'] = $submission['rejection_reason'] ?? '';
+            $item['startDate'] = $submission['start_date'] ?: $item['startDate'];
+            $item['location'] = $submission['location'] ?: $item['location'];
+            $item['fundSource'] = $submission['fund_source'] ?: $item['fundSource'];
+            $item['quarters'][strtolower($quarter)] = [
+                'completion' => $submission['completion'],
+                'status' => $submission['status_value'],
+                'remarks' => $submission['remarks'],
+                'measures' => $submission['measures']
+            ];
+        }
+        $data[] = $item;
+    }
+    $nextCursor = !empty($data) ? $data[count($data) - 1]['id'] : null;
+    echo json_encode([
+        'success' => true,
+        'data' => $data,
+        'pagination' => ['has_more' => $hasMore, 'next_cursor' => $nextCursor],
+        'summary' => ['totalOngoing' => $total, 'completed' => 0, 'publications' => 0, 'presentations' => 0, 'assets' => 0, 'collaborations' => 0, 'activityConducted' => $total]
+    ]);
+    exit;
+}
+
+if (in_array($action, ['fetch', 'search_monitoring', 'save', 'markReadyForSymposium'], true)) {
+    $isOfficeStaff = ($_SESSION['login'] ?? false) === true
+        && ($_SESSION['userType'] ?? '') === 'RDEOFFICE'
+        && ($_SESSION['isResearchChair'] ?? false) !== true;
+    if (!$isOfficeStaff) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'message' => 'Only RDE staff can access this monitoring action']);
+        exit;
+    }
+}
+
 if ($action === 'fetch' || $action === 'search_monitoring') {
     $cursor = $_POST['cursor'] ?? null;
     $direction = $_POST['direction'] ?? 'next';
@@ -176,12 +634,12 @@ if ($action === 'fetch' || $action === 'search_monitoring') {
                 rm.q3_completion, rm.q3_status, rm.q3_remarks, rm.q3_measures,
                 rm.q4_completion, rm.q4_status, rm.q4_remarks, rm.q4_measures,
                 rm.official_completion_date
-              FROM researchfile rf
-              INNER JOIN event_list el ON rf.event_id = el.id
-              LEFT JOIN research_monitoring rm ON rf.id = rm.research_id
-              WHERE $whereSql
-              ORDER BY rf.id $orderSql
-              LIMIT " . ($limit + 1);
+            FROM researchfile rf
+            INNER JOIN event_list el ON rf.event_id = el.id
+            LEFT JOIN research_monitoring rm ON rf.id = rm.research_id
+            WHERE $whereSql
+            ORDER BY rf.id $orderSql
+            LIMIT " . ($limit + 1);
 
     $stmt = $conn->prepare($query);
     if ($types) {

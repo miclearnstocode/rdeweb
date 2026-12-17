@@ -1,13 +1,8 @@
-import { $, Base, ConfirmationAlert, Current, Path, Request, SearchMethod, TimeConvert, Waiting, CustomModal } from "../../../lib/lib.js";
-import { Print } from "../../otherComponent/comment.js";
-import { PrintSummary } from "../../otherComponent/ReviewTemplate.js";
-import { Route, Router } from "../../../lib/Router.js";
+import { $, ConfirmationAlert, Path, Request, SearchMethod, TimeConvert, Waiting, CustomModal } from "../../../lib/lib.js";
 import { RankDocs } from "./src/docsRank.js";
 import { FinalRanking, RankPerCriteria, ScoreRankAVe } from "./src/rankAlgo.js";
 import { Summary } from "./src/Summary.js";
-import { PrintResearch } from "../../otherComponent/researchSummary.js";
 import { Forwarded } from "./src/forwarded.js";
-import { BestPresenter } from "./src/bestPresenter.js";
 
 
 //add certification attachment when there is title changes

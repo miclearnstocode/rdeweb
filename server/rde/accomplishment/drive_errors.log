@@ -1,72 +1,1077 @@
-[06-May-2026 08:34:11 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:34:11 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+[01-Jul-2026 17:02:50 Asia/Manila] Error in fetch_participation: Unknown column 'paper_trail_links' in 'field list'
+[01-Jul-2026 17:09:33 Asia/Manila] Error in fetch_participation: Unknown column 'activity_type' in 'field list'
+[01-Jul-2026 17:31:06 Asia/Manila] PHP Fatal error:  Uncaught ArgumentCountError: The number of variables must match the number of parameters in the prepared statement in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php:562
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
-#4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:34:11 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:34:11 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php(562): mysqli_stmt->bind_param('sssssssssssssss', 'campus', 'Burias', 'Pasidungog 2025', '["Coconut Twini...', 'Marilyn L. Bern...', 'Robinson Roxas ...', 'RDE', '2026-01-23', 'Research Exhibi...', '', '', '', '', '[]', '[]')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/participationR...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(77): post('/participationR...', 'server/rde/acco...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php on line 562
+[01-Jul-2026 17:36:35 Asia/Manila] PHP Fatal error:  Uncaught ArgumentCountError: The number of elements in the type definition string must match the number of bind variables in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php:543
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
-#4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:35:04 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:35:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php(543): mysqli_stmt->bind_param('sssssssssssssss', 'campus', 'Burias', 'Pasidungog 2025', '["Coconut Twini...', 'Marilyn L. Bern...', 'Robinson, Roxas...', 'RDE', '2026-01-23', '', '', '', '', '[]', '[]')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/participationR...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(77): post('/participationR...', 'server/rde/acco...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php on line 543
+[01-Jul-2026 18:03:29 Asia/Manila] PHP Warning:  Undefined variable $driveService in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php on line 424
+[01-Jul-2026 18:03:29 Asia/Manila] PHP Fatal error:  Uncaught Error: Call to a member function findOrCreateFolder() on null in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php:107
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
-#4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:35:04 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[06-May-2026 08:35:04 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php(423): createParticipationFolderStructure(NULL, 'campus', 'Burias', 'Pasidungog 2025', '2026-01-23', 2026, 3)
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/participationR...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(77): post('/participationR...', 'server/rde/acco...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\participationExh.php on line 107
+[01-Jul-2026 18:06:57 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:07:46 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:08:02 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:15:57 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:15:59 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:15:59 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:16:01 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:16:01 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:16:52 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:17:03 Asia/Manila] Folder structure created: activity_folder_id = 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[01-Jul-2026 18:17:03 Asia/Manila] Total photos uploaded: 0
+[01-Jul-2026 18:17:03 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:24:03 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:24:50 Asia/Manila] Google Drive Service initialized successfully
+[01-Jul-2026 18:24:54 Asia/Manila] Folder structure created:
+[01-Jul-2026 18:24:54 Asia/Manila]   root_folder_id: 10G3mhPUvCDBmwHdll6M-42dlL0NmLyFV
+[01-Jul-2026 18:24:54 Asia/Manila]   category_folder_id: 1ua3zafBloCTw88Mxl_nRF8JXn8fIYSjP
+[01-Jul-2026 18:24:54 Asia/Manila]   location_folder_id: 1R8vlZ_NSyEyJ5ycxLGh3ITNGyzGA3ccA
+[01-Jul-2026 18:24:54 Asia/Manila]   activity_folder_id: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[01-Jul-2026 18:24:54 Asia/Manila]   photos_folder_id: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[01-Jul-2026 18:24:54 Asia/Manila] Total photos uploaded: 0
+[01-Jul-2026 18:24:54 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 07:38:16 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 07:40:49 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 07:41:45 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 07:41:52 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 07:41:52 Asia/Manila] Activity Folder ID: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 07:41:52 Asia/Manila] Photos Folder ID: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 07:41:52 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 07:41:52 Asia/Manila] Activity Proposal not uploaded or error: 4
+[02-Jul-2026 07:41:52 Asia/Manila] Activity Report not uploaded
+[02-Jul-2026 07:41:52 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 07:41:52 Asia/Manila] Total photos uploaded: 0
+[02-Jul-2026 07:41:52 Asia/Manila] Final URLs - Proposal: NO, Report: NO, Photos: 0
+[02-Jul-2026 07:41:52 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 5 ===
+[02-Jul-2026 07:41:52 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:16:07 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:21:40 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:22:38 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:22:49 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 08:22:49 Asia/Manila] Activity Folder ID: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:22:49 Asia/Manila] Photos Folder ID: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:22:49 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 08:22:49 Asia/Manila] Activity Proposal not uploaded or error: 4
+[02-Jul-2026 08:22:49 Asia/Manila] Activity Report not uploaded
+[02-Jul-2026 08:22:49 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 08:22:49 Asia/Manila] Total photos uploaded: 0
+[02-Jul-2026 08:22:49 Asia/Manila] Final URLs - Proposal: NO, Report: NO, Photos: 0
+[02-Jul-2026 08:22:49 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 6 ===
+[02-Jul-2026 08:22:49 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:33:29 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:34:30 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:34:48 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 08:34:48 Asia/Manila] Activity Folder ID: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:34:48 Asia/Manila] Photos Folder ID: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:34:48 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 08:34:48 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\phpA60D.tmp
+[02-Jul-2026 08:34:48 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pasidungog_2025.pdf to folder: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:34:48 Asia/Manila] GDrive: Uploading Activity_Proposal_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:34:52 Asia/Manila] Upload result: {"success":true,"id":"1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV","name":"Activity_Proposal_Pasidungog_2025.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV&export=download","thumbnail_url":null}
+[02-Jul-2026 08:34:52 Asia/Manila] File 1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV is already public
+[02-Jul-2026 08:34:52 Asia/Manila] Activity Proposal uploaded successfully: 1ZQoH2i_5M78akh2Lb6qlLnUdgLkMHUJV
+[02-Jul-2026 08:34:52 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\phpA60E.tmp
+[02-Jul-2026 08:34:52 Asia/Manila] Uploading Activity Report: Activity_Report_Pasidungog_2025.pdf
+[02-Jul-2026 08:34:52 Asia/Manila] GDrive: Uploading Activity_Report_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:34:55 Asia/Manila] Upload result: {"success":true,"id":"1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q","name":"Activity_Report_Pasidungog_2025.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q&export=download","thumbnail_url":null}
+[02-Jul-2026 08:34:55 Asia/Manila] File 1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q is already public
+[02-Jul-2026 08:34:55 Asia/Manila] Activity Report uploaded successfully: 1tJe9gEfZtiNQrKlzbDzP6XxXDTN-3z_Q
+[02-Jul-2026 08:34:55 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 08:34:55 Asia/Manila] Total photos uploaded: 0
+[02-Jul-2026 08:34:55 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 0
+[02-Jul-2026 08:34:55 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 7 ===
+[02-Jul-2026 08:34:55 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:38:44 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:39:37 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:39:41 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 08:39:41 Asia/Manila] Activity Folder ID: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:39:41 Asia/Manila] Photos Folder ID: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:39:41 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 08:39:41 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\php5568.tmp
+[02-Jul-2026 08:39:41 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pasidungog_2025.pdf to folder: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:39:41 Asia/Manila] GDrive: Uploading Activity_Proposal_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:39:45 Asia/Manila] Upload result: {"success":true,"id":"1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe","name":"Activity_Proposal_Pasidungog_2025.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe&export=download","thumbnail_url":null}
+[02-Jul-2026 08:39:46 Asia/Manila] File 1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe is already public
+[02-Jul-2026 08:39:46 Asia/Manila] Activity Proposal uploaded successfully: 1mkf-Fvm1qe73bED3qu5DIvZh26PqYQhe
+[02-Jul-2026 08:39:46 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\php5569.tmp
+[02-Jul-2026 08:39:46 Asia/Manila] Uploading Activity Report: Activity_Report_Pasidungog_2025.pdf
+[02-Jul-2026 08:39:46 Asia/Manila] GDrive: Uploading Activity_Report_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:39:48 Asia/Manila] Upload result: {"success":true,"id":"1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5","name":"Activity_Report_Pasidungog_2025.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5&export=download","thumbnail_url":null}
+[02-Jul-2026 08:39:49 Asia/Manila] File 1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5 is already public
+[02-Jul-2026 08:39:49 Asia/Manila] Activity Report uploaded successfully: 1FugBwFB2b4wHktch4dGcDNpjBb5Vtmo5
+[02-Jul-2026 08:39:49 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 08:39:49 Asia/Manila] Total photos uploaded: 0
+[02-Jul-2026 08:39:49 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 0
+[02-Jul-2026 08:39:49 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 8 ===
+[02-Jul-2026 08:39:49 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:44:37 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:46:48 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:46:52 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 08:46:52 Asia/Manila] Activity Folder ID: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:46:52 Asia/Manila] Photos Folder ID: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:46:52 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 08:46:52 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\phpE7AD.tmp
+[02-Jul-2026 08:46:52 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pasidungog_2025.pdf to folder: 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:46:52 Asia/Manila] GDrive: Uploading Activity_Proposal_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:46:54 Asia/Manila] Upload result: {"success":true,"id":"15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI","name":"Activity_Proposal_Pasidungog_2025.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI&export=download","thumbnail_url":null}
+[02-Jul-2026 08:46:55 Asia/Manila] File 15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI is already public
+[02-Jul-2026 08:46:55 Asia/Manila] Activity Proposal uploaded successfully: 15fUBf-QZF1-sk8FUNuwoQfS2TqiGZiRI
+[02-Jul-2026 08:46:55 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\phpE7AE.tmp
+[02-Jul-2026 08:46:55 Asia/Manila] Uploading Activity Report: Activity_Report_Pasidungog_2025.pdf
+[02-Jul-2026 08:46:55 Asia/Manila] GDrive: Uploading Activity_Report_Pasidungog_2025.pdf to folder 12ZTbIWs3xyCAqTyogap1EzfuTz4W-rqe
+[02-Jul-2026 08:46:57 Asia/Manila] Upload result: {"success":true,"id":"1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx","name":"Activity_Report_Pasidungog_2025.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx&export=download","thumbnail_url":null}
+[02-Jul-2026 08:46:58 Asia/Manila] File 1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx is already public
+[02-Jul-2026 08:46:58 Asia/Manila] Activity Report uploaded successfully: 1LCN3bEs1Qqy7krCq7tpmC9oDpGnUiwMx
+[02-Jul-2026 08:46:58 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 08:46:58 Asia/Manila] Photo 0 - Size: 0.07MB, Name: Untitled design.png
+[02-Jul-2026 08:46:58 Asia/Manila] Uploading photo: 1782953218_6a45b5023a116_Untitleddesign.png to folder: 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:46:58 Asia/Manila] GDrive: Uploading 1782953218_6a45b5023a116_Untitleddesign.png to folder 1F8OZ4pSaHb8vDdoToUzlK69aBT94m5sv
+[02-Jul-2026 08:47:01 Asia/Manila] File 1_gfrghaohPkzLcmaWMC50Eeq0orhetow is already public
+[02-Jul-2026 08:47:01 Asia/Manila] Photo uploaded successfully: 1_gfrghaohPkzLcmaWMC50Eeq0orhetow
+[02-Jul-2026 08:47:01 Asia/Manila] Total photos uploaded: 1
+[02-Jul-2026 08:47:01 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 1
+[02-Jul-2026 08:47:01 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 9 ===
+[02-Jul-2026 08:47:01 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:47:22 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 08:58:38 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:04:58 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:09:52 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:13:45 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:13:51 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 09:13:51 Asia/Manila] Activity Folder ID: 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:13:51 Asia/Manila] Photos Folder ID: 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:13:51 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 09:13:51 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\php9301.tmp
+[02-Jul-2026 09:13:51 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pitching_Innovation_Expo.pdf to folder: 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:13:51 Asia/Manila] GDrive: Uploading Activity_Proposal_Pitching_Innovation_Expo.pdf to folder 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:13:54 Asia/Manila] Upload result: {"success":true,"id":"1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh","name":"Activity_Proposal_Pitching_Innovation_Expo.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh&export=download","thumbnail_url":null}
+[02-Jul-2026 09:13:54 Asia/Manila] File 1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh is already public
+[02-Jul-2026 09:13:54 Asia/Manila] Activity Proposal uploaded successfully: 1o9Fj7qqNoeosIuf6BY3Wmh29zCuGeXHh
+[02-Jul-2026 09:13:54 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\php9302.tmp
+[02-Jul-2026 09:13:54 Asia/Manila] Uploading Activity Report: Activity_Report_Pitching_Innovation_Expo.pdf
+[02-Jul-2026 09:13:54 Asia/Manila] GDrive: Uploading Activity_Report_Pitching_Innovation_Expo.pdf to folder 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:13:57 Asia/Manila] Upload result: {"success":true,"id":"1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl","name":"Activity_Report_Pitching_Innovation_Expo.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl&export=download","thumbnail_url":null}
+[02-Jul-2026 09:13:58 Asia/Manila] File 1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl is already public
+[02-Jul-2026 09:13:58 Asia/Manila] Activity Report uploaded successfully: 1gCHKugoNf_CNMyM0yX-B9hBIlBwxNONl
+[02-Jul-2026 09:13:58 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 09:13:58 Asia/Manila] Photo 0 - Size: 0.13MB, Name: cloudflare_dns.png
+[02-Jul-2026 09:13:58 Asia/Manila] Uploading photo: 1782954838_6a45bb5612463_cloudflare_dns.png to folder: 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:13:58 Asia/Manila] GDrive: Uploading 1782954838_6a45bb5612463_cloudflare_dns.png to folder 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:14:01 Asia/Manila] File 1mmW2bktqg9XZjEEVvW4L8K8t-Flx3krL is already public
+[02-Jul-2026 09:14:01 Asia/Manila] Photo uploaded successfully: 1mmW2bktqg9XZjEEVvW4L8K8t-Flx3krL
+[02-Jul-2026 09:14:01 Asia/Manila] Total photos uploaded: 1
+[02-Jul-2026 09:14:01 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 1
+[02-Jul-2026 09:14:01 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 10 ===
+[02-Jul-2026 09:14:01 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:14:01 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 09:14:05 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 09:14:05 Asia/Manila] Activity Folder ID: 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:14:05 Asia/Manila] Photos Folder ID: 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:14:05 Asia/Manila] Files received: ["activityProposal","photoDocumentation","activityReport"]
+[02-Jul-2026 09:14:05 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\phpD493.tmp
+[02-Jul-2026 09:14:05 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pitching_Innovation_Expo.pdf to folder: 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:14:05 Asia/Manila] GDrive: Uploading Activity_Proposal_Pitching_Innovation_Expo.pdf to folder 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:14:08 Asia/Manila] Upload result: {"success":true,"id":"1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz","name":"Activity_Proposal_Pitching_Innovation_Expo.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz&export=download","thumbnail_url":null}
+[02-Jul-2026 09:14:08 Asia/Manila] File 1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz is already public
+[02-Jul-2026 09:14:08 Asia/Manila] Activity Proposal uploaded successfully: 1YdN6cW9q-KrSuyylIAkfL2tNYMnYq_yz
+[02-Jul-2026 09:14:08 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\phpD494.tmp
+[02-Jul-2026 09:14:08 Asia/Manila] Uploading Activity Report: Activity_Report_Pitching_Innovation_Expo.pdf
+[02-Jul-2026 09:14:09 Asia/Manila] GDrive: Uploading Activity_Report_Pitching_Innovation_Expo.pdf to folder 1ld6zOd6ocR4ybO2cy77m7jlvbPayjo3g
+[02-Jul-2026 09:14:11 Asia/Manila] Upload result: {"success":true,"id":"1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB","name":"Activity_Report_Pitching_Innovation_Expo.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB&export=download","thumbnail_url":null}
+[02-Jul-2026 09:14:11 Asia/Manila] File 1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB is already public
+[02-Jul-2026 09:14:11 Asia/Manila] Activity Report uploaded successfully: 1UBxPDIMyb9LqO3x7SUSY5l2wp2S3awhB
+[02-Jul-2026 09:14:11 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 09:14:11 Asia/Manila] Photo 0 - Size: 0.13MB, Name: cloudflare_dns.png
+[02-Jul-2026 09:14:11 Asia/Manila] Uploading photo: 1782954851_6a45bb63f2e6a_cloudflare_dns.png to folder: 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:14:11 Asia/Manila] GDrive: Uploading 1782954851_6a45bb63f2e6a_cloudflare_dns.png to folder 1nYd2TWNDi6xyyLIjfTnMzrO4k2GpBf1J
+[02-Jul-2026 09:14:16 Asia/Manila] File 1vlsJlYtbhPo5mTRJuUP6E6JWYcy8FitS is already public
+[02-Jul-2026 09:14:16 Asia/Manila] Photo uploaded successfully: 1vlsJlYtbhPo5mTRJuUP6E6JWYcy8FitS
+[02-Jul-2026 09:14:16 Asia/Manila] Total photos uploaded: 1
+[02-Jul-2026 09:14:16 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 1
+[02-Jul-2026 09:14:16 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 11 ===
+[02-Jul-2026 09:14:16 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 10:04:39 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 10:05:51 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 10:05:58 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 10:05:58 Asia/Manila] Activity Folder ID: 1IYpwg04Ykw7F_zbK10_Dylm7f8pAgEf4
+[02-Jul-2026 10:05:58 Asia/Manila] Photos Folder ID: 1NoTT0FpJdbkNDrAwVqlqhXygnPOfdJvx
+[02-Jul-2026 10:05:58 Asia/Manila] Files received: ["activityProposal","activityReport","photoDocumentation"]
+[02-Jul-2026 10:05:58 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\php4675.tmp
+[02-Jul-2026 10:05:58 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pasidungog_2025.pdf to folder: 1IYpwg04Ykw7F_zbK10_Dylm7f8pAgEf4
+[02-Jul-2026 10:05:58 Asia/Manila] GDrive: Uploading Activity_Proposal_Pasidungog_2025.pdf to folder 1IYpwg04Ykw7F_zbK10_Dylm7f8pAgEf4
+[02-Jul-2026 10:06:00 Asia/Manila] Upload result: {"success":true,"id":"1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU","name":"Activity_Proposal_Pasidungog_2025.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU&export=download","thumbnail_url":null}
+[02-Jul-2026 10:06:01 Asia/Manila] File 1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU is already public
+[02-Jul-2026 10:06:01 Asia/Manila] Activity Proposal uploaded successfully: 1VAH-ZktyubHBFZaaGUeEesbdzyMG3IUU
+[02-Jul-2026 10:06:01 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\php4685.tmp
+[02-Jul-2026 10:06:01 Asia/Manila] Uploading Activity Report: Activity_Report_Pasidungog_2025.pdf
+[02-Jul-2026 10:06:01 Asia/Manila] GDrive: Uploading Activity_Report_Pasidungog_2025.pdf to folder 1IYpwg04Ykw7F_zbK10_Dylm7f8pAgEf4
+[02-Jul-2026 10:06:03 Asia/Manila] Upload result: {"success":true,"id":"1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz","name":"Activity_Report_Pasidungog_2025.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz&export=download","thumbnail_url":null}
+[02-Jul-2026 10:06:04 Asia/Manila] File 1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz is already public
+[02-Jul-2026 10:06:04 Asia/Manila] Activity Report uploaded successfully: 1A7gZG2MFPuWePpc02gwB0BSFeY2bNggz
+[02-Jul-2026 10:06:04 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 10:06:04 Asia/Manila] Photo 0 - Size: 0.03MB, Name: Untitled design (1).png
+[02-Jul-2026 10:06:04 Asia/Manila] Uploading photo: 1782957964_6a45c78c1e51a_Untitleddesign1.png to folder: 1NoTT0FpJdbkNDrAwVqlqhXygnPOfdJvx
+[02-Jul-2026 10:06:04 Asia/Manila] GDrive: Uploading 1782957964_6a45c78c1e51a_Untitleddesign1.png to folder 1NoTT0FpJdbkNDrAwVqlqhXygnPOfdJvx
+[02-Jul-2026 10:06:07 Asia/Manila] File 18vpWdyKd61Qc9aww4domYb07LtQCbm52 is already public
+[02-Jul-2026 10:06:07 Asia/Manila] Photo uploaded successfully: 18vpWdyKd61Qc9aww4domYb07LtQCbm52
+[02-Jul-2026 10:06:07 Asia/Manila] Photo 1 - Size: 0.07MB, Name: Untitled design.png
+[02-Jul-2026 10:06:07 Asia/Manila] Uploading photo: 1782957967_6a45c78fa276a_Untitleddesign.png to folder: 1NoTT0FpJdbkNDrAwVqlqhXygnPOfdJvx
+[02-Jul-2026 10:06:07 Asia/Manila] GDrive: Uploading 1782957967_6a45c78fa276a_Untitleddesign.png to folder 1NoTT0FpJdbkNDrAwVqlqhXygnPOfdJvx
+[02-Jul-2026 10:06:11 Asia/Manila] File 1PNNRbBv52RDz0u68w6SAgCRVjfit2rIj is already public
+[02-Jul-2026 10:06:11 Asia/Manila] Photo uploaded successfully: 1PNNRbBv52RDz0u68w6SAgCRVjfit2rIj
+[02-Jul-2026 10:06:11 Asia/Manila] Total photos uploaded: 2
+[02-Jul-2026 10:06:11 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 2
+[02-Jul-2026 10:06:11 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 12 ===
+[02-Jul-2026 10:06:11 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 10:28:01 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 10:32:50 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 11:03:40 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 11:05:37 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 11:15:04 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 11:17:34 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 11:21:20 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:31:48 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:33:39 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:33:49 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 14:33:49 Asia/Manila] Activity Folder ID: 18WzydrdDUb3bGHj1DGAvR9IkuU9xTzW9
+[02-Jul-2026 14:33:49 Asia/Manila] Photos Folder ID: 1ut-U79nlGUCnHtIrSrBjw3qP2RxUmdaW
+[02-Jul-2026 14:33:49 Asia/Manila] Files received: ["activityProposal","activityReport","photoDocumentation"]
+[02-Jul-2026 14:33:49 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\php759F.tmp
+[02-Jul-2026 14:33:49 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Ambot_ano_to_hay.pdf to folder: 18WzydrdDUb3bGHj1DGAvR9IkuU9xTzW9
+[02-Jul-2026 14:33:49 Asia/Manila] GDrive: Uploading Activity_Proposal_Ambot_ano_to_hay.pdf to folder 18WzydrdDUb3bGHj1DGAvR9IkuU9xTzW9
+[02-Jul-2026 14:33:51 Asia/Manila] Upload result: {"success":true,"id":"1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD","name":"Activity_Proposal_Ambot_ano_to_hay.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD&export=download","thumbnail_url":null}
+[02-Jul-2026 14:33:52 Asia/Manila] File 1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD is already public
+[02-Jul-2026 14:33:52 Asia/Manila] Activity Proposal uploaded successfully: 1BmKHcxC1VLcziHMw_JdvvdXvs7Xy2pAD
+[02-Jul-2026 14:33:52 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\php75A0.tmp
+[02-Jul-2026 14:33:52 Asia/Manila] Uploading Activity Report: Activity_Report_Ambot_ano_to_hay.pdf
+[02-Jul-2026 14:33:52 Asia/Manila] GDrive: Uploading Activity_Report_Ambot_ano_to_hay.pdf to folder 18WzydrdDUb3bGHj1DGAvR9IkuU9xTzW9
+[02-Jul-2026 14:33:54 Asia/Manila] Upload result: {"success":true,"id":"1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt","name":"Activity_Report_Ambot_ano_to_hay.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt&export=download","thumbnail_url":null}
+[02-Jul-2026 14:33:55 Asia/Manila] File 1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt is already public
+[02-Jul-2026 14:33:55 Asia/Manila] Activity Report uploaded successfully: 1r6ZTzgipHH7Z4yCBiar0eOx2bcdWplNt
+[02-Jul-2026 14:33:55 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 14:33:55 Asia/Manila] Photo 0 - Size: 0.61MB, Name: Screenshot 2026-02-09 215856.png
+[02-Jul-2026 14:33:55 Asia/Manila] Uploading photo: 1782974035_6a4606533cb93_Screenshot2026-02-09215856.png to folder: 1ut-U79nlGUCnHtIrSrBjw3qP2RxUmdaW
+[02-Jul-2026 14:33:55 Asia/Manila] GDrive: Uploading 1782974035_6a4606533cb93_Screenshot2026-02-09215856.png to folder 1ut-U79nlGUCnHtIrSrBjw3qP2RxUmdaW
+[02-Jul-2026 14:33:58 Asia/Manila] File 1jAd-jpl64gLqq2chR3xBvGjIti00Y0jz is already public
+[02-Jul-2026 14:33:58 Asia/Manila] Photo uploaded successfully: 1jAd-jpl64gLqq2chR3xBvGjIti00Y0jz
+[02-Jul-2026 14:33:58 Asia/Manila] Photo 1 - Size: 0.13MB, Name: Screenshot 2026-01-30 143642.png
+[02-Jul-2026 14:33:58 Asia/Manila] Uploading photo: 1782974038_6a460656c4f8b_Screenshot2026-01-30143642.png to folder: 1ut-U79nlGUCnHtIrSrBjw3qP2RxUmdaW
+[02-Jul-2026 14:33:58 Asia/Manila] GDrive: Uploading 1782974038_6a460656c4f8b_Screenshot2026-01-30143642.png to folder 1ut-U79nlGUCnHtIrSrBjw3qP2RxUmdaW
+[02-Jul-2026 14:34:02 Asia/Manila] File 1R9CH2xc-kDQ0Hj-8IGxV5P4OJu0s3ijM is already public
+[02-Jul-2026 14:34:02 Asia/Manila] Photo uploaded successfully: 1R9CH2xc-kDQ0Hj-8IGxV5P4OJu0s3ijM
+[02-Jul-2026 14:34:02 Asia/Manila] Total photos uploaded: 2
+[02-Jul-2026 14:34:02 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 2
+[02-Jul-2026 14:34:02 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 13 ===
+[02-Jul-2026 14:34:02 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:09 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:12 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:13 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:14 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:16 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:18 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:34:19 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:01 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:10 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:10 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:15 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:15 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:22 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:22 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:24 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:56:24 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:43 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:43 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:45 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:45 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:46 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:46 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:48 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:57:48 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:59:04 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 14:59:14 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 14:59:14 Asia/Manila] Activity Folder ID: 1whI9JD4E3pW2njSs74MVWxaEWsWdfehY
+[02-Jul-2026 14:59:14 Asia/Manila] Photos Folder ID: 1dgVOtC08ffpX4CYbbuwzEp7K_O77bBMh
+[02-Jul-2026 14:59:14 Asia/Manila] Files received: ["activityProposal","activityReport","photoDocumentation"]
+[02-Jul-2026 14:59:14 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\phpB954.tmp
+[02-Jul-2026 14:59:14 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pasidungog_2025.pdf to folder: 1whI9JD4E3pW2njSs74MVWxaEWsWdfehY
+[02-Jul-2026 14:59:14 Asia/Manila] GDrive: Uploading Activity_Proposal_Pasidungog_2025.pdf to folder 1whI9JD4E3pW2njSs74MVWxaEWsWdfehY
+[02-Jul-2026 14:59:16 Asia/Manila] Upload result: {"success":true,"id":"1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep","name":"Activity_Proposal_Pasidungog_2025.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep&export=download","thumbnail_url":null}
+[02-Jul-2026 14:59:17 Asia/Manila] File 1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep is already public
+[02-Jul-2026 14:59:17 Asia/Manila] Activity Proposal uploaded successfully: 1Oap5eQYVC86KiacFhj_oMw4DUeSYaNep
+[02-Jul-2026 14:59:17 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\phpB955.tmp
+[02-Jul-2026 14:59:17 Asia/Manila] Uploading Activity Report: Activity_Report_Pasidungog_2025.pdf
+[02-Jul-2026 14:59:17 Asia/Manila] GDrive: Uploading Activity_Report_Pasidungog_2025.pdf to folder 1whI9JD4E3pW2njSs74MVWxaEWsWdfehY
+[02-Jul-2026 14:59:19 Asia/Manila] Upload result: {"success":true,"id":"1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx","name":"Activity_Report_Pasidungog_2025.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx&export=download","thumbnail_url":null}
+[02-Jul-2026 14:59:20 Asia/Manila] File 1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx is already public
+[02-Jul-2026 14:59:20 Asia/Manila] Activity Report uploaded successfully: 1O4cC--Tb6PyqqgwhBDsYSJ8w2IClLMGx
+[02-Jul-2026 14:59:20 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 14:59:20 Asia/Manila] Photo 0 - Size: 0.76MB, Name: 3204228.png
+[02-Jul-2026 14:59:20 Asia/Manila] Uploading photo: 1782975560_6a460c484d48b_3204228.png to folder: 1dgVOtC08ffpX4CYbbuwzEp7K_O77bBMh
+[02-Jul-2026 14:59:20 Asia/Manila] GDrive: Uploading 1782975560_6a460c484d48b_3204228.png to folder 1dgVOtC08ffpX4CYbbuwzEp7K_O77bBMh
+[02-Jul-2026 14:59:23 Asia/Manila] File 1_mdrWiteulWn0vRgmzZHBtcYpqIxLDIC is already public
+[02-Jul-2026 14:59:23 Asia/Manila] Photo uploaded successfully: 1_mdrWiteulWn0vRgmzZHBtcYpqIxLDIC
+[02-Jul-2026 14:59:23 Asia/Manila] Photo 1 - Size: 0.13MB, Name: Screenshot 2026-01-30 143642.png
+[02-Jul-2026 14:59:23 Asia/Manila] Uploading photo: 1782975563_6a460c4be8bcf_Screenshot2026-01-30143642.png to folder: 1dgVOtC08ffpX4CYbbuwzEp7K_O77bBMh
+[02-Jul-2026 14:59:23 Asia/Manila] GDrive: Uploading 1782975563_6a460c4be8bcf_Screenshot2026-01-30143642.png to folder 1dgVOtC08ffpX4CYbbuwzEp7K_O77bBMh
+[02-Jul-2026 14:59:28 Asia/Manila] File 1BtZx-cEf_rEW67QyRF7IYVPwJ9lREp6G is already public
+[02-Jul-2026 14:59:28 Asia/Manila] Photo uploaded successfully: 1BtZx-cEf_rEW67QyRF7IYVPwJ9lREp6G
+[02-Jul-2026 14:59:28 Asia/Manila] Total photos uploaded: 2
+[02-Jul-2026 14:59:28 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 2
+[02-Jul-2026 14:59:28 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 14 ===
+[02-Jul-2026 14:59:28 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:42 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:42 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:44 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:44 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:47 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:00:47 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:02:05 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:02:11 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 15:02:11 Asia/Manila] Activity Folder ID: 1nS6wcpOv-evdgOsI3BOLy9IZ1zarGMB4
+[02-Jul-2026 15:02:11 Asia/Manila] Photos Folder ID: 1g3yz0f3wb4l1hOZi2EEOCNsSVu4_W1AN
+[02-Jul-2026 15:02:11 Asia/Manila] Files received: ["activityProposal","activityReport","photoDocumentation"]
+[02-Jul-2026 15:02:11 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\php7E34.tmp
+[02-Jul-2026 15:02:11 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pitching_Innovation_Expo.pdf to folder: 1nS6wcpOv-evdgOsI3BOLy9IZ1zarGMB4
+[02-Jul-2026 15:02:11 Asia/Manila] GDrive: Uploading Activity_Proposal_Pitching_Innovation_Expo.pdf to folder 1nS6wcpOv-evdgOsI3BOLy9IZ1zarGMB4
+[02-Jul-2026 15:02:13 Asia/Manila] Upload result: {"success":true,"id":"1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu","name":"Activity_Proposal_Pitching_Innovation_Expo.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu&export=download","thumbnail_url":null}
+[02-Jul-2026 15:02:14 Asia/Manila] File 1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu is already public
+[02-Jul-2026 15:02:14 Asia/Manila] Activity Proposal uploaded successfully: 1ZuYNp-QI5E4VUHjiRIHK7FMROMTTRpTu
+[02-Jul-2026 15:02:14 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\php7E35.tmp
+[02-Jul-2026 15:02:14 Asia/Manila] Uploading Activity Report: Activity_Report_Pitching_Innovation_Expo.pdf
+[02-Jul-2026 15:02:14 Asia/Manila] GDrive: Uploading Activity_Report_Pitching_Innovation_Expo.pdf to folder 1nS6wcpOv-evdgOsI3BOLy9IZ1zarGMB4
+[02-Jul-2026 15:02:16 Asia/Manila] Upload result: {"success":true,"id":"1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v","name":"Activity_Report_Pitching_Innovation_Expo.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v&export=download","thumbnail_url":null}
+[02-Jul-2026 15:02:17 Asia/Manila] File 1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v is already public
+[02-Jul-2026 15:02:17 Asia/Manila] Activity Report uploaded successfully: 1bhsUrYq5c82ipyihU5e7nE0H-HPKnw4v
+[02-Jul-2026 15:02:17 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 15:02:17 Asia/Manila] Photo 0 - Size: 0.76MB, Name: 3204228.png
+[02-Jul-2026 15:02:17 Asia/Manila] Uploading photo: 1782975737_6a460cf95f299_3204228.png to folder: 1g3yz0f3wb4l1hOZi2EEOCNsSVu4_W1AN
+[02-Jul-2026 15:02:17 Asia/Manila] GDrive: Uploading 1782975737_6a460cf95f299_3204228.png to folder 1g3yz0f3wb4l1hOZi2EEOCNsSVu4_W1AN
+[02-Jul-2026 15:02:20 Asia/Manila] File 1s-ZuOq2TnZUW8JrS8qIUa-1ZO3NnNTmA is already public
+[02-Jul-2026 15:02:20 Asia/Manila] Photo uploaded successfully: 1s-ZuOq2TnZUW8JrS8qIUa-1ZO3NnNTmA
+[02-Jul-2026 15:02:20 Asia/Manila] Photo 1 - Size: 0.13MB, Name: Screenshot 2026-01-30 143642.png
+[02-Jul-2026 15:02:20 Asia/Manila] Uploading photo: 1782975740_6a460cfcc32bb_Screenshot2026-01-30143642.png to folder: 1g3yz0f3wb4l1hOZi2EEOCNsSVu4_W1AN
+[02-Jul-2026 15:02:20 Asia/Manila] GDrive: Uploading 1782975740_6a460cfcc32bb_Screenshot2026-01-30143642.png to folder 1g3yz0f3wb4l1hOZi2EEOCNsSVu4_W1AN
+[02-Jul-2026 15:02:24 Asia/Manila] File 1zZBKZ2n0e88llZp7_493T0tyMqVJeUax is already public
+[02-Jul-2026 15:02:24 Asia/Manila] Photo uploaded successfully: 1zZBKZ2n0e88llZp7_493T0tyMqVJeUax
+[02-Jul-2026 15:02:24 Asia/Manila] Total photos uploaded: 2
+[02-Jul-2026 15:02:24 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 2
+[02-Jul-2026 15:02:24 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 15 ===
+[02-Jul-2026 15:02:24 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:10:31 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:17:04 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:17:06 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:17:09 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:17:13 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:17:15 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:18:44 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:18:51 Asia/Manila] === PARTICIPATION UPLOAD START ===
+[02-Jul-2026 15:18:51 Asia/Manila] Activity Folder ID: 1LDzoamBnIe9CXXZnwRn7mblTmMbLP3xz
+[02-Jul-2026 15:18:51 Asia/Manila] Photos Folder ID: 1EC8P7-NHpQMPCBFN3G6jGLulUDJ9sISk
+[02-Jul-2026 15:18:51 Asia/Manila] Files received: ["activityProposal","activityReport","photoDocumentation"]
+[02-Jul-2026 15:18:51 Asia/Manila] Activity Proposal - Size: 0.13MB, Temp: C:\xampp\tmp\phpBA1F.tmp
+[02-Jul-2026 15:18:51 Asia/Manila] Uploading Activity Proposal: Activity_Proposal_Pag_baligya_isda_kag_uga.pdf to folder: 1LDzoamBnIe9CXXZnwRn7mblTmMbLP3xz
+[02-Jul-2026 15:18:51 Asia/Manila] GDrive: Uploading Activity_Proposal_Pag_baligya_isda_kag_uga.pdf to folder 1LDzoamBnIe9CXXZnwRn7mblTmMbLP3xz
+[02-Jul-2026 15:18:54 Asia/Manila] Upload result: {"success":true,"id":"1C2AitS-_QWacJVfsTPEX9thP1kz_bmva","name":"Activity_Proposal_Pag_baligya_isda_kag_uga.pdf","size":"132842","view_url":"https:\/\/drive.google.com\/file\/d\/1C2AitS-_QWacJVfsTPEX9thP1kz_bmva\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1C2AitS-_QWacJVfsTPEX9thP1kz_bmva\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1C2AitS-_QWacJVfsTPEX9thP1kz_bmva&export=download","thumbnail_url":null}
+[02-Jul-2026 15:18:55 Asia/Manila] File 1C2AitS-_QWacJVfsTPEX9thP1kz_bmva is already public
+[02-Jul-2026 15:18:55 Asia/Manila] Activity Proposal uploaded successfully: 1C2AitS-_QWacJVfsTPEX9thP1kz_bmva
+[02-Jul-2026 15:18:55 Asia/Manila] Activity Report - Size: 1.01MB, Temp: C:\xampp\tmp\phpBA20.tmp
+[02-Jul-2026 15:18:55 Asia/Manila] Uploading Activity Report: Activity_Report_Pag_baligya_isda_kag_uga.pdf
+[02-Jul-2026 15:18:55 Asia/Manila] GDrive: Uploading Activity_Report_Pag_baligya_isda_kag_uga.pdf to folder 1LDzoamBnIe9CXXZnwRn7mblTmMbLP3xz
+[02-Jul-2026 15:18:57 Asia/Manila] Upload result: {"success":true,"id":"1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ","name":"Activity_Report_Pag_baligya_isda_kag_uga.pdf","size":"1054296","view_url":"https:\/\/drive.google.com\/file\/d\/1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ\/preview","direct_url":"https:\/\/drive.google.com\/file\/d\/1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ\/view?usp=drivesdk","download_url":"https:\/\/drive.google.com\/uc?id=1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ&export=download","thumbnail_url":null}
+[02-Jul-2026 15:18:58 Asia/Manila] File 1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ is already public
+[02-Jul-2026 15:18:58 Asia/Manila] Activity Report uploaded successfully: 1_tEDbVSBtQCVRG_uecTyzGrJC0d_QWRJ
+[02-Jul-2026 15:18:58 Asia/Manila] Photo Documentation received - is_array(tmp_name): true
+[02-Jul-2026 15:18:58 Asia/Manila] Photo 0 - Size: 0.08MB, Name: database_connection.PNG
+[02-Jul-2026 15:18:58 Asia/Manila] Uploading photo: 1782976738_6a4610e246825_database_connection.PNG to folder: 1EC8P7-NHpQMPCBFN3G6jGLulUDJ9sISk
+[02-Jul-2026 15:18:58 Asia/Manila] GDrive: Uploading 1782976738_6a4610e246825_database_connection.PNG to folder 1EC8P7-NHpQMPCBFN3G6jGLulUDJ9sISk
+[02-Jul-2026 15:19:01 Asia/Manila] File 1MX6D4TodFESn2YiuKdbDaOZuRvCdKtVI is already public
+[02-Jul-2026 15:19:01 Asia/Manila] Photo uploaded successfully: 1MX6D4TodFESn2YiuKdbDaOZuRvCdKtVI
+[02-Jul-2026 15:19:01 Asia/Manila] Photo 1 - Size: 0.61MB, Name: Screenshot 2026-02-09 215856.png
+[02-Jul-2026 15:19:01 Asia/Manila] Uploading photo: 1782976741_6a4610e5b985e_Screenshot2026-02-09215856.png to folder: 1EC8P7-NHpQMPCBFN3G6jGLulUDJ9sISk
+[02-Jul-2026 15:19:01 Asia/Manila] GDrive: Uploading 1782976741_6a4610e5b985e_Screenshot2026-02-09215856.png to folder 1EC8P7-NHpQMPCBFN3G6jGLulUDJ9sISk
+[02-Jul-2026 15:19:05 Asia/Manila] File 1TpWHk5h7w7LGAs7WqH4StFdF3znp2fBa is already public
+[02-Jul-2026 15:19:05 Asia/Manila] Photo uploaded successfully: 1TpWHk5h7w7LGAs7WqH4StFdF3znp2fBa
+[02-Jul-2026 15:19:05 Asia/Manila] Total photos uploaded: 2
+[02-Jul-2026 15:19:05 Asia/Manila] Final URLs - Proposal: YES, Report: YES, Photos: 2
+[02-Jul-2026 15:19:05 Asia/Manila] === PARTICIPATION UPLOAD COMPLETE: ID 16 ===
+[02-Jul-2026 15:19:05 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:22:59 Asia/Manila] Google Drive Service initialized successfully
+[02-Jul-2026 15:33:23 Asia/Manila] Google Drive Service initialized successfully
+[09-Jul-2026 15:29:36 Asia/Manila] Google Drive Service initialized successfully
+[17-Aug-2026 08:38:34 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:34 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:26:18 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:26:18 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:26:18 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:26:18 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(59): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:35:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:35:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(68): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:35:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
-[07-May-2026 03:35:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../db.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php:34
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
 Stack trace:
-#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(94): include_once()
-#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/ongoingresearc...', 'server/rde/acco...')
-#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(68): post('/ongoingresearc...', 'server/rde/acco...')
-#3 C:\Users\Cogito\Documents\rdeweb\index.php(29): require_once('C:\\Users\\Cogito...')
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
-  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\onGoingRes.php on line 34
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:37 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:39 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:40 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Aug-2026 08:38:42 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:00:35 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:00:35 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:43:51 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:43:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[17-Dec-2026 17:44:07 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(78): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33

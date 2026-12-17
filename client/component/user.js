@@ -1,3 +1,4 @@
+import { AccomplishmentSubmissionPage } from './rdeStaff/script/summaryAccomplishment.js';
 import { $, UnderConstruction } from '../lib/lib.js';
 import { NavBar } from "./userComponent/script/navigation.js";
 import { Frame } from "./userComponent/script/userFrame.js";
@@ -12,6 +13,7 @@ import { ReqButton } from "./userComponent/script/Request.js";
 import { Publication } from "./userComponent/script/publicationUser.js";
 import { PatentUM } from "./userComponent/script/patentUMuser.js";
 import { Utilization } from './userComponent/script/utilizationUser.js';
+import { QuarterlyMonitoringComponent } from './rdeStaff/script/quarterlyMonitoring.js';
 
 // Map of tab IDs to their components and configurations
 const tabs = {
@@ -71,6 +73,24 @@ const tabs = {
         disabled: false,
         index: 5
     },*/
+    'accomplishment-tab': {
+        url: '/user/accomplishmentReport',
+        urlPattern: '/user/accomplishmentReport',
+        label: 'Accomplishment Reports',
+        icon: 'fa fa-chart-bar',
+        page: AccomplishmentSubmissionPage,
+        disabled: false,
+        index: 3
+    },
+    'quarterly-monitoring-tab': {
+        url: '/user/quarterlyMonitoring',
+        urlPattern: '/user/quarterlyMonitoring',
+        label: 'Quarterly Monitoring',
+        icon: 'fa fa-line-chart',
+        page: () => QuarterlyMonitoringComponent({ submissionMode: true }),
+        disabled: false,
+        index: 4
+    },
     'settings-tab': {
         url: '/user/settings/userInfo',
         urlPattern: '/user/settings/',
@@ -83,7 +103,7 @@ const tabs = {
 }
 
 // Order of tabs for display (using IDs)
-const tabOrder = ['research-tab', 'proposal-tab', 'communication-tab',/* 'publication-tab', 'patent-tab', 'utilization-tab',*/ 'settings-tab'];
+const tabOrder = ['research-tab', 'proposal-tab', 'communication-tab',/* 'publication-tab', 'patent-tab', 'utilization-tab',*/ 'accomplishment-tab', 'quarterly-monitoring-tab', 'settings-tab'];
 
 //Logo of CAPSU
 export const UserPanel = () => {
