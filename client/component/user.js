@@ -1,18 +1,18 @@
 import { AccomplishmentSubmissionPage } from './rdeStaff/script/summaryAccomplishment.js';
 import { $, UnderConstruction } from '../lib/lib.js';
-import { NavBar } from "./userComponent/script/navigation.js";
-import { Frame } from "./userComponent/script/userFrame.js";
-import { Button } from "./userComponent/script/navigation.js";
-import { Research } from "./userComponent/script/research.js";
+import { NavBar } from "./researcherComponent/script/navigation.js";
+import { Frame } from "./researcherComponent/script/userFrame.js";
+import { Button } from "./researcherComponent/script/navigation.js";
+import { Research } from "./researcherComponent/script/research.js";
 import { Error } from "../error.js";
 import { Header } from "./otherComponent/header.js";
-import { Settings } from "./userComponent/script/settings.js";
-import { Create } from "./userComponent/script/create.js";
-import { Files } from "./userComponent/script/Files.js";
-import { ReqButton } from "./userComponent/script/Request.js";
-import { Publication } from "./userComponent/script/publicationUser.js";
-import { PatentUM } from "./userComponent/script/patentUMuser.js";
-import { Utilization } from './userComponent/script/utilizationUser.js';
+import { Settings } from "./researcherComponent/script/settings.js";
+import { Create } from "./researcherComponent/script/create.js";
+import { Files } from "./researcherComponent/script/Files.js";
+import { ReqButton } from "./researcherComponent/script/Request.js";
+import { Publication } from "./researcherComponent/script/publicationUser.js";
+import { PatentUM } from "./researcherComponent/script/patentUMuser.js";
+import { Utilization } from './researcherComponent/script/utilizationUser.js';
 import { QuarterlyMonitoringComponent } from './rdeStaff/script/quarterlyMonitoring.js';
 
 // Map of tab IDs to their components and configurations
@@ -273,7 +273,7 @@ export const UserPanel = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/userComponent/userComponentStyle/user.css',
+        externalStyle: '/client/component/researcherComponent/style/user.css',
         child: [
             $({
                 tag: 'div',

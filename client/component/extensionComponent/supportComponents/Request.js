@@ -6,7 +6,7 @@ export const ReqButton = () => {
         att: {
             className: 'reqBot'
         },
-        externalStyle: '/client/component/userComponent/userComponentStyle/request.css',
+        externalStyle: '/client/component/researcherComponent/style/request.css',
         child: [
             $({
                 tag: 'div',

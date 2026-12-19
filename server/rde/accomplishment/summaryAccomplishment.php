@@ -255,7 +255,9 @@ try {
         
     // ========== PUBLICATIONS COUNT ==========
     } elseif ($action === 'publicationCount') {
-        $query = "SELECT COUNT(id) as total FROM publications";
+        $query = "SELECT
+            (SELECT COUNT(id) FROM publications) +
+            (SELECT COUNT(id) FROM rde_report_publications) AS total";
         $stmt = $con->prepare($query);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -269,7 +271,7 @@ try {
         
     // ========== CITATIONS COUNT ==========
     } elseif ($action === 'citationsCount') {
-        $query = "SELECT COUNT(id) as total FROM research_citations";
+        $query = "SELECT COUNT(id) as total FROM rde_report_citations";
         $stmt = $con->prepare($query);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -438,7 +440,9 @@ try {
         $presentationStmt->close();
         
         // Publications
-        $publicationQuery = "SELECT COUNT(id) as total FROM publications";
+        $publicationQuery = "SELECT
+            (SELECT COUNT(id) FROM publications) +
+            (SELECT COUNT(id) FROM rde_report_publications) AS total";
         $publicationStmt = $con->prepare($publicationQuery);
         $publicationStmt->execute();
         $publicationResult = $publicationStmt->get_result();
@@ -447,7 +451,7 @@ try {
         $publicationStmt->close();
         
         // Citations
-        $citationsQuery = "SELECT COUNT(id) as total FROM research_citations";
+        $citationsQuery = "SELECT COUNT(id) as total FROM rde_report_citations";
         $citationsStmt = $con->prepare($citationsQuery);
         $citationsStmt->execute();
         $citationsResult = $citationsStmt->get_result();

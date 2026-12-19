@@ -633,7 +633,7 @@ export const Files=()=>{
             position: 'relative'
         },
         elementHandler:getFramFile,
-        externalStyle:'/client/component/userComponent/userComponentStyle/Files.css',
+        externalStyle:'/client/component/researcherComponent/style/Files.css',
         child:[
             Owned(),
             OtherFile()

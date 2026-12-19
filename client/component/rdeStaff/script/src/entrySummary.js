@@ -27,7 +27,7 @@ export const Content = (mainFrame, leftPDiv = null) => {
                 saveForm.append('passcode', formData.passcode || '');
             }
             
-            fetch('/acceptance-letter', {
+            fetch('/getresearch', {
                 method: 'POST',
                 body: saveForm
             })

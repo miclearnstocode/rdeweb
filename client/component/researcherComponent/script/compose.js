@@ -516,7 +516,7 @@ export const Composed=()=>{
         att:{
             className:'composePanel'
         },
-        externalStyle:'/client/component/userComponent/userComponentStyle/compose.css',
+        externalStyle:'/client/component/researcherComponent/style/compose.css',
         child:[
             $({
                 tag:'div',

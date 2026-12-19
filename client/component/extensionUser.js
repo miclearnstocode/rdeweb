@@ -247,7 +247,7 @@ export const ExtensionUserPanel = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/userComponent/userComponentStyle/user.css',
+        externalStyle: '/client/component/researcherComponent/style/user.css',
         child: [
             $({
                 tag: 'div',

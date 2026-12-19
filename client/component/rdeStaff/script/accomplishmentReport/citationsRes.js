@@ -832,7 +832,7 @@ export const citationsResearch = () => {
             formData.append('action', 'delete_citation')
             formData.append('id', item.id)
 
-            const response = await fetch('/citationsResearch', {
+            const response = await fetch('/citationResearch', {
                 method: 'POST',
                 body: formData
             })
@@ -1863,7 +1863,7 @@ export const citationsResearch = () => {
 
         showLoading()
         try {
-            const response = await fetch('/citationsResearch', {
+            const response = await fetch('/citationResearch', {
                 method: 'POST',
                 body: formData
             })

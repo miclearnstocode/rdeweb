@@ -92,7 +92,7 @@ export const Button = ({icon, label, eventHandler}) => {
 export const NavBar = (props) => {
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/userComponent/userComponentStyle/navBar.css',
+        externalStyle: '/client/component/researcherComponent/style/navBar.css',
         elementHandler: props.getNav,
         att: {
             className: 'navBar modern-nav-bar'

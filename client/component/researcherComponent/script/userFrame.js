@@ -29,7 +29,7 @@ export const Sent=()=>{
 export const Frame=(props)=>{
     return($({
         tag:'div',
-        externalStyle:'/client/component/userComponent/userComponentStyle/frame.css',
+        externalStyle:'/client/component/researcherComponent/style/frame.css',
         att:{
             className:'userFrame'
         },

@@ -4885,7 +4885,7 @@ export const Research = () => {
         })
     }
     return ($({
-        externalStyle: '/client/component/userComponent/userComponentStyle/researchStyle.css',
+        externalStyle: '/client/component/researcherComponent/style/researchStyle.css',
         tag: 'div',
         att: {
             className: 'researchPanel'

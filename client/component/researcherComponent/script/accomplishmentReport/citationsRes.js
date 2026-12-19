@@ -834,7 +834,7 @@ export const citationsResearch = (submitReport) => {
             formData.append('action', 'delete_citation')
             formData.append('id', item.id)
 
-            const response = await submissionLookup('/citationsResearch', {
+            const response = await submissionLookup('/citationResearch', {
                 method: 'POST',
                 body: formData
             })

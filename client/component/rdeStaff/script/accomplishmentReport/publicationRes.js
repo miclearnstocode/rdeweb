@@ -736,9 +736,12 @@ export const publicationResearch = () => {
             return '—'
         }
 
-        const hasCertificate = paperTrail.certificate && paperTrail.certificate.length > 0
-        const hasProgram = paperTrail.program && paperTrail.program.length > 0
-        const hasPhotos = paperTrail.photos && paperTrail.photos.length > 0
+        const certificates = paperTrail.certificates || paperTrail.certificate || []
+        const programs = paperTrail.programs || paperTrail.program || []
+        const photos = paperTrail.photos || []
+        const hasCertificate = certificates.length > 0
+        const hasProgram = programs.length > 0
+        const hasPhotos = photos.length > 0
 
         if (!hasCertificate && !hasProgram && !hasPhotos) return '—'
 
@@ -788,7 +791,7 @@ export const publicationResearch = () => {
                                 }),
                                 $({
                                     tag: 'span',
-                                    text: `(${paperTrail.certificate.length})`,
+                                    text: `(${certificates.length})`,
                                     style: { 
                                         fontSize: '10px', 
                                         color: '#1a73e8',
@@ -807,7 +810,7 @@ export const publicationResearch = () => {
                                 flexDirection: 'column',
                                 gap: '6px'
                             },
-                            child: paperTrail.certificate.map((file, index) => {
+                            child: certificates.map((file, index) => {
                                 // Check if it's a file object or string
                                 const fileName = typeof file === 'object' ? file.name || `Certificate_${index + 1}.pdf` : `Certificate_${index + 1}.pdf`
                                 const filePath = typeof file === 'object' ? file.path || file : file
@@ -943,7 +946,7 @@ export const publicationResearch = () => {
                                 }),
                                 $({
                                     tag: 'span',
-                                    text: `(${paperTrail.program.length})`,
+                                    text: `(${programs.length})`,
                                     style: { 
                                         fontSize: '10px', 
                                         color: '#f57c00',
@@ -962,7 +965,7 @@ export const publicationResearch = () => {
                                 flexDirection: 'column',
                                 gap: '6px'
                             },
-                            child: paperTrail.program.map((file, index) => {
+                            child: programs.map((file, index) => {
                                 const fileName = typeof file === 'object' ? file.name || `Program_${index + 1}.pdf` : `Program_${index + 1}.pdf`
                                 const filePath = typeof file === 'object' ? file.path || file : file
                                 
@@ -1096,7 +1099,7 @@ export const publicationResearch = () => {
                                 }),
                                 $({
                                     tag: 'span',
-                                    text: `(${paperTrail.photos.length})`,
+                                    text: `(${photos.length})`,
                                     style: { 
                                         fontSize: '10px', 
                                         color: '#43a047',
@@ -1118,7 +1121,7 @@ export const publicationResearch = () => {
                                 overflowY: 'auto',
                                 padding: '2px'
                             },
-                            child: paperTrail.photos.map((photo, index) => {
+                            child: photos.map((photo, index) => {
                                 const photoName = typeof photo === 'object' ? photo.name || `Photo_${index + 1}` : `Photo_${index + 1}`
                                 const photoPath = typeof photo === 'object' ? photo.path || photo : photo
                                 
@@ -4534,24 +4537,23 @@ export const publicationResearch = () => {
 
         try {
             const endpoint = isEditing ? `/api/publications/${formData.get('id')}` : '/api/publications'
-            const method = isEditing ? 'PUT' : 'POST'
+            formData.set('action', isEditing ? 'update_publication' : 'add_publication')
 
             const response = await fetch(endpoint, {
-                method: method,
+                method: 'POST',
                 body: formData
             })
 
-            if (!response.ok) {
-                throw new Error('Failed to save publication')
-            }
-
             const result = await response.json()
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Failed to save publication')
+            }
             showNotification(isEditing ? 'Publication updated successfully!' : 'Publication added successfully!', 'success')
             closeModal()
-            loadPublications()
+            await refreshData()
         } catch (error) {
             console.error('Error saving publication:', error)
-            showNotification('Failed to save publication. Please try again.', 'error')
+            showNotification(error.message || 'Failed to save publication. Please try again.', 'error')
         }
     }
 

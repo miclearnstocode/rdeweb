@@ -11,17 +11,17 @@ import { publicationResearch } from "./accomplishmentReport/publicationRes.js";
 import { citationsResearch } from "./accomplishmentReport/citationsRes.js";
 import { PatentUM } from "./accomplishmentReport/ipAssets.js";
 
-import { onGoingResearch as submitter_onGoingResearch, reportSubmitter } from '../../userComponent/script/accomplishmentReport/onGoingRes.js';
-import { completedResearch as submitter_completedResearch } from '../../userComponent/script/accomplishmentReport/completedRes.js';
-import { conductedResearch as submitter_conductedResearch } from '../../userComponent/script/accomplishmentReport/conductedRes.js';
-import { trainingsAttended as submitter_trainingsAttended } from '../../userComponent/script/accomplishmentReport/trainingAttendedRes.js';
-import { igpResearch as submitter_igpResearch } from '../../userComponent/script/accomplishmentReport/igpRes.js';
-import { participationResearch as submitter_participationResearch } from '../../userComponent/script/accomplishmentReport/participationRes.js';
-import { facilitiesImprovement as submitter_facilitiesImprovement } from '../../userComponent/script/accomplishmentReport/facilitiesImprovement.js';
-import { facultyPresentation as submitter_facultyPresentation } from '../../userComponent/script/accomplishmentReport/presentationsRes.js';
-import { publicationResearch as submitter_publicationResearch } from '../../userComponent/script/accomplishmentReport/publicationRes.js';
-import { citationsResearch as submitter_citationsResearch } from '../../userComponent/script/accomplishmentReport/citationsRes.js';
-import { PatentUM as submitter_PatentUM } from '../../userComponent/script/accomplishmentReport/ipAssets.js';
+import { onGoingResearch as submitter_onGoingResearch, reportSubmitter } from '../../researcherComponent/script/accomplishmentReport/onGoingRes.js';
+import { completedResearch as submitter_completedResearch } from '../../researcherComponent/script/accomplishmentReport/completedRes.js';
+import { conductedResearch as submitter_conductedResearch } from '../../researcherComponent/script/accomplishmentReport/conductedRes.js';
+import { trainingsAttended as submitter_trainingsAttended } from '../../researcherComponent/script/accomplishmentReport/trainingAttendedRes.js';
+import { igpResearch as submitter_igpResearch } from '../../researcherComponent/script/accomplishmentReport/igpRes.js';
+import { participationResearch as submitter_participationResearch } from '../../researcherComponent/script/accomplishmentReport/participationRes.js';
+import { facilitiesImprovement as submitter_facilitiesImprovement } from '../../researcherComponent/script/accomplishmentReport/facilitiesImprovement.js';
+import { facultyPresentation as submitter_facultyPresentation } from '../../researcherComponent/script/accomplishmentReport/presentationsRes.js';
+import { publicationResearch as submitter_publicationResearch } from '../../researcherComponent/script/accomplishmentReport/publicationRes.js';
+import { citationsResearch as submitter_citationsResearch } from '../../researcherComponent/script/accomplishmentReport/citationsRes.js';
+import { PatentUM as submitter_PatentUM } from '../../researcherComponent/script/accomplishmentReport/ipAssets.js';
 
 const submitterReports = {
     ongoingResearch: ['ongoing', submitter_onGoingResearch],

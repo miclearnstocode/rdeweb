@@ -1,31 +1,60 @@
-import {$, CanvasRender, ConfirmationAlert, Fragment, MONTHS, Move, TextAreaExpand, Waiting} from '../../../lib/lib.js'
+import { $, CanvasRender, ConfirmationAlert, Fragment, MONTHS, Request, TextAreaExpand, TimeConvert, Waiting} from '../../../lib/lib.js'
+import {ApprovalComponent} from "../APPROVAL/approval.js";
 
 export const Create = () => {
 
     const current = window.location.href.replace(window.location.origin, '').split('/')[3]
-
-    const Bot = ({text, event, url}) => {
+    const isProposalPage = current === 'share' || current === 'approval';
+    let currentApprovalDocs=0
+    const Bot = ({text, event, url,botId}) => {
 
         const getBot = (button) => {
             if (current === url.split('/')[3]) {
                 button.className += ' activeBotNav'
-                button.getElementsByTagName('div')[0].style.color = 'deepskyblue'
+                if (isProposalPage) button.setAttribute('aria-current', 'page')
+                button.firstElementChild.style.color = 'deepskyblue'
+            }
+            if(botId===1){
+                const req= new Request('/approval')
+                req.Post([
+                    {
+                        name:'perUserApproval',
+                        value: 'true'
+                    }
+                ])
+                req.Json()
+                req.Send().then(data=>{
+                    if(data.length>0){
+                        button.appendChild($({
+                            tag:'div',
+                            text:data.length,
+                            style:{
+                                position:'absolute',
+                                right: '0',
+                                color:'red',
+                                backgroundColor:'black',
+                                fontSize:'1vw',
+                                borderRadius: '.5rem',
+                                border:'solid thin deepskyblue',
+                                padding:'.3rem'
+                            }
+                        }))
+                    }
+                })
             }
         }
-
-
         return ($({
-            tag: 'div',
+            tag: isProposalPage ? 'button' : 'div',
             att: {
                 className: 'botNavApp',
-                innerHTML: `<div>${text}</div>`
+                ...(isProposalPage ? { type: 'button' } : {}),
+                innerHTML: isProposalPage ? `<span>${text}</span>` : `<div style="font-size: 1vw">${text}</div>`
             },
             elementHandler: getBot,
-
             event: {
                 type: 'click',
                 method: event
-            }
+            },
         }))
     }
 
@@ -34,9 +63,7 @@ export const Create = () => {
         const getFrm=(el)=>{
             frm=el
         }
-
         const leftPart = () => {
-
             const data = {
                 file: '',
                 sender: '',
@@ -45,7 +72,6 @@ export const Create = () => {
                 finalApproval: '',
                 info: ''
             }
-
             const approvalRemover = (value) => {
                 for (let x = 0; x < data.approval.length; x++) {
                     if (data.approval[x] === value) {
@@ -53,7 +79,6 @@ export const Create = () => {
                     }
                 }
             }
-
             const getData = {
                 getFile: (value) => {
                     data.file = value
@@ -74,7 +99,6 @@ export const Create = () => {
                     data.office = value
                 }
             }
-
             const selectFile = () => {
                 let label
                 const getLabelName = (leb) => {
@@ -108,13 +132,10 @@ export const Create = () => {
                                 })
                             }
                         })
-
                     select.addEventListener('change', (event) => {
                         getData.getOffice(event.target.value)
                     })
                 }
-
-
                 const labelRow = $({
                     tag: 'tr',
                     child: [
@@ -167,8 +188,6 @@ export const Create = () => {
                         })
                     ]
                 })
-
-
                 return ($({
                     tag: 'table',
                     att: {
@@ -183,19 +202,12 @@ export const Create = () => {
                                 height: '1vh'
                             }
                         }),
-
-
                     ]
                 }))
             }
-
             const SenderInfo = () => {
-
-
                 const fromRow = () => {
-
                     const frmInput = () => {
-
                         return ($({
                             tag: 'input',
                             att: {
@@ -211,7 +223,6 @@ export const Create = () => {
                             }
                         }))
                     }
-
                     return ($({
                         tag: 'tr',
                         child: [
@@ -221,7 +232,6 @@ export const Create = () => {
                                     innerText: 'From :',
                                     className: 'frmLabel'
                                 },
-
                             }),
                             $({
                                 tag: 'td',
@@ -231,14 +241,12 @@ export const Create = () => {
                                 child: [
                                     frmInput()
                                 ]
-
                             })
                         ]
                     }))
                 }
                 let dataListEl
                 let allUser
-
                 const getDatalist = async (dataL) => {
                     dataListEl = dataL
                     const form = new FormData()
@@ -272,10 +280,8 @@ export const Create = () => {
                     })
                 }
                 const ToRow = () => {
-
                     const toTop = () => {
                         const addedName = ({name}) => {
-
                             const remove = $({
                                 tag: 'div',
                                 att: {
@@ -284,7 +290,6 @@ export const Create = () => {
                                 style: {
                                     margin: 'auto',
                                     width: 'fit-content',
-
                                 }
                             })
                             const lebName = $({
@@ -295,7 +300,6 @@ export const Create = () => {
                                     width: '100%',
                                 }
                             })
-
                             return ($({
                                 tag: 'div',
                                 style: {
@@ -314,24 +318,18 @@ export const Create = () => {
                         }
                         let inputVal
                         let divCon
-
-
                         const getInput = (el) => {
                             inputVal = el
                             inputVal.setAttribute('list', 'datalistAdd')
-
                         }
-
                         const getDiv = (el) => {
                             divCon = el
                         }
-
-
                         /* Creating a span element with the text "Shared To: " and styling it with the font family "Arial
                         Black,sans-serif". */
                         const spanLeb = $({
                             tag: 'span',
-                            text: "Shared To: ",
+                            text: "Required Signatures: ",
                             style: {
                                 fontFamily: "Arial Black,sans-serif",
                             }
@@ -343,7 +341,6 @@ export const Create = () => {
                             },
                             elementHandler: getDatalist
                         })
-
                         const inputSearch = $({
                             tag: 'input',
                             att: {
@@ -355,9 +352,7 @@ export const Create = () => {
                                 border:'solid thin grey'
                             },
                             elementHandler: getInput,
-
                         })
-
                         /* The above code is creating a span element with class name 'fa fa-user-plus addTo' and adding a
                         click event to it. */
                         const addBot = $({
@@ -398,11 +393,9 @@ export const Create = () => {
                                                 status: '',
                                                 note: ''
                                             })
-
                                         } else {
                                             alert("Already in list...!")
                                         }
-
                                         inputVal.value = ''
                                     }
                                 }
@@ -440,9 +433,7 @@ export const Create = () => {
                                 child: [
                                     toTop()
                                 ]
-
                             }),
-
                         ]
                     }))
                 }
@@ -456,7 +447,6 @@ export const Create = () => {
                                     colSpan: '2'
                                 },
                                 style: {
-
                                     fontFamily: 'Arial Black, san-serif',
                                     color: 'lightskyblue',
                                     fontSize: '1vw',
@@ -485,7 +475,6 @@ export const Create = () => {
                                         elementHandler: getNameFinal,
                                     })
                                 ]
-
                             }),
                             $({
                                 tag: 'td'
@@ -494,7 +483,6 @@ export const Create = () => {
                     }))
                 }
                 const infoRow = () => {
-
                     const textArea = $({
                         tag: 'textarea',
                         att: {
@@ -540,7 +528,6 @@ export const Create = () => {
                                         style:{
                                             marginBottom: '1vh',
                                         }
-
                                     }),
                                     textArea
                                 ]
@@ -548,15 +535,12 @@ export const Create = () => {
                         ]
                     }))
                 }
-
-
                 const submitRow = () => {
                     return ($({
                         tag: 'tr',
                         event: {
                             type: 'click',
                             method: async () => {
-
                                 if (!data.file.size*1   <=10000) {
                                     // && data.sender !== ''
                                     /* The above code is a JavaScript code that is used to send the data to the server. */
@@ -567,11 +551,9 @@ export const Create = () => {
                                             loading.remove()
                                         }
                                         const form = new FormData()
-
                                         let dl = dataListEl.getElementsByTagName('option')
                                         let finalID
                                         let finalEmail
-
                                         for (let x = 0; x < dl.length; x++) {
                                             if (dl[x].value === data.finalApproval) {
                                                 finalID = dl[x].id
@@ -587,9 +569,7 @@ export const Create = () => {
                                             status: '',
                                             note: ''
                                         }
-
                                         form.append('approvalFiles', 'true')
-
                                         form.append('files', data.file)
                                         form.append('appSign', JSON.stringify(data.approval))
                                         form.append('finalApprove', JSON.stringify(finalData))
@@ -613,64 +593,59 @@ export const Create = () => {
                                                 }
                                             })
                                     } else {
-                                       if(confirm("Document have only 1 receiver. \n Do you want to proceed?")){
-                                           let loading = Waiting()
-                                           document.body.appendChild(loading)
-                                           const remove = () => {
-                                               loading.remove()
-                                           }
-                                           const form = new FormData()
-
-                                           let dl = dataListEl.getElementsByTagName('option')
-                                           let finalID
-                                           let finalEmail
-
-                                           for (let x = 0; x < dl.length; x++) {
-                                               if (dl[x].value === data.finalApproval) {
-                                                   finalID = dl[x].id
-                                                   finalEmail = dl[x].innerText
-                                               }
-                                           }
-                                           let finalData = {
-                                               name: data.finalApproval,
-                                               id: finalID,
-                                               email: finalEmail,
-                                               signature: '',
-                                               signurl: '',
-                                               status: '',
-                                               note: ''
-                                           }
-
-                                           form.append('approvalFiles', 'true')
-
-                                           form.append('files', data.file)
-                                           form.append('appSign', JSON.stringify(data.approval))
-                                           form.append('finalApprove', JSON.stringify(finalData))
-                                           form.append('info', data.info.replace(/(\r\n|\n|\r)/gm, " "))
-                                           await fetch('/approval', {
-                                               method: 'POST',
-                                               body: form
-                                           }).then(res => {
-                                               if (res.ok) {
-                                                   remove()
-                                                   return res.json()
-                                               }
-                                           })
-                                               .then(dat => {
-                                                   if (dat.status) {
-                                                       document.body.appendChild(ConfirmationAlert("Success..!", () => {
-                                                           window.location.reload()
-                                                       }))
-                                                   } else {
-                                                       alert(dat.message)
-                                                   }
-                                               })
-                                       }
+                                        if(confirm("Document have only 1 receiver. \n Do you want to proceed?")){
+                                            let loading = Waiting()
+                                            document.body.appendChild(loading)
+                                            const remove = () => {
+                                                loading.remove()
+                                            }
+                                            const form = new FormData()
+                                            let dl = dataListEl.getElementsByTagName('option')
+                                            let finalID
+                                            let finalEmail
+                                            for (let x = 0; x < dl.length; x++) {
+                                                if (dl[x].value === data.finalApproval) {
+                                                    finalID = dl[x].id
+                                                    finalEmail = dl[x].innerText
+                                                }
+                                            }
+                                            let finalData = {
+                                                name: data.finalApproval,
+                                                id: finalID,
+                                                email: finalEmail,
+                                                signature: '',
+                                                signurl: '',
+                                                status: '',
+                                                note: ''
+                                            }
+                                            form.append('approvalFiles', 'true')
+                                            form.append('files', data.file)
+                                            form.append('appSign', JSON.stringify(data.approval))
+                                            form.append('finalApprove', JSON.stringify(finalData))
+                                            form.append('info', data.info.replace(/(\r\n|\n|\r)/gm, " "))
+                                            await fetch('/approval', {
+                                                method: 'POST',
+                                                body: form
+                                            }).then(res => {
+                                                if (res.ok) {
+                                                    remove()
+                                                    return res.json()
+                                                }
+                                            })
+                                                .then(dat => {
+                                                    if (dat.status) {
+                                                        document.body.appendChild(ConfirmationAlert("Success..!", () => {
+                                                            window.location.reload()
+                                                        }))
+                                                    } else {
+                                                        alert(dat.message)
+                                                    }
+                                                })
+                                        }
                                     }
                                 } else {
                                     alert("Your file is larger than 10 MB...!")
                                 }
-
                             }
                         },
                         child: [
@@ -723,15 +698,28 @@ export const Create = () => {
                 }))
             }
 
+            const Label = () => {
+                return ($({
+                    tag: 'h2',
+                    att: {
+                        className: 'rightLeb'
+                    },
+                    text: 'Upload Document',
+                    style:{
+                        fontSize:'1.1vw',
+                        height:'2vw'
+                    },
 
+                }))
+            }
             return ($({
                 tag: 'div',
                 att: {
-                    className: 'divShare '
+                    className: 'divShare proposal-share__upload'
                 },
                 child: [
-                    selectFile(),
-                    SenderInfo()
+                    Label(),
+                    ApprovalComponent()
                 ]
 
             }))
@@ -739,7 +727,11 @@ export const Create = () => {
         const rightPart = () => {
             const Label = () => {
                 return ($({
-                    tag: 'div',
+                    tag: 'h2',
+                    style:{
+                        fontSize:'1.1vw',
+                        height:'2vw'
+                    },
                     att: {
                         className: 'rightLeb'
                     },
@@ -774,8 +766,11 @@ export const Create = () => {
                         att: {
                             className: 'inputrightBox',
                             type: 'search',
-                            placeholder:'Search Document'
+                            id: 'search-document',
+                            name: 'searchDocument',
+                            placeholder:'Search documents'
                         },
+                        elementHandler: (el) => el.setAttribute('aria-label', 'Search documents'),
                         event:{
                             type:'input',
                             method:(event)=>{
@@ -868,9 +863,8 @@ export const Create = () => {
                             fontFamily:'monospace',
                             fontSize:'1vw'
                         },
-                        att:{
-                            innerHTML:`<i> " ${info} " </i>`
-                        }
+                        att: { className: 'proposal-share__document-title' },
+                        text: info
                     })
 
                     const Status=()=>{
@@ -884,9 +878,8 @@ export const Create = () => {
                                 width:'55%',
                                 fontSize:'1vw'
                             },
-                            att:{
-                                innerHTML:`<span></span>STATUS : </span><span>${(status===null)? "Pending":status}</span>`
-                            }
+                            att: { className: 'proposal-share__state' },
+                            text: status || 'Pending'
                         })
 
                         return($({
@@ -900,7 +893,6 @@ export const Create = () => {
                             },
                             child:[
                                 statusLabel,
-
                             ]
                         }))
                     }
@@ -917,7 +909,8 @@ export const Create = () => {
                                 cursor:'pointer',
                                 height:'100%',
                                 justifyContent:'center',
-                                display:'flex'
+                                display:'flex',
+
                             },
                             att:{
                                 className:'docsRBot',
@@ -927,10 +920,13 @@ export const Create = () => {
                                 type:'click',
                                 method:()=>{
                                     TrackState=!TrackState;
+
                                     if(TrackState){
                                         tracker.className+=' trackerPanelShow'
                                         tracker.innerHTML=''
                                         transferState.forEach(val=>{
+                                            let [Date,Time]=val.date.split(' ')
+                                            let TimeFormat=TimeConvert(Time.split(":"))
                                             tracker.appendChild($({
                                                 tag:'div',
                                                 style:{
@@ -959,7 +955,7 @@ export const Create = () => {
                                                             fontFamily:'monospace',
                                                             fontSize:'1vw'
                                                         },
-                                                        text:`Date : ${val.date}`
+                                                        text:`Date : ${Date} || ${TimeFormat}`
                                                     }),
                                                     $({
                                                         tag:'div',
@@ -1000,7 +996,8 @@ export const Create = () => {
                                     left:'0',
                                     top:'0',
                                     height:'100%',
-                                    width:'100%'
+                                    width:'100%',
+                                    zIndex:'999'
                                 },
                                 elementHandler:getViewEr,
                                 child:[
@@ -1029,7 +1026,7 @@ export const Create = () => {
                                                 style:{
                                                     height:'10%',
                                                     width:'100%',
-                                                    backgroundColor:'yellow',
+                                                    backgroundColor:'#555',
                                                     display:'flex',
                                                     justifyContent:'center',
                                                 },
@@ -1110,7 +1107,7 @@ export const Create = () => {
                                         }).then(res=>res.json())
                                             .then(data=>{
                                                 if(data.status){
-                                                  window.localStorage.setItem(docId,'true')
+                                                    window.localStorage.setItem(docId,'true')
                                                     ntf.style.display='none'
                                                     document.body.appendChild(responseViewer({
                                                         file:data.file
@@ -1452,27 +1449,27 @@ export const Create = () => {
                                             cursor:'pointer'
                                         },
                                         child:[
-                                          $({
-                                              tag:'div',
-                                              att:{
-                                                  className:'fa-solid fa-arrow-right-from-bracket'
-                                              },
-                                              style:{
-                                                  fontSize:'2vw',
-                                                  margin:'auto',
-                                                  color:'deepskyblue'
-                                              },
-                                              child:[
-                                                  $({
-                                                      tag:'span',
-                                                      style:{
-                                                          fontFamily:'arial black,sans-serif',
-                                                          color:'deepskyblue'
-                                                      },
-                                                      text:'Exit'
-                                                  })
-                                              ]
-                                          })
+                                            $({
+                                                tag:'div',
+                                                att:{
+                                                    className:'fa-solid fa-arrow-right-from-bracket'
+                                                },
+                                                style:{
+                                                    fontSize:'2vw',
+                                                    margin:'auto',
+                                                    color:'deepskyblue'
+                                                },
+                                                child:[
+                                                    $({
+                                                        tag:'span',
+                                                        style:{
+                                                            fontFamily:'arial black,sans-serif',
+                                                            color:'deepskyblue'
+                                                        },
+                                                        text:'Exit'
+                                                    })
+                                                ]
+                                            })
                                         ],
                                         event:{
                                             type:'click',
@@ -1493,7 +1490,8 @@ export const Create = () => {
                                         width:'100%',
                                         top:'0',
                                         display:'flex',
-                                        justifyContent:'center'
+                                        justifyContent:'center',
+                                        zIndex: '999'
                                     },
                                     elementHandler:getVi,
                                     child:[
@@ -1650,6 +1648,7 @@ export const Create = () => {
                             width:'98%',
                             paddingTop:'.5vh',
                             margin:'1vh auto auto',
+
                         },
                         elementHandler:getMainMesBody,
                         att:{
@@ -1662,6 +1661,7 @@ export const Create = () => {
                                     width:'100%',
                                     display:'flex',
                                     justifyContent:'center',
+
                                 },
                                 child:[
                                     icon,
@@ -1796,9 +1796,9 @@ export const Create = () => {
                             return ($({
                                 tag: 'td',
                                 att: {
-                                    className: 'docsDetails',
-                                    innerHTML:`<i>" ${info} "</i>`
+                                    className: 'docsDetails proposal-share__document-title'
                                 },
+                                text: info,
                                 style: {
                                     width: 'auto'
                                 },
@@ -1822,7 +1822,7 @@ export const Create = () => {
                             }
 
                             const object = () => {
-                               /*
+
                                 const getObject = async (object) => {
 
                                     assign(object)
@@ -1857,7 +1857,7 @@ export const Create = () => {
 
 
                                 }
-                                */
+
 
 
                                 return ($({
@@ -2160,9 +2160,8 @@ export const Create = () => {
                                     margin:'auto',
                                     width:'50%'
                                 },
-                                att:{
-                                    innerHTML:`<span></span>STATUS : </span><span>${(status===null)? "Pending":status}</span>`
-                                }
+                                att: { className: 'proposal-share__state' },
+                            text: status || 'Pending'
                             })
                             const track=$({
                                 tag:'div',
@@ -2230,6 +2229,11 @@ export const Create = () => {
                         body: form
                     }).then(res => res.json())
                         .then(data => {
+                            if (!Array.isArray(data)) throw new Error('Invalid document response');
+                            if (!data.length) {
+                                container.appendChild($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No documents submitted yet.' }));
+                                return;
+                            }
                             let revData = data.reverse()
                             revData.forEach(val => {
                                 // create a script to display approval sign
@@ -2291,6 +2295,9 @@ export const Create = () => {
 
                             })
                         })
+                        .catch(() => {
+                            container.appendChild($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load document status. Refresh to try again.' }));
+                        })
                 }
 
                 return ($({
@@ -2298,13 +2305,16 @@ export const Create = () => {
                     elementHandler: getContainer,
                     att: {
                         className: 'fileContent'
+                    },
+                    style:{
+                        backgroundColor:'#111'
                     }
                 }))
             }
             return ($({
                 tag: 'div',
                 att: {
-                    className: 'divShare'
+                    className: 'divShare proposal-share__status'
                 },
                 child: [
                     Label(),
@@ -2329,6 +2339,14 @@ export const Create = () => {
     }
 
     const Approval = () => {
+        let approvalList;
+        let searchQuery = '';
+
+        const filterApprovals = () => {
+            approvalList?.querySelectorAll('.appMessage').forEach(message => {
+                message.hidden = !message.textContent.toLowerCase().includes(searchQuery);
+            });
+        };
 
         const header = () => {
 
@@ -2343,8 +2361,18 @@ export const Create = () => {
                     tag: 'input',
                     att: {
                         type: 'search',
+                        id: 'search-documents',
+                        name: 'searchDocuments',
                         className: 'inS',
-                        placeholder:'Search documents'
+                        placeholder: 'Search documents'
+                    },
+                    elementHandler: el => el.setAttribute('aria-label', 'Search documents awaiting approval'),
+                    event: {
+                        type: 'input',
+                        method: event => {
+                            searchQuery = event.target.value.trim().toLowerCase();
+                            filterApprovals();
+                        }
                     }
                 })
 
@@ -2373,7 +2401,8 @@ export const Create = () => {
 
         const container = () => {
 
-            const appMessage = ({from, file, docId,date,signUrl,title}) => {
+            const appMessage = ({from, file, docId,date,signUrl,title,requiredSign}) => {
+
 
                 const Row = ({label, data}) => {
                     return ($({
@@ -2398,6 +2427,9 @@ export const Create = () => {
                 }
 
                 const Viewer = () => {
+                    let canvasBody
+
+
 
                     const data={
                         sign:'',
@@ -2461,7 +2493,7 @@ export const Create = () => {
                         pageNum.innerText = `${source.currentPage} of ${source.pdf.doc.numPages}`
                     }
 
-                    let canvasBody
+
                     let panBOdSig
                     let saveBott
                     const SaveEsign = (Save) => {
@@ -2516,12 +2548,21 @@ export const Create = () => {
                                         const img = new Image()
                                         img.src = '/' + signUrl.url
                                         img.onload = (ev) => {
-                                            let scale = ev.target.width - (ev.target.width * signUrl.scale)
+                                           // let scale = ev.target.width - (ev.target.width * signUrl.scale)
                                             //  let height=ev.target.height-(ev.target.height*signature.signurl.scale)
                                             // img.style.width = signature.signurl.scale + 'px'
                                             img.style.width = ev.target.width * (signUrl.scale / 100) + 'px'
                                             const pdfCan = canvasBody.getContext('2d')
-                                            pdfCan.drawImage(img, event.clientX - bound.left - (ev.target.width * (signUrl.scale/ 100) / 2), event.clientY - bound.top - (ev.target.height * (signUrl.scale/ 100) / 2), (ev.target.width * (signUrl.scale / 100)), ev.target.height * (signUrl.scale / 100))
+
+                                            pdfCan.drawImage(
+                                                img,
+                                                event.clientX - bound.left - (ev.target.width * (signUrl.scale/ 100) / 2),
+                                                event.clientY - bound.top - (ev.target.height * (signUrl.scale/ 100) / 2),
+                                                (ev.target.width * (signUrl.scale / 100)),
+                                                ev.target.height * (signUrl.scale / 100)
+                                            )
+
+
 
                                         }
 
@@ -2547,6 +2588,49 @@ export const Create = () => {
                             fileUrl: file,
                             getSource: getSource,
                         })
+                        setTimeout(()=>{
+                            requiredSign.forEach(val=>{
+
+
+                                if(pageNum!==val.signPage*1){
+                                    const bnd=canvasBody.getBoundingClientRect()
+
+                                    const img = new Image()
+                                    img.src = val.signUrl.replace('..','')
+                                    img.onload = (ev) => {
+
+
+                                     //   let scale = ev.target.width - (ev.target.width * val.signScale)
+                                        //  let height=ev.target.height-(ev.target.height*signature.signurl.scale)
+                                        // img.style.width = signature.signurl.scale + 'px'
+                                        img.style.width = (ev.target.width*(val.signScale/100)) + 'px'
+                                        const pdfReqSign=canvasBody.getContext('2d')
+
+
+                                        /*
+                                            left: (event.clientX - bound.left) / bound.width,
+                                             top: (event.clientY - bound.top) / bound.height,
+
+                                             x: width * val.signLeft - (eSign.width / 2),
+                                            y: height - (height * val.signTop) - (eSign.height / 2),
+                                             */
+
+                                        //y: height - (height * val.signTop) - (eSign.height / 2)
+
+                                        pdfReqSign.drawImage(
+                                            img,
+                                            bnd.width *val.signLeft-(ev.target.width*(val.signScale/100)/2),
+                                            bnd.height*val.signTop - (ev.target.height*(val.signScale/100)/2),
+                                            ev.target.width*(val.signScale/100),
+                                            ev.target.height*(val.signScale/100)
+
+
+                                        )
+                                    }
+                                }
+
+                            })
+                        },1000)
 
                     }
                     let hld
@@ -2813,6 +2897,49 @@ export const Create = () => {
                                                 fileUrl: file,
                                                 getSource: getSource,
                                             })
+                                            setTimeout(()=>{
+                                                requiredSign.forEach(val=>{
+
+
+                                                    if(pageNum!==val.signPage*1){
+                                                        const bnd=canvasBody.getBoundingClientRect()
+
+                                                        const img = new Image()
+                                                        img.src = val.signUrl.replace('..','')
+                                                        img.onload = (ev) => {
+
+
+                                                            //   let scale = ev.target.width - (ev.target.width * val.signScale)
+                                                            //  let height=ev.target.height-(ev.target.height*signature.signurl.scale)
+                                                            // img.style.width = signature.signurl.scale + 'px'
+                                                            img.style.width = (ev.target.width*(val.signScale/100)) + 'px'
+                                                            const pdfReqSign=canvasBody.getContext('2d')
+
+
+                                                            /*
+                                                                left: (event.clientX - bound.left) / bound.width,
+                                                                 top: (event.clientY - bound.top) / bound.height,
+
+                                                                 x: width * val.signLeft - (eSign.width / 2),
+                                                                y: height - (height * val.signTop) - (eSign.height / 2),
+                                                                 */
+
+                                                            //y: height - (height * val.signTop) - (eSign.height / 2)
+
+                                                            pdfReqSign.drawImage(
+                                                                img,
+                                                                bnd.width *val.signLeft-(ev.target.width*(val.signScale/100)/2),
+                                                                bnd.height*val.signTop - (ev.target.height*(val.signScale/100)/2),
+                                                                ev.target.width*(val.signScale/100),
+                                                                ev.target.height*(val.signScale/100)
+
+
+                                                            )
+                                                        }
+                                                    }
+
+                                                })
+                                            },1000)
                                         }
                                     }
                                 })
@@ -2921,7 +3048,7 @@ export const Create = () => {
                     return ($({
                         tag: 'div',
                         att: {
-                            className: 'appViewer'
+                            className: 'appViewer proposal-approval-viewer'
                         },
                         elementHandler: getViewerMain,
                         child: [
@@ -2931,23 +3058,58 @@ export const Create = () => {
                         ]
                     }))
                 }
-                const dat=date.split(' ')[0]
+                const dat=(date || '').split(' ')[0]
                 let dateFormat,d
                 dateFormat=dat.split('-')
-                let FinalDate=`${MONTHS[dateFormat[1]-1]} ${dateFormat[2]}, ${dateFormat[0]}`
+                let FinalDate = dateFormat.length === 3 ? `${MONTHS[dateFormat[1]-1]} ${dateFormat[2]}, ${dateFormat[0]}` : '—'
 
                 return ($({
                     tag: 'table',
                     att: {
-                        className: 'appMessage'
+                        className: 'appMessage',
+                        tabIndex: 0
                     },
                     event: {
                         type: 'click',
                         method: () => {
                             document.body.appendChild(Viewer())
+                        },
+                        type2: 'keydown',
+                        method2: event => {
+                            if (event.key === 'Enter' || event.key === ' ') {
+                                event.preventDefault();
+                                document.body.appendChild(Viewer());
+                            }
                         }
                     },
                     child: [
+                        $({
+                            tag:'tr',
+                            child:[
+                                $({
+                                    tag:'td',
+                                    att:{
+                                        rowSpan:'4'
+                                    },
+                                    child:[
+                                        $({
+                                            tag:'div',
+                                            att:{
+                                                className:'fa-solid fa-file-pdf'
+                                            },
+                                            style:{
+                                                color:'#222',
+                                                fontSize:'5vw'
+                                            }
+                                        })
+                                    ]
+                                }),
+                                $({
+                                    tag:'td',
+                                }),
+
+                            ]
+                        }),
                         Row({
                             label:'Date',
                             data:FinalDate
@@ -2965,6 +3127,7 @@ export const Create = () => {
             }
 
             const getCont = async (div) => {
+                approvalList = div;
                 const form = new FormData()
                 form.append('perUserApproval', 'true')
                 await fetch('/approval', {
@@ -2972,6 +3135,10 @@ export const Create = () => {
                     body: form
                 }).then(res => res.json())
                     .then(data => {
+                        if (!Array.isArray(data)) throw new Error('Invalid approval response');
+                        if (!data.length) {
+                            div.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No documents awaiting approval.' }));
+                        }
                         data.forEach(val => {
 
                             div.appendChild(appMessage({
@@ -2980,10 +3147,13 @@ export const Create = () => {
                                 docId: val.docId,
                                 date:val.docSendDate,
                                 signUrl:val.signUrl,
-                                title:val.title
+                                title:val.title,
+                                requiredSign:val.requiredSign
                             }))
                         })
+                        filterApprovals();
                     })
+                    .catch(() => div.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load documents awaiting approval.' })));
             }
 
             return ($({
@@ -3000,8 +3170,9 @@ export const Create = () => {
         const finishedDocs=()=>{
 
             const label=$({
-                tag:'div',
-                text:'Signed Document',
+                tag:'h2',
+                att: { className: 'rightLeb' },
+                text:'Signed Documents',
                 style:{
                     fontFamily:'arial black,sans-serif',
                     color:'lightskyblue',
@@ -3045,25 +3216,23 @@ export const Create = () => {
                                 margin:'auto'
                             },
                             child:[
-                               $({
-                                   tag:'div',
-                                   style:{
-                                       fontFamily:'arial,sans-serif',
-                                       color:'lightskyblue'
-                                   },
-                                   att:{
-                                       innerHTML:`Title: <span style="text-overflow: ellipsis;overflow:hidden;white-space: nowrap; color: #bbb">${title}</span>`
-                                   }
-                               }),
                                 $({
                                     tag:'div',
                                     style:{
                                         fontFamily:'arial,sans-serif',
                                         color:'lightskyblue'
                                     },
-                                    att:{
-                                        innerHTML:`Status: <span style="text-overflow: ellipsis;overflow:hidden;white-space: nowrap; color: #bbb">${Status}</span>`
-                                    }
+                                    att: { className: 'proposal-approval__signed-title' },
+                                    text: title || 'Untitled document'
+                                }),
+                                $({
+                                    tag:'div',
+                                    style:{
+                                        fontFamily:'arial,sans-serif',
+                                        color:'lightskyblue'
+                                    },
+                                    att: { className: 'proposal-approval__signed-state' },
+                                    text: Status || 'Signed'
                                 }),
 
                             ]
@@ -3081,6 +3250,10 @@ export const Create = () => {
                         body:form
                     }).then(res=>res.json())
                         .then(data=>{
+                            if (!Array.isArray(data)) throw new Error('Invalid signed documents response');
+                            if (!data.length) {
+                                el.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'No signed documents yet.' }));
+                            }
                             data.forEach(val=>{
                                 el.appendChild(Docs({
                                     title:val.title,
@@ -3089,6 +3262,7 @@ export const Create = () => {
                                 }))
                             })
                         })
+                        .catch(() => el.append($({ tag: 'p', att: { className: 'proposal-share__empty' }, text: 'Could not load signed documents.' })));
                 }
                 return($({
                     tag:'div',
@@ -3099,12 +3273,14 @@ export const Create = () => {
                         margin:'auto',
                         overflowY: 'auto'
                     },
+                    att: { className: 'proposal-approval__signed-list' },
                     elementHandler:getdocs
                 }))
             }
 
             return($({
-                tag:'div',
+                tag:'section',
+                att: { className: 'divShare proposal-approval__signed' },
                 style:{
                     width:'48%',
                     height:'100%',
@@ -3119,6 +3295,7 @@ export const Create = () => {
 
         return ($({
             tag:'div',
+            att: { className: 'shareFrame proposal-approval__grid' },
             style:{
                 width:'100%',
                 display:'flex',
@@ -3128,9 +3305,10 @@ export const Create = () => {
                 $({
                     tag: 'div',
                     att: {
-                        className: ' appRovFrame'
+                        className: 'divShare appRovFrame proposal-approval__pending'
                     },
                     child: [
+                        $({ tag: 'h2', att: { className: 'rightLeb' }, text: 'For Approval' }),
                         header(),
                         container()
                     ]
@@ -3147,18 +3325,20 @@ export const Create = () => {
             event: () => {
                 window.location.assign('/user/create/share')
             },
-            url: '/user/create/share'
+            url: '/user/create/share',
+            botId:0
         }),
         url: "/user/create/share",
         page: Share
     })
     TabList.push({
         tabButton: Bot({
-            text: 'Approval',
+            text: 'For Approval',
             event: () => {
                 window.location.assign('/user/create/approval')
             },
-            url: '/user/create/approval'
+            url: '/user/create/approval',
+            botId:1
         }),
         url: "/user/create/approval",
         page: Approval
@@ -3199,11 +3379,12 @@ export const Create = () => {
 
 
     return ($({
-        externalStyle: '/client/component/userComponent/userComponentStyle/create.css',
+
         tag: 'div',
         att: {
-            className: 'createFrame'
+            className: isProposalPage ? 'createFrame proposal-share' : 'createFrame'
         },
+        externalStyle: isProposalPage ? '/client/component/researcherComponent/style/share.css' : undefined,
         child: [
             Nav(),
             Frame()

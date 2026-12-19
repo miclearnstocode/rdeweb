@@ -1337,7 +1337,7 @@ export const ResearchChairSettings = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/userComponent/userComponentStyle/settings.css',
+        externalStyle: '/client/component/researcherComponent/style/settings.css',
         att: { className: 'settingsDiv' },
         child: [
             Tabs({ getHeader: getTabHeader }),

@@ -924,11 +924,12 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                         $({
                             tag: 'div',
                             style: {
-                                padding: '24px 28px',
+                                padding: '18px 20px',
                                 borderBottom: '1px solid #e9ecef',
                                 display: 'flex',
                                 justifyContent: 'space-between',
                                 alignItems: 'center',
+                                gap: '12px',
                                 position: 'sticky',
                                 top: '0',
                                 backgroundColor: '#ffffff',
@@ -941,36 +942,84 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                     text: `${submissionMode ? 'Submit' : 'Edit'} Quarterly Report - ${currentQuarter} ${currentYear}`,
                                     style: {
                                         margin: '0',
-                                        fontSize: '18px',
+                                        fontSize: '17px',
                                         fontWeight: '600',
-                                        color: '#212529'
+                                        color: '#212529',
+                                        flex: '1',
+                                        minWidth: '0'
                                     }
                                 }),
                                 $({
-                                    tag: 'span',
-                                    att: { className: 'fa-solid fa-times' },
+                                    tag: 'div',
                                     style: {
-                                        fontSize: '20px',
-                                        color: '#6c757d',
-                                        cursor: 'pointer',
-                                        padding: '8px',
-                                        borderRadius: '8px',
-                                        transition: 'all 0.2s ease'
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: '8px',
+                                        flexShrink: '0'
                                     },
-                                    event: {
-                                        type: 'click',
-                                        method: closeModal
-                                    },
-                                    elementHandler: (el) => {
-                                        el.addEventListener('mouseenter', () => {
-                                            el.style.color = '#212529';
-                                            el.style.backgroundColor = '#f8f9fa';
-                                        });
-                                        el.addEventListener('mouseleave', () => {
-                                            el.style.color = '#6c757d';
-                                            el.style.backgroundColor = 'transparent';
-                                        });
-                                    }
+                                    child: [
+                                        $({
+                                            tag: 'button',
+                                            att: {
+                                                type: 'button',
+                                                'aria-label': submissionMode ? 'Submit to RDE Office' : 'Save Changes'
+                                            },
+                                            text: submissionMode ? 'Submit' : 'Save',
+                                            style: {
+                                                padding: '9px 14px',
+                                                backgroundColor: '#0d6efd',
+                                                border: 'none',
+                                                borderRadius: '8px',
+                                                color: '#ffffff',
+                                                fontSize: '14px',
+                                                fontWeight: '500',
+                                                cursor: 'pointer',
+                                                whiteSpace: 'nowrap',
+                                                transition: 'all 0.2s ease',
+                                                boxShadow: '0 2px 8px rgba(13, 110, 253, 0.3)'
+                                            },
+                                            event: {
+                                                type: 'click',
+                                                method: saveMonitoringData
+                                            },
+                                            elementHandler: (el) => {
+                                                el.addEventListener('mouseenter', () => {
+                                                    el.style.backgroundColor = '#0b5ed7';
+                                                    el.style.boxShadow = '0 4px 15px rgba(13, 110, 253, 0.4)';
+                                                });
+                                                el.addEventListener('mouseleave', () => {
+                                                    el.style.backgroundColor = '#0d6efd';
+                                                    el.style.boxShadow = '0 2px 8px rgba(13, 110, 253, 0.3)';
+                                                });
+                                            }
+                                        }),
+                                        $({
+                                            tag: 'span',
+                                            att: { className: 'fa-solid fa-times' },
+                                            style: {
+                                                fontSize: '20px',
+                                                color: '#6c757d',
+                                                cursor: 'pointer',
+                                                padding: '8px',
+                                                borderRadius: '8px',
+                                                transition: 'all 0.2s ease'
+                                            },
+                                            event: {
+                                                type: 'click',
+                                                method: closeModal
+                                            },
+                                            elementHandler: (el) => {
+                                                el.addEventListener('mouseenter', () => {
+                                                    el.style.color = '#212529';
+                                                    el.style.backgroundColor = '#f8f9fa';
+                                                });
+                                                el.addEventListener('mouseleave', () => {
+                                                    el.style.color = '#6c757d';
+                                                    el.style.backgroundColor = 'transparent';
+                                                });
+                                            }
+                                        })
+                                    ]
                                 })
                             ]
                         }),
@@ -1599,86 +1648,6 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                             }
                                         })
                                     ]
-                                }),
-
-                                // Modal footer
-                                $({
-                                    tag: 'div',
-                                    style: {
-                                        display: 'flex',
-                                        justifyContent: 'flex-end',
-                                        gap: '12px',
-                                        marginTop: '24px',
-                                        borderTop: '1px solid #e9ecef',
-                                        paddingTop: '20px'
-                                    },
-                                    child: [
-                                        $({
-                                            tag: 'button',
-                                            att: { type: 'button' },
-                                            text: 'Cancel',
-                                            style: {
-                                                padding: '10px 24px',
-                                                backgroundColor: 'transparent',
-                                                border: '1px solid #dee2e6',
-                                                borderRadius: '8px',
-                                                color: '#6c757d',
-                                                fontSize: '14px',
-                                                fontWeight: '500',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s ease'
-                                            },
-                                            event: {
-                                                type: 'click',
-                                                method: closeModal
-                                            },
-                                            elementHandler: (el) => {
-                                                el.addEventListener('mouseenter', () => {
-                                                    el.style.borderColor = '#0d6efd';
-                                                    el.style.color = '#0d6efd';
-                                                    el.style.backgroundColor = '#f8f9fa';
-                                                });
-                                                el.addEventListener('mouseleave', () => {
-                                                    el.style.borderColor = '#dee2e6';
-                                                    el.style.color = '#6c757d';
-                                                    el.style.backgroundColor = 'transparent';
-                                                });
-                                            }
-                                        }),
-                                        $({
-                                            tag: 'button',
-                                            att: { type: 'button' },
-                                            text: submissionMode ? 'Submit to RDE Office' : 'Save Changes',
-                                            style: {
-                                                padding: '10px 28px',
-                                                backgroundColor: '#0d6efd',
-                                                border: 'none',
-                                                borderRadius: '8px',
-                                                color: '#ffffff',
-                                                fontSize: '14px',
-                                                fontWeight: '500',
-                                                cursor: 'pointer',
-                                                transition: 'all 0.2s ease',
-                                                boxShadow: '0 2px 8px rgba(13, 110, 253, 0.3)'
-                                            },
-                                            event: {
-                                                type: 'click',
-                                                method: saveMonitoringData
-                                            },
-                                            elementHandler: (el) => {
-                                                el.addEventListener('mouseenter', () => {
-                                                    el.style.backgroundColor = '#0b5ed7';
-                                                    el.style.transform = 'translateY(-2px)';
-                                                    el.style.boxShadow = '0 4px 15px rgba(13, 110, 253, 0.4)';
-                                                });
-                                                el.addEventListener('mouseleave', () => {
-                                                    el.style.backgroundColor = '#0d6efd';
-                                                    el.style.transform = 'translateY(0)';
-                                                    el.style.boxShadow = '0 2px 8px rgba(13, 110, 253, 0.3)';
-                                                });
-                                            }
-                                        })
-                                    ]
                                 })
                             ]
                         })
@@ -1957,39 +1926,72 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
         loadSubmissions()
     }
 
-    const updateFilterButtons = (activeFilter) => {
-        const filterButtons = document.querySelectorAll('.filter-btn')
-
-        filterButtons.forEach(button => {
-            const buttonText = button.textContent.trim()
-
-            if (buttonText === activeFilter) {
-                button.style.backgroundColor = 'deepskyblue'
-                button.style.color = '#fff'
-                button.style.opacity = '1'
-            } else {
-                button.style.backgroundColor = 'transparent'
-                button.style.color = '#aaa'
-                button.style.opacity = '0.8'
-            }
-        })
+    const updateCategorySelect = (category) => {
+        const categorySelect = mainContainer?.querySelector('.category-select')
+        if (categorySelect) categorySelect.value = category
     }
 
-    const updateQuarterButtons = (activeQuarter) => {
-        const quarterButtons = document.querySelectorAll('.quarter-btn')
-        quarterButtons.forEach(button => {
-            const buttonText = button.textContent.trim()
-            if (buttonText === activeQuarter) {
-                button.style.backgroundColor = 'deepskyblue'
-                button.style.color = '#fff'
-                button.style.opacity = '1'
-            } else {
-                button.style.backgroundColor = 'transparent'
-                button.style.color = '#aaa'
-                button.style.opacity = '0.8'
+    const CategorySelect = () => $({
+        tag: 'select',
+        att: { className: 'category-select', 'aria-label': 'Filter by category' },
+        style: {
+            backgroundColor: 'transparent',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '8px 12px',
+            color: '#212529',
+            fontSize: '13px',
+            cursor: 'pointer',
+            outline: 'none',
+            maxWidth: '210px'
+        },
+        child: categories.map(category =>
+            $({
+                tag: 'option',
+                att: { value: category },
+                text: category,
+                selected: category === currentCategory
+            })
+        ),
+        event: {
+            type: 'change',
+            method: async (e) => {
+                currentCategory = e.target.value
+                await refreshData()
             }
-        })
-    }
+        }
+    })
+
+    const QuarterSelect = () => $({
+        tag: 'select',
+        att: { className: 'quarter-select', 'aria-label': 'Filter by quarter' },
+        style: {
+            backgroundColor: 'transparent',
+            border: 'none',
+            borderRadius: '8px',
+            padding: '8px 12px',
+            color: '#212529',
+            fontSize: '13px',
+            cursor: 'pointer',
+            outline: 'none',
+            minWidth: '130px'
+        },
+        child: quarters.map(quarter =>
+            $({
+                tag: 'option',
+                att: { value: quarter.value },
+                text: quarter.label,
+                selected: quarter.value === currentQuarter
+            })
+        ),
+        event: {
+            type: 'change',
+            method: async (e) => {
+                currentQuarter = e.target.value
+                await refreshData()
+            }
+        }
+    })
     
     const FilterBar = () => {
         return $({
@@ -2145,7 +2147,7 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                             }
 
                                             await refreshData()
-                                            updateFilterButtons(currentCategory)
+                                            updateCategorySelect(currentCategory)
                                         }
                                     }
                                 }),
@@ -2178,67 +2180,11 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                             await refreshData()
                                         }
                                     }
-                                })
+                                }),
+                                CategorySelect(),
+                                QuarterSelect()
                             ]
                         }),
-                        // Category filter buttons
-                        $({
-                            tag: 'div',
-                            style: {
-                                display: 'flex',
-                                gap: '8px',
-                                backgroundColor: '#f1f3f5',
-                                padding: '4px',
-                                borderRadius: '12px',
-                                border: '1px solid #dee2e6'
-                            },
-                            child: categories.map(cat =>
-                                $({
-                                    tag: 'button',
-                                    att: { className: 'filter-btn', 'data-filter': cat },
-                                    text: cat,
-                                    style: {
-                                        backgroundColor: cat === currentCategory ? '#0d6efd' : 'transparent',
-                                        border: 'none',
-                                        borderRadius: '8px',
-                                        padding: '8px 16px',
-                                        color: cat === currentCategory ? '#ffffff' : '#495057',
-                                        fontSize: '12px',
-                                        fontWeight: '500',
-                                        cursor: 'pointer',
-                                        transition: 'all 0.2s ease',
-                                        opacity: cat === currentCategory ? '1' : '0.8',
-                                        whiteSpace: 'nowrap'
-                                    },
-                                    event: {
-                                        type: 'click',
-                                        method: async () => {
-                                            currentCategory = cat
-                                            await refreshData()
-                                            updateFilterButtons(cat)
-                                        }
-                                    },
-                                    event2: {
-                                        type: 'mouseenter',
-                                        method: (e) => {
-                                            if (cat !== currentCategory) {
-                                                e.target.style.backgroundColor = '#e9ecef'
-                                                e.target.style.color = '#212529'
-                                            }
-                                        }
-                                    },
-                                    event3: {
-                                        type: 'mouseleave',
-                                        method: (e) => {
-                                            if (cat !== currentCategory) {
-                                                e.target.style.backgroundColor = 'transparent'
-                                                e.target.style.color = '#495057'
-                                            }
-                                        }
-                                    }
-                                })
-                            )
-                        })
                     ]
                 }),
                 // Search input only
@@ -2320,64 +2266,6 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                             }
                         })
                     ]
-                }),
-                // Quarter Filter Buttons
-                $({
-                    tag: 'div',
-                    style: {
-                        display: 'flex',
-                        gap: '8px',
-                        backgroundColor: '#f1f3f5',
-                        padding: '4px',
-                        borderRadius: '12px',
-                        border: '1px solid #dee2e6'
-                    },
-                    child: quarters.map(q =>
-                        $({
-                            tag: 'button',
-                            att: { className: 'quarter-btn' },
-                            text: q.value,
-                            style: {
-                                backgroundColor: q.value === currentQuarter ? '#0d6efd' : 'transparent',
-                                border: 'none',
-                                borderRadius: '8px',
-                                padding: '8px 16px',
-                                color: q.value === currentQuarter ? '#ffffff' : '#495057',
-                                fontSize: '12px',
-                                fontWeight: '500',
-                                cursor: 'pointer',
-                                transition: 'all 0.2s ease',
-                                opacity: q.value === currentQuarter ? '1' : '0.8',
-                                whiteSpace: 'nowrap'
-                            },
-                            event: {
-                                type: 'click',
-                                method: async () => {
-                                    currentQuarter = q.value
-                                    await refreshData()
-                                    updateQuarterButtons(q.value)
-                                }
-                            },
-                            event2: {
-                                type: 'mouseenter',
-                                method: (e) => {
-                                    if (q.value !== currentQuarter) {
-                                        e.target.style.backgroundColor = '#e9ecef'
-                                        e.target.style.color = '#212529'
-                                    }
-                                }
-                            },
-                            event3: {
-                                type: 'mouseleave',
-                                method: (e) => {
-                                    if (q.value !== currentQuarter) {
-                                        e.target.style.backgroundColor = 'transparent'
-                                        e.target.style.color = '#495057'
-                                    }
-                                }
-                            }
-                        })
-                    )
                 }),
                 ...(!submissionMode ? [$({
                     tag: 'button',
@@ -2519,10 +2407,10 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                 style: {
                     backgroundColor: '#ffffff',
                     borderRadius: '12px',
-                    padding: '18px 22px',
+                    padding: '12px 14px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '16px',
+                    gap: '10px',
                     border: '1px solid #e9ecef',
                     cursor: onClick ? 'pointer' : 'default',
                     transition: 'all 0.3s ease',
@@ -2552,8 +2440,8 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                         tag: 'div',
                         att: { className: 'stat-icon-container' },
                         style: {
-                            width: '54px',
-                            height: '54px',
+                            width: '42px',
+                            height: '42px',
                             borderRadius: '12px',
                             backgroundColor: `rgba(${rgbValues}, 0.10)`,
                             display: 'flex',
@@ -2569,7 +2457,7 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 att: { className: iconClass },
                                 style: {
                                     color: iconColor,
-                                    fontSize: '26px',
+                                    fontSize: '22px',
                                     transition: 'all 0.3s ease'
                                 }
                             })
@@ -2590,7 +2478,7 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 att: { className: 'stat-value', id: id },
                                 text: value,
                                 style: {
-                                    fontSize: '32px',
+                                    fontSize: '26px',
                                     fontWeight: '700',
                                     color: '#212529',
                                     lineHeight: '1.2',
@@ -2602,7 +2490,7 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 att: { className: 'stat-label' },
                                 text: label,
                                 style: {
-                                    fontSize: '13px',
+                                    fontSize: '12px',
                                     color: '#6c757d',
                                     fontWeight: '500',
                                     transition: 'color 0.3s ease',
@@ -2628,9 +2516,8 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             att: { className: 'stats-cards' },
             style: {
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                gap: '16px',
-                padding: '20px 24px',
+                gap: '12px',
+                padding: '12px 16px',
                 backgroundColor: '#ffffff',
                 borderBottom: '1px solid #e9ecef'
             },
@@ -2642,10 +2529,10 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                     style: {
                         backgroundColor: '#ffffff',
                         borderRadius: '12px',
-                        padding: '18px 22px',
+                        padding: '12px 14px',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '16px',
+                        gap: '10px',
                         border: '1px solid #e9ecef',
                         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
                         transition: 'all 0.3s ease',
@@ -2672,8 +2559,8 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                         $({
                             tag: 'div',
                             style: {
-                                width: '54px',
-                                height: '54px',
+                                width: '42px',
+                                height: '42px',
                                 borderRadius: '12px',
                                 backgroundColor: 'rgba(13, 110, 253, 0.10)',
                                 display: 'flex',
@@ -2687,20 +2574,20 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 $({
                                     tag: 'span',
                                     att: { className: 'fa-solid fa-diagram-project' },
-                                    style: { color: '#0d6efd', fontSize: '26px', transition: 'all 0.3s ease' }
+                                    style: { color: '#0d6efd', fontSize: '22px', transition: 'all 0.3s ease' }
                                 })
                             ]
                         }),
                         $({
                             tag: 'div',
-                            style: { display: 'flex', flexDirection: 'column' },
+                            style: { display: 'flex', flexDirection: 'column', minWidth: '0' },
                             child: [
                                 $({
                                     tag: 'span',
                                     att: { className: 'stat-value', id: 'ongoing-stat-value' },
                                     text: '0',
                                     style: {
-                                        fontSize: '32px',
+                                        fontSize: '26px',
                                         fontWeight: '700',
                                         color: '#212529',
                                         lineHeight: '1.2',
@@ -2711,10 +2598,13 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                     tag: 'span',
                                     text: 'On-Going',
                                     style: {
-                                        fontSize: '13px',
+                                        fontSize: '12px',
                                         color: '#6c757d',
                                         fontWeight: '500',
-                                        transition: 'color 0.3s ease'
+                                        transition: 'color 0.3s ease',
+                                        whiteSpace: 'nowrap',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis'
                                     }
                                 })
                             ]
@@ -2728,10 +2618,10 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                     style: {
                         backgroundColor: '#ffffff',
                         borderRadius: '12px',
-                        padding: '18px 22px',
+                        padding: '12px 14px',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '16px',
+                        gap: '10px',
                         border: '1px solid #e9ecef',
                         boxShadow: '0 2px 8px rgba(0, 0, 0, 0.04)',
                         transition: 'all 0.3s ease',
@@ -2758,8 +2648,8 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                         $({
                             tag: 'div',
                             style: {
-                                width: '54px',
-                                height: '54px',
+                                width: '42px',
+                                height: '42px',
                                 borderRadius: '12px',
                                 backgroundColor: 'rgba(40, 167, 69, 0.10)',
                                 display: 'flex',
@@ -2773,20 +2663,20 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 $({
                                     tag: 'span',
                                     att: { className: 'fa-solid fa-check-circle' },
-                                    style: { color: '#28a745', fontSize: '26px', transition: 'all 0.3s ease' }
+                                    style: { color: '#28a745', fontSize: '22px', transition: 'all 0.3s ease' }
                                 })
                             ]
                         }),
                         $({
                             tag: 'div',
-                            style: { display: 'flex', flexDirection: 'column' },
+                            style: { display: 'flex', flexDirection: 'column', minWidth: '0' },
                             child: [
                                 $({
                                     tag: 'span',
                                     att: { className: 'stat-value', id: 'completed-stat-value' },
                                     text: '0',
                                     style: {
-                                        fontSize: '32px',
+                                        fontSize: '26px',
                                         fontWeight: '700',
                                         color: '#212529',
                                         lineHeight: '1.2',
@@ -2797,10 +2687,13 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                     tag: 'span',
                                     text: 'Completed',
                                     style: {
-                                        fontSize: '13px',
+                                        fontSize: '12px',
                                         color: '#6c757d',
                                         fontWeight: '500',
-                                        transition: 'color 0.3s ease'
+                                        transition: 'color 0.3s ease',
+                                        whiteSpace: 'nowrap',
+                                        overflow: 'hidden',
+                                        textOverflow: 'ellipsis'
                                     }
                                 })
                             ]

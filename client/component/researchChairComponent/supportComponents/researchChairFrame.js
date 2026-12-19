@@ -1,5 +1,5 @@
 import {$} from '../../../lib/lib.js'
-import {InboxPanel} from "../../userComponent/script/inbox.js";
+import {InboxPanel} from "../../researcherComponent/script/inbox.js";
 
 export const Inbox=()=>{
     return($({
@@ -29,7 +29,7 @@ export const Sent=()=>{
 export const Frame=(props)=>{
     return($({
         tag:'div',
-        externalStyle:'/client/component/userComponent/userComponentStyle/frame.css',
+        externalStyle:'/client/component/researcherComponent/style/frame.css',
         att:{
             className:'userFrame'
         },
