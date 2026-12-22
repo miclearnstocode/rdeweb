@@ -129,7 +129,7 @@ if(isset($_POST['getResearchChairSettings'])){
     // Now get the full user data with proper JOIN
     $query = "SELECT 
                 ad.fullName, 
-                ad.center as campus, 
+                ad.campus,
                 ad.email, 
                 ad.usertype as designation,
                 cu.username

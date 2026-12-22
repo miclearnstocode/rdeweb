@@ -15,9 +15,9 @@ if(isset($_POST['settingsInfo'])){
     $response->data = '';
 
     if($con){
-        // Fix the query - 'campus' field doesn't exist, use 'center' instead
         $query = "SELECT account_detail.fullName, 
                          account_detail.center as campus, 
+                         account_detail.campus as assignedCampus,
                          account_detail.email, 
                          account_detail.usertype as userType, 
                          capsu_user.username 
@@ -36,7 +36,8 @@ if(isset($_POST['settingsInfo'])){
             while ($val = $result->fetch_assoc()) {
                 $data = new stdClass();
                 $data->fullName = $val['fullName'] ?? '';
-                $data->campus = $val['campus'] ?? ''; // Now using 'campus' alias from 'center'
+                $data->campus = $val['campus'] ?? '';
+                $data->assignedCampus = $val['assignedCampus'] ?? '';
                 $data->email = $val['email'] ?? '';
                 $data->userType = $val['userType'] ?? '';
                 $data->username = $val['username'] ?? '';

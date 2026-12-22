@@ -1075,3 +1075,21 @@ Stack trace:
 #3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #4 {main}
   thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[19-Dec-2026 09:20:41 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[19-Dec-2026 09:20:41 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(82): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[22-Dec-2026 07:29:09 Europe/Berlin] PHP Warning:  require_once(C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php): Failed to open stream: No such file or directory in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33
+[22-Dec-2026 07:29:09 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment/../../config/driver_config.php' (include_path='C:\xampp\php\PEAR') in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php:33
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once()
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/completedReses...', 'server/rde/acco...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\routes.php(82): post('/completedReses...', 'server/rde/acco...')
+#3 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#4 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\accomplishment\completedRes.php on line 33

@@ -1,19 +1,50 @@
-import { AccomplishmentSubmissionPage } from './rdeStaff/script/summaryAccomplishment.js';
+import { AccomplishmentSubmissionPage } from './rdeStaffComponent/accomplishments/summaryAccomplishment.js';
 import { $, UnderConstruction } from '../lib/lib.js';
-import { NavBar } from "./researcherComponent/script/navigation.js";
-import { Frame } from "./researcherComponent/script/userFrame.js";
-import { Button } from "./researcherComponent/script/navigation.js";
-import { Research } from "./researcherComponent/script/research.js";
+import { NavBar } from "./centerDirectorComponent/layout/navigation.js";
+import { Frame } from "./centerDirectorComponent/layout/userFrame.js";
+import { Button } from "./centerDirectorComponent/layout/navigation.js";
+import { Research } from "./centerDirectorComponent/research/research.js";
 import { Error } from "../error.js";
 import { Header } from "./otherComponent/header.js";
-import { Settings } from "./researcherComponent/script/settings.js";
-import { Create } from "./researcherComponent/script/create.js";
-import { Files } from "./researcherComponent/script/Files.js";
-import { ReqButton } from "./researcherComponent/script/Request.js";
-import { Publication } from "./researcherComponent/script/publicationUser.js";
-import { PatentUM } from "./researcherComponent/script/patentUMuser.js";
-import { Utilization } from './researcherComponent/script/utilizationUser.js';
-import { QuarterlyMonitoringComponent } from './rdeStaff/script/quarterlyMonitoring.js';
+import { Settings } from "./centerDirectorComponent/settings/settings.js";
+import { Create } from "./centerDirectorComponent/proposals/create.js";
+import { Files } from "./centerDirectorComponent/documents/Files.js";
+import { ReqButton } from "./centerDirectorComponent/requests/Request.js";
+import { Publication } from "./centerDirectorComponent/research/outputs/publicationUser.js";
+import { PatentUM } from "./centerDirectorComponent/research/outputs/patentUMuser.js";
+import { Utilization } from './centerDirectorComponent/utilization/utilizationUser.js';
+import { QuarterlyMonitoringComponent } from './rdeStaffComponent/quarterlyMonitoring/quarterlyMonitoring.js';
+
+const SidebarIdentity = () => {
+    const name = $({ tag: 'strong', text: 'Loading profile…' });
+    const designation = $({ tag: 'span' });
+    const campus = $({ tag: 'span' });
+
+    return $({
+        tag: 'div',
+        att: { className: 'sidebar-identity' },
+        child: [name, designation, campus],
+        elementHandler: async (element) => {
+            element.setAttribute('aria-live', 'polite');
+            try {
+                const form = new FormData();
+                form.append('settingsInfo', 'true');
+                const response = await fetch('/settings', { method: 'POST', body: form });
+                const { status, data } = await response.json();
+                if (!response.ok || !status || !data) {
+                    throw new Error('Profile unavailable');
+                }
+
+                name.textContent = data.fullName?.trim() || data.username?.trim() || 'Signed-in user';
+                designation.textContent = data.userType?.trim() || '';
+                const assignedCampus = data.assignedCampus?.trim() || data.campus?.trim();
+                campus.textContent = assignedCampus ? `Campus · ${assignedCampus}` : 'No campus assigned';
+            } catch {
+                name.textContent = 'Profile unavailable';
+            }
+        }
+    });
+};
 
 // Map of tab IDs to their components and configurations
 const tabs = {
@@ -173,7 +204,7 @@ export const UserPanel = () => {
                 ]
             }))
 
-            nav.appendChild(ReqButton());
+            nav.append(SidebarIdentity(), ReqButton());
 
             // Render tabs in the specified order
             tabOrder.forEach((tabId) => {
@@ -273,7 +304,7 @@ export const UserPanel = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/researcherComponent/style/user.css',
+        externalStyle: '/client/component/centerDirectorComponent/layout/user.css',
         child: [
             $({
                 tag: 'div',

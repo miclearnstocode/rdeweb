@@ -1,18 +1,18 @@
 
 import { $, UnderConstruction } from '../lib/lib.js';
-import { NavBar } from './extensionComponent/supportComponents/navigation.js';
-import { Frame } from './extensionComponent/supportComponents/userFrame.js';
-import { Button } from './extensionComponent/supportComponents/navigation.js';
-import { Extension } from './extensionComponent/extension.js';
+import { NavBar } from './extensionChairComponent/layout/navigation.js';
+import { Frame } from './extensionChairComponent/layout/userFrame.js';
+import { Button } from './extensionChairComponent/layout/navigation.js';
+import { Extension } from './extensionChairComponent/submissions/extension.js';
 import { Error } from '../error.js';
 import { Header } from './otherComponent/header.js';
-import { ExtensionSettings } from './extensionComponent/supportComponents/settings.js';
-import { Create } from './extensionComponent/supportComponents/create.js';
-import { Files } from './extensionComponent/supportComponents/Files.js';
-import { ReqButton } from './extensionComponent/supportComponents/Request.js';
-import { Publication } from './extensionComponent/supportComponents/publicationUser.js';
-import { PatentUM } from './extensionComponent/supportComponents/patentUMuser.js';
-import { Utilization } from './extensionComponent/supportComponents/utilizationUser.js';
+import { ExtensionSettings } from './extensionChairComponent/settings/settings.js';
+import { Create } from './extensionChairComponent/proposals/create.js';
+import { Files } from './extensionChairComponent/documents/Files.js';
+import { ReqButton } from './extensionChairComponent/requests/Request.js';
+import { Publication } from './extensionChairComponent/research/outputs/publicationUser.js';
+import { PatentUM } from './extensionChairComponent/research/outputs/patentUMuser.js';
+import { Utilization } from './extensionChairComponent/utilization/utilizationUser.js';
 
 // Map of tab IDs to their components and configurations
 const tabs = {
@@ -247,7 +247,7 @@ export const ExtensionUserPanel = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/researcherComponent/style/user.css',
+        externalStyle: '/client/component/centerDirectorComponent/layout/user.css',
         child: [
             $({
                 tag: 'div',

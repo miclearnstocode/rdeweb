@@ -1,13 +1,13 @@
-import { AccomplishmentSubmissionPage } from './rdeStaff/script/summaryAccomplishment.js';
+import { AccomplishmentSubmissionPage } from './rdeStaffComponent/accomplishments/summaryAccomplishment.js';
 import { $, UnderConstruction } from '../lib/lib.js';
-import { NavBar } from "./researchChairComponent/supportComponents/researchChairNavigation.js";
-import { Frame } from "./researchChairComponent/supportComponents/researchChairFrame.js";
-import { Button } from "./researchChairComponent/supportComponents/researchChairNavigation.js";
-import { ResearchChairSubmission } from "./researchChairComponent/researchChairSubmission.js"; 
+import { NavBar } from "./researchChairComponent/layout/researchChairNavigation.js";
+import { Frame } from "./researchChairComponent/layout/researchChairFrame.js";
+import { Button } from "./researchChairComponent/layout/researchChairNavigation.js";
+import { ResearchChairSubmission } from "./researchChairComponent/submissions/researchChairSubmission.js";
 import { Error } from "../error.js";
 import { Header } from "./otherComponent/header.js";
-import { ResearchChairSettings } from "./researchChairComponent/supportComponents/settings.js";
-import { QuarterlyMonitoringComponent } from "./rdeStaff/script/quarterlyMonitoring.js";
+import { ResearchChairSettings } from "./researchChairComponent/settings/settings.js";
+import { QuarterlyMonitoringComponent } from "./rdeStaffComponent/quarterlyMonitoring/quarterlyMonitoring.js";
 
 const tabs = {
     'event-documents-tab': {
@@ -50,6 +50,27 @@ const tabs = {
 
 // Order of tabs for display
 const tabOrder = ['event-documents-tab', 'accomplishment-tab', 'quarterly-monitoring-tab', 'settings-tab'];
+
+const showChairCampus = async (label) => {
+    label.setAttribute('aria-live', 'polite');
+    const form = new FormData();
+    form.append('getResearchChairSettings', 'true');
+
+    try {
+        const response = await fetch('/researchChairSettings', { method: 'POST', body: form });
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+        }
+
+        const result = await response.json();
+        const campus = result.data?.campus?.trim();
+        label.textContent = result.status
+            ? (campus || 'No campus assigned')
+            : 'Campus unavailable';
+    } catch {
+        label.textContent = 'Campus unavailable';
+    }
+};
 
 export const ResearchChairPanel = () => {
 
@@ -133,7 +154,7 @@ export const ResearchChairPanel = () => {
                 child: [
                     $({
                         tag: 'h3',
-                        text: 'Research Chair Panel',
+                        text: 'Research Chair',
                         style: {
                             color: '#000000',
                             fontSize: '16px',
@@ -142,9 +163,10 @@ export const ResearchChairPanel = () => {
                     }),
                     $({
                         tag: 'p',
-                        text: 'Event & Activity Document Management',
+                        text: 'Loading campus…',
+                        elementHandler: showChairCampus,
                         style: {
-                            color: '#888',
+                            color: '#475569',
                             fontSize: '12px',
                             margin: '5px 0 0 0'
                         }
@@ -243,12 +265,12 @@ export const ResearchChairPanel = () => {
 
     return ($({
         tag: 'div',
-        externalStyle: '/client/component/researchChairComponent/studentStyle/researchChair.css',
+        externalStyle: '/client/component/researchChairComponent/layout/researchChair.css',
         child: [
             $({
                 tag: 'div',
                 att: {
-                    className: 'modern-user-panel'
+                    className: 'modern-user-panel research-chair-panel'
                 },
                 child: [
                     NavBar(Props),

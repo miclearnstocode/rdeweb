@@ -103,7 +103,7 @@ if(isset($_POST['userData'])){
 if(isset($_POST['saveEsign'])){
     $response=new stdClass();
     $response->message='';
-    $response->status=true;
+    $response->status=false;
    // $data=unserialize($_SESSION['isLog']);
 
     $id=$_SESSION['userId'];

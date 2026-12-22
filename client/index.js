@@ -56,7 +56,7 @@ const LazyEvaluator = async () => {
 };
 
 const LazyRdeOffice = async () => {
-    const RdeOffice = await lazyLoad('/client/component/rdeStaff/script/rde.js', 'RdeOffice');
+    const RdeOffice = await lazyLoad('/client/component/rdeStaffComponent/rde.js', 'RdeOffice');
     return RdeOffice;
 };
 
