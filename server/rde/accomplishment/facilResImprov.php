@@ -28,12 +28,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 
 try {
     if (!$conn || !($conn instanceof mysqli)) {
         throw new Exception('Database connection failed');
     }
+    $conn = useAccomplishmentDatabase($conn);
 
     $action = isset($_POST['action']) ? $_POST['action'] : '';
 

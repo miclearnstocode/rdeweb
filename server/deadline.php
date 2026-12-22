@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 
 include_once('db.php');
 /** @var TYPE_NAME $host */
@@ -24,7 +27,7 @@ if (isset($_POST['updateDeadline'])) {
             $details = "Deadline was updated to $tm[0] by:$userId";
             $docId=0;
             $defaultTime=date('Y-m-d H:i:s');
-            $logQuery = "INSERT INTO document_log (document_log.user_id,document_log.doc_id,document_log.details,document_log.date) VALUES (?,?,?,?)";
+            $logQuery = "INSERT INTO {$auditSchema}document_log (document_log.user_id,document_log.doc_id,document_log.details,document_log.date) VALUES (?,?,?,?)";
 
             $stm = $con->prepare($logQuery);
 

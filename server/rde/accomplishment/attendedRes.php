@@ -28,6 +28,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/../../../config/driver_config.php';
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 date_default_timezone_set('Asia/Manila');
 
@@ -209,7 +210,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'fetch_attended') {
     $response = ['success' => false, 'message' => '', 'data' => [], 'summary' => [], 'pagination' => []];
     
     try {
-        $con = new mysqli($host, $username, $pass, $dbName);
+        $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
         if (!$con || $con->connect_error) {
             throw new Exception("Database connection failed: " . ($con->connect_error ?? 'Unknown error'));
         }
@@ -320,7 +321,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'add_attended') {
     $response = ['success' => false, 'message' => ''];
     
     try {
-        $con = new mysqli($host, $username, $pass, $dbName);
+        $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
         if (!$con || $con->connect_error) {
             throw new Exception("Database connection failed");
         }
@@ -496,7 +497,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'update_attended') {
     $response = ['success' => false, 'message' => ''];
     
     try {
-        $con = new mysqli($host, $username, $pass, $dbName);
+        $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
         if (!$con || $con->connect_error) {
             throw new Exception("Database connection failed");
         }
@@ -734,7 +735,7 @@ if (isset($_POST['action']) && $_POST['action'] === 'delete_attended') {
     $response = ['success' => false, 'message' => ''];
     
     try {
-        $con = new mysqli($host, $username, $pass, $dbName);
+        $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
         if (!$con || $con->connect_error) {
             throw new Exception("Database connection failed");
         }

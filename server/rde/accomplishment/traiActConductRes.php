@@ -14,6 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
 // Include database and Google Drive config
 require_once __DIR__ . '/../../../config/driver_config.php';
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 date_default_timezone_set('Asia/Manila');
 
@@ -1048,22 +1049,13 @@ function handleGetImage($con, $data) {
     exit();
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($action === 'get_image' || $action === 'getImage')) {
-    handleGetImage($con, $_GET);
-    exit(); // handleGetImage already exits, but this ensures we stop here
-}
-if (!isset($conn)) {
-    global $conn;
-}
-$con = $conn;
-
-if (!$con || $con->connect_error) {
-    $response = ['success' => false, 'message' => "Database connection failed: " . ($con ? $con->connect_error : "No connection")];
-    echo json_encode($response);
-    exit();
-}
-
 try {
+    $con = useAccomplishmentDatabase($conn);
+    if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($action === 'get_image' || $action === 'getImage')) {
+        handleGetImage($con, $_GET);
+        exit();
+    }
+
     if (!class_exists('GoogleDriveService')) {
         throw new Exception("GoogleDriveService class not found. Please check driver_config.php");
     }

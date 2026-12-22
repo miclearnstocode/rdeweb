@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
@@ -578,7 +581,7 @@ if (isset($_POST['acceptRequest'])) {
 
             $details = "RDE staff: $rdeStaff accepted endorsement letter for $event from $campus";
             $userId = $_SESSION['userId'];
-            $logQuery = "INSERT INTO document_log (document_log.user_id,document_log.doc_id,document_log.details,document_log.date) VALUES (?,?,?,?)";
+            $logQuery = "INSERT INTO {$auditSchema}document_log (document_log.user_id,document_log.doc_id,document_log.details,document_log.date) VALUES (?,?,?,?)";
             $stm = $con->prepare($logQuery);
             $defaultTime = date('Y-m-d H:i:s');
             $stm->bind_param('ssss', $userId, $docId, $details, $defaultTime);
@@ -716,7 +719,7 @@ if (isset($_POST['rejectIndorse'])) {
             // Add document log entry for rejection
             $details = "RDE staff: $staffName rejected endorsement letter for $type from " . ($_POST['campus'] ?? 'Unknown campus') . ". Reason: $reason";
             $userId = $_SESSION['userId'];
-            $logQuery = "INSERT INTO document_log (document_log.user_id, document_log.doc_id, document_log.details, document_log.date) VALUES (?, ?, ?, ?)";
+            $logQuery = "INSERT INTO {$auditSchema}document_log (document_log.user_id, document_log.doc_id, document_log.details, document_log.date) VALUES (?, ?, ?, ?)";
             $logStmt = $con->prepare($logQuery);
             $defaultTime = date('Y-m-d H:i:s');
             $logStmt->bind_param('ssss', $userId, $docId, $details, $defaultTime);
@@ -1075,7 +1078,7 @@ if (isset($_POST['rejectStudentResearch'])) {
         $insertStmt->close();
         
         // Log the action in document_log
-        $logQuery = "INSERT INTO document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
+        $logQuery = "INSERT INTO {$auditSchema}document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
         $logStmt = $con->prepare($logQuery);
         $logDetails = "RDE staff: $staffName rejected student research paper ID: $paperId. Title: " . ($paperData['title'] ?? 'N/A') . ". Reason: $reason";
         $logStmt->bind_param("iss", $staffId, $paperId, $logDetails);
@@ -1363,7 +1366,7 @@ if (isset($_POST['rejectPoster'])) {
         $insertStmt->close();
         
         // Log the action in document_log
-        $logQuery = "INSERT INTO document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
+        $logQuery = "INSERT INTO {$auditSchema}document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
         $logStmt = $con->prepare($logQuery);
         $logDetails = "RDE staff: $staffName rejected poster ID: $posterId. Reason: $reason";
         $logStmt->bind_param("iss", $staffId, $posterId, $logDetails);

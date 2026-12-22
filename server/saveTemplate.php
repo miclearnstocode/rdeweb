@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/documentWorkflowDatabase.php';
+$workflowSchema = documentWorkflowSchemaPrefix();
+
 include_once('db.php');
 /** @var TYPE_NAME $host */
 /** @var TYPE_NAME $username */
@@ -22,7 +25,7 @@ if(isset($_POST['saveTemplate'])){
       //  $source=mysqli_escape_string($con,$_POST['source']);
         $source=$_POST['source'];
         $date=date('d').'/'.date('m').'/'.date('y');
-        $query="INSERT INTO `systemfiles`(`id`, `name`, `type`, `source`, `date`) VALUES ('$id','$name','$type','$source','$date')";
+        $query="INSERT INTO {$workflowSchema}`systemfiles`(`id`, `name`, `type`, `source`, `date`) VALUES ('$id','$name','$type','$source','$date')";
         if($con->query($query)){
             $response->status=true;
             $response->message="Save Successfully..!";
@@ -41,7 +44,7 @@ if(isset($_POST['systemFiles'])){
     if($con){
        // $user=unserialize($_SESSION['isLog']);
         $id= $_SESSION['userId'];
-        $query="SELECT `name`, `type`, `source`, `date` FROM `systemfiles` WHERE `id`='$id'";
+        $query="SELECT `name`, `type`, `source`, `date` FROM {$workflowSchema}`systemfiles` WHERE `id`='$id'";
         foreach ($con->query($query) as $val){
             $data=new stdClass();
             $data->name=$val['name'];

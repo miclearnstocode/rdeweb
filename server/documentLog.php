@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 
 include_once('db.php');
 /** @var TYPE_NAME $host */
@@ -16,7 +19,7 @@ if (isset($_POST['logRequest'])) {
             rdestaff.email as rdeName,
             document_log.details,
             document_log.date
-            FROM document_log
+            FROM {$auditSchema}document_log
             LEFT JOIN rdestaff ON document_log.user_id = rdestaff.id
             ORDER BY document_log.date DESC
             LIMIT 500";
@@ -83,8 +86,8 @@ if (isset($_POST['submissionLogRequest'])) {
             ad.campus,
             ad.usertype,
             el.name as event_name,
-            (SELECT COUNT(*) FROM file_upload_logs WHERE submission_log_id = sl.id) as file_count
-        FROM submission_logs sl
+            (SELECT COUNT(*) FROM {$auditSchema}file_upload_logs WHERE submission_log_id = sl.id) as file_count
+        FROM {$auditSchema}submission_logs sl
         LEFT JOIN account_detail ad ON sl.user_id = ad.id
         LEFT JOIN event_list el ON sl.event_id = el.id
         WHERE 1=1";
@@ -144,7 +147,7 @@ if (isset($_POST['submissionLogRequest'])) {
             
             // Get file upload details
             $fileQuery = "SELECT file_type, file_name, upload_status, drive_file_id, created_at 
-                          FROM file_upload_logs 
+                          FROM {$auditSchema}file_upload_logs
                           WHERE submission_log_id = ?";
             $fileStmt = $con->prepare($fileQuery);
             $fileStmt->bind_param("i", $row['id']);
@@ -176,7 +179,7 @@ if (isset($_POST['submissionStats'])) {
             SUM(CASE WHEN status = 'duplicate_warning' THEN 1 ELSE 0 END) as duplicate_warnings,
             SUM(CASE WHEN duplicate_detected = 1 THEN 1 ELSE 0 END) as total_duplicates,
             AVG(response_time_ms) as avg_response_time
-        FROM submission_logs";
+        FROM {$auditSchema}submission_logs";
         
         $result = $con->query($query);
         $response['overall'] = $result->fetch_assoc();
@@ -187,7 +190,7 @@ if (isset($_POST['submissionStats'])) {
             COUNT(*) as total,
             SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) as successful,
             SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) as failed
-        FROM submission_logs 
+        FROM {$auditSchema}submission_logs
         GROUP BY submission_type";
         $result = $con->query($query);
         $response['by_type'] = [];
@@ -201,7 +204,7 @@ if (isset($_POST['submissionStats'])) {
             SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) as today_success,
             SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) as today_failed,
             SUM(CASE WHEN duplicate_detected = 1 THEN 1 ELSE 0 END) as today_duplicates
-        FROM submission_logs 
+        FROM {$auditSchema}submission_logs
         WHERE DATE(created_at) = CURDATE()";
         $result = $con->query($query);
         $response['today'] = $result->fetch_assoc();
@@ -212,7 +215,7 @@ if (isset($_POST['submissionStats'])) {
             COUNT(*) as total,
             SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) as successful,
             SUM(CASE WHEN status = 'failed' THEN 1 ELSE 0 END) as failed
-        FROM submission_logs 
+        FROM {$auditSchema}submission_logs
         WHERE created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY)
         GROUP BY DATE(created_at)
         ORDER BY date ASC";
@@ -239,7 +242,7 @@ if (isset($_POST['submissionLogDetail'])) {
             ad.campus,
             ad.usertype,
             el.name as event_name
-        FROM submission_logs sl
+        FROM {$auditSchema}submission_logs sl
         LEFT JOIN account_detail ad ON sl.user_id = ad.id
         LEFT JOIN event_list el ON sl.event_id = el.id
         WHERE sl.id = ?";
@@ -263,7 +266,7 @@ if (isset($_POST['submissionLogDetail'])) {
             }
             
             // Get file upload details
-            $fileQuery = "SELECT * FROM file_upload_logs WHERE submission_log_id = ?";
+            $fileQuery = "SELECT * FROM {$auditSchema}file_upload_logs WHERE submission_log_id = ?";
             $fileStmt = $con->prepare($fileQuery);
             $fileStmt->bind_param("i", $logId);
             $fileStmt->execute();

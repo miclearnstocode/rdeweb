@@ -5,6 +5,7 @@ ini_set('display_errors', 0);
 
 session_start();
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 $response = [
     'status' => false,
@@ -13,12 +14,13 @@ $response = [
 ];
 
 try {
-    $con = new mysqli($host, $username, $pass, $dbName);
+    $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
     
     if ($con->connect_error) {
         throw new Exception("Database connection failed: " . $con->connect_error);
     }
     
+    $legacyPublications = accomplishmentCoreTable($dbName, 'publications');
     $action = $_POST['action'] ?? $_GET['action'] ?? '';
     $filterType = $_POST['type'] ?? $_GET['type'] ?? 'All';
     $filterLocation = $_POST['location'] ?? $_GET['location'] ?? '';
@@ -256,7 +258,7 @@ try {
     // ========== PUBLICATIONS COUNT ==========
     } elseif ($action === 'publicationCount') {
         $query = "SELECT
-            (SELECT COUNT(id) FROM publications) +
+            (SELECT COUNT(id) FROM $legacyPublications) +
             (SELECT COUNT(id) FROM rde_report_publications) AS total";
         $stmt = $con->prepare($query);
         $stmt->execute();
@@ -285,16 +287,10 @@ try {
         
     // ========== IP ASSETS COUNT ==========
     } elseif ($action === 'ipAssetsCount') {
-        $query = "SELECT COUNT(id) as total FROM ip_assets";
-        $stmt = $con->prepare($query);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $row = $result->fetch_assoc();
-        $count = (int)($row['total'] ?? 0);
-        $stmt->close();
+        $count = accomplishmentIpAssetCount($con, $dbName);
         
         $response['status'] = true;
-        $response['message'] = 'IP Assets count retrieved successfully';
+        $response['message'] = $count === null ? 'IP asset count is unavailable' : 'IP Assets count retrieved successfully';
         $response['data'] = ['ipAssets' => $count];
         
     // ========== FETCH ALL SUMMARY COUNTS ==========
@@ -441,7 +437,7 @@ try {
         
         // Publications
         $publicationQuery = "SELECT
-            (SELECT COUNT(id) FROM publications) +
+            (SELECT COUNT(id) FROM $legacyPublications) +
             (SELECT COUNT(id) FROM rde_report_publications) AS total";
         $publicationStmt = $con->prepare($publicationQuery);
         $publicationStmt->execute();
@@ -460,13 +456,7 @@ try {
         $citationsStmt->close();
         
         // IP Assets
-        $ipAssetsQuery = "SELECT COUNT(id) as total FROM ip_assets";
-        $ipAssetsStmt = $con->prepare($ipAssetsQuery);
-        $ipAssetsStmt->execute();
-        $ipAssetsResult = $ipAssetsStmt->get_result();
-        $ipAssetsRow = $ipAssetsResult->fetch_assoc();
-        $ipAssetsCount = (int)($ipAssetsRow['total'] ?? 0);
-        $ipAssetsStmt->close();
+        $ipAssetsCount = accomplishmentIpAssetCount($con, $dbName);
         
         $response['status'] = true;
         $response['message'] = 'All summary data retrieved successfully';

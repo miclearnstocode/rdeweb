@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 include('db.php');
 /** @var TYPE_NAME $username */
 /** @var TYPE_NAME $host */
@@ -14,7 +17,7 @@ if(isset($_POST['eventReg'])){
         $name=$_POST['eventName'];
         $query="INSERT INTO event_list (event_list.name,event_list.status) VALUES ('$name',false )";
         if($con->query($query)){
-            $logQuery = "INSERT INTO document_log (document_log.user_id,document_log.doc_id,document_log.details) VALUES (?,?,?)";
+            $logQuery = "INSERT INTO {$auditSchema}document_log (document_log.user_id,document_log.doc_id,document_log.details) VALUES (?,?,?)";
             $scQuery="INSERT INTO score_sheet(score_sheet.event_id,score_sheet.event_name) 
 SELECT event_list.id,event_list.name FROM event_list WHERE event_list.name=?";
             $statement=$con->prepare($scQuery);

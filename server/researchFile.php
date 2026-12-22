@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
@@ -1775,7 +1778,7 @@ if (isset($_POST['saveResearchPer'])) {
         $statement->bind_param("s", $endorId);
         $result = $statement->execute();
         if ($result) {
-            $logReq = "INSERT INTO document_log (document_log.user_id,document_log.doc_id,document_log.details)
+            $logReq = "INSERT INTO {$auditSchema}document_log (document_log.user_id,document_log.doc_id,document_log.details)
             SELECT 
             ?,
             researchfile.id,

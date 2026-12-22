@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/database.php';
+
 function reportApiRespond(int $status, array $body): void
 {
     http_response_code($status);
@@ -37,6 +39,12 @@ function reportApiConnection(): mysqli
         reportApiRespond(503, ['success' => false, 'message' => 'The report service is unavailable.']);
     }
 
+    try {
+        useAccomplishmentDatabase($conn);
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        reportApiRespond(503, ['success' => false, 'message' => 'The report service is unavailable.']);
+    }
     $conn->set_charset('utf8mb4');
     return $conn;
 }

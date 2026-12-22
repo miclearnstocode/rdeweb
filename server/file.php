@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/documentWorkflowDatabase.php';
+$workflowSchema = documentWorkflowSchemaPrefix();
+
 
 // Set header FIRST before any output
 header('Content-Type: application/json; charset=utf-8');
@@ -278,7 +281,7 @@ if(isset($_POST['systemFile'])){
     $userID=$_SESSION['userId'];
     $response=[];
     if($con){
-        $query="SELECT * FROM `systemfiles` WHERE `origin`='$userID'";
+        $query="SELECT * FROM {$workflowSchema}`systemfiles` WHERE `origin`='$userID'";
         foreach ($con->query($query) as $val){
             //`id`, `origin`, `office`, `name`, `type`, `source`, `date`
 

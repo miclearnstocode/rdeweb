@@ -1,5 +1,7 @@
 <?php
 
+require_once __DIR__ . '/database.php';
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -84,6 +86,7 @@ function reportPayload(): array {
 
 try {
     require_once __DIR__ . '/../../db.php';
+    useAccomplishmentDatabase($conn);
     $conn->set_charset('utf8mb4');
     $conn->query("CREATE TABLE IF NOT EXISTS accomplishment_report_submissions (
         id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

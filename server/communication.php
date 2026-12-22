@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/documentWorkflowDatabase.php';
+$workflowSchema = documentWorkflowSchemaPrefix();
+
 include('db.php');
 /** @var TYPE_NAME $username */
 /** @var TYPE_NAME $host */
@@ -13,7 +16,7 @@ date_default_timezone_set('Asia/Manila');
 if (isset($_POST['communicationRequest'])) {
     $response = [];
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
-        $query = "SELECT * FROM communication";
+        $query = "SELECT * FROM {$workflowSchema}communication";
         $statement = $con->prepare($query);
         $status = $statement->execute();
         $result = $statement->get_result();
@@ -32,7 +35,7 @@ if(isset($_POST['deleteapprovalDocs'])){
     $response->message="";
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
         $docId=$_POST['docId'];
-        $query="DELETE FROM communication WHERE communication.docid=?";
+        $query="DELETE FROM {$workflowSchema}communication WHERE communication.docid=?";
         $statement=$con->prepare($query);
         $statement->bind_param('s',$docId);
         $status=$statement->execute();
@@ -50,7 +53,7 @@ if(isset($_POST['deleteapprovalDocs'])){
 if(isset($_POST['communicationFilter'])){
     $response = [];
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
-        $query = "SELECT * FROM communication WHERE communication.doc_type=?";
+        $query = "SELECT * FROM {$workflowSchema}communication WHERE communication.doc_type=?";
         $docTye=$_POST['docType'];
         $statement = $con->prepare($query);
         $statement->bind_param('s',$docTye);
@@ -66,7 +69,7 @@ if(isset($_POST['communicationFilter'])){
 if(isset($_POST['perUserCom'])){
     $response=[];
     if($con = new mysqli($host, $username, $pass, $dbName)){
-        $query="SELECT * FROM communication WHERE communication.senderid=?";
+        $query="SELECT * FROM {$workflowSchema}communication WHERE communication.senderid=?";
         $userId=$_SESSION['userId'];
         $statement=$con->prepare($query);
         $statement->bind_param("s",$userId);
@@ -86,7 +89,7 @@ if(isset($_POST['fileReq'])){
     $response->file="";
     if($con = new mysqli($host, $username, $pass, $dbName)){
         $docId=$_POST['docId'];
-        $query="SELECT communication.file FROM communication WHERE communication.docid=?";
+        $query="SELECT communication.file FROM {$workflowSchema}communication WHERE communication.docid=?";
         $statement=$con->prepare($query);
         $statement->bind_param("s",$docId);
         $statement->execute();

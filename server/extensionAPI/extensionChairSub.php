@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/../submissionAuditDatabase.php';
+$auditSchema = submissionAuditSchemaPrefix();
+
 error_reporting(E_ALL);
 ini_set('display_errors', 0);
 ini_set('log_errors', 1);
@@ -4282,7 +4285,7 @@ if (isset($_POST['submitRevision'])) {
                 }
 
                 // Track update in document log
-                $logQuery = "INSERT INTO document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
+                $logQuery = "INSERT INTO {$auditSchema}document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
                 $logStmt = $con->prepare($logQuery);
                 $details = "User submitted revision #$revisionCount for document: " . $doc['title'] . " | File: " . $newFileName;
                 $logStmt->bind_param("iss", $userId, $researchId, $details);
@@ -4440,7 +4443,7 @@ if (isset($_POST['deleteEndorsement'])) {
 
             if ($endorsementDeleted > 0) {
                 // Log the deletion
-                $logQuery = "INSERT INTO document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
+                $logQuery = "INSERT INTO {$auditSchema}document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
                 $logStmt = $con->prepare($logQuery);
 
                 $userName = $_SESSION['userName'] ?? $_SESSION['userFulname'] ?? 'Unknown User';
@@ -4809,7 +4812,7 @@ if (isset($_POST['updateResearch'])) {
         }
         
         // Log the update
-        $logQuery = "INSERT INTO document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
+        $logQuery = "INSERT INTO {$auditSchema}document_log (user_id, doc_id, details, date) VALUES (?, ?, ?, NOW())";
         $logStmt = $con->prepare($logQuery);
         $logDetails = "User updated research ID: $researchId. Changes: " . implode("; ", $changes);
         $logStmt->bind_param("iss", $senderId, $researchId, $logDetails);

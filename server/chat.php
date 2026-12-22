@@ -64,6 +64,21 @@ if (isset($_POST['systemaccount'])) {
     echo json_encode($response);
 }
 
+$messagingSchema = getenv('RDE_MESSAGING_DB');
+if ($messagingSchema !== false && $messagingSchema !== ''
+    && (isset($_POST['chatIdRequest']) || isset($_POST['chatMessages']) || isset($_POST['sendChat']))) {
+    try {
+        if (!$con->select_db($messagingSchema)) {
+            throw new RuntimeException('Unable to select the messaging database.');
+        }
+    } catch (Exception $error) {
+        error_log($error->getMessage());
+        http_response_code(503);
+        echo json_encode(['status' => false, 'message' => 'Messaging is unavailable.']);
+        exit();
+    }
+}
+
 function Check($statement, $sender, $receiver, $connect)
 {
     $statement->bind_param('ss', $sender, $receiver);

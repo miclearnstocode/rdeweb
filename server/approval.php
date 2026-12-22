@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/documentWorkflowDatabase.php';
+$workflowSchema = documentWorkflowSchemaPrefix();
+
 
 // Set header FIRST before any output
 header('Content-Type: application/json; charset=utf-8');
@@ -111,7 +114,7 @@ if (isset($_POST['approvalFiles'])) {
 
 
 
-            $upQuery="INSERT INTO approval(
+            $upQuery="INSERT INTO {$workflowSchema}approval(
 
     approval.senderId,
 
@@ -145,9 +148,9 @@ VALUES (?,?,?,?,?,?,?,?,?,?)";
 
             if ($stateUp) {
 
-                $travQ="INSERT INTO documenttravel (documenttravel.docid,documenttravel.userid,documenttravel.currentloc)
+                $travQ="INSERT INTO {$workflowSchema}documenttravel (documenttravel.docid,documenttravel.userid,documenttravel.currentloc)
 
-SELECT approval.id,?,? FROM approval  WHERE approval.senderId=? ORDER BY approval.id DESC LIMIT 1";
+SELECT approval.id,?,? FROM {$workflowSchema}approval  WHERE approval.senderId=? ORDER BY approval.id DESC LIMIT 1";
 
 
 
@@ -187,7 +190,7 @@ SELECT approval.id,?,? FROM approval  WHERE approval.senderId=? ORDER BY approva
 
 
 
-                        $useQ="INSERT INTO userapproval(
+                        $useQ="INSERT INTO {$workflowSchema}userapproval(
 
                          userapproval.docid,
 
@@ -201,7 +204,7 @@ SELECT approval.id,?,? FROM approval  WHERE approval.senderId=? ORDER BY approva
 
                          userapproval.email) 
 
-SELECT approval.id,?,?,?,?,? FROM approval  WHERE approval.senderId=? ORDER BY approval.id DESC LIMIT 1";
+SELECT approval.id,?,?,?,?,? FROM {$workflowSchema}approval  WHERE approval.senderId=? ORDER BY approval.id DESC LIMIT 1";
 
                         $useSta=$con->prepare($useQ);
 
@@ -300,7 +303,7 @@ if(isset($_POST['perUserApproval'])) {
 
 
 
-        $approvalQuery = "SELECT `id`, `froms`, `file`,`office`, `date`, `info` FROM `approval` WHERE `status`='forwarded' AND `approvalId`='$userId' AND `approvalStatus` IS  NULL ";
+        $approvalQuery = "SELECT `id`, `froms`, `file`,`office`, `date`, `info` FROM {$workflowSchema}`approval` WHERE `status`='forwarded' AND `approvalId`='$userId' AND `approvalStatus` IS  NULL ";
 
         foreach ($con->query($approvalQuery) as $val){
 
@@ -312,7 +315,7 @@ if(isset($_POST['perUserApproval'])) {
 
             $title=$val['info'];
 
-            $inQuery="SELECT * FROM `userapproval` WHERE   `docId`='$d'";
+            $inQuery="SELECT * FROM {$workflowSchema}`userapproval` WHERE   `docId`='$d'";
 
             $approvalState=true;
 
@@ -370,13 +373,13 @@ if(isset($_POST['perUserApproval'])) {
 
 
 
-        foreach ($con->query("SELECT `id`, `info` FROM `approval` WHERE `status`='forwarded'") as $val){
+        foreach ($con->query("SELECT `id`, `info` FROM {$workflowSchema}`approval` WHERE `status`='forwarded'") as $val){
 
             $d=$val['id'];
 
             $title=$val['info'];
 
-            $inQuery="SELECT  `fileUrl`, `office`,  `date` FROM `userapproval` WHERE    `userid`='$userId' AND `status` IS  NULL AND `docId`='$d'";
+            $inQuery="SELECT  `fileUrl`, `office`,  `date` FROM {$workflowSchema}`userapproval` WHERE    `userid`='$userId' AND `status` IS  NULL AND `docId`='$d'";
 
             foreach ($con->query($inQuery) as $vl){
 
@@ -386,7 +389,7 @@ if(isset($_POST['perUserApproval'])) {
 
                 $ddId=$val['id'];
 
-                $inQuery2="SELECT * FROM `userapproval` WHERE   `docId`='$ddId'";
+                $inQuery2="SELECT * FROM {$workflowSchema}`userapproval` WHERE   `docId`='$ddId'";
 
                 $approvalState=true;
 
@@ -502,13 +505,13 @@ if(isset($_POST['updateApprove'])){
 
         $approval=false;
 
-        $travelQuery="INSERT INTO `documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','[$userName] Recieved..')";
+        $travelQuery="INSERT INTO {$workflowSchema}`documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','[$userName] Recieved..')";
 
         if($con->query($travelQuery)){
 
             if($approvalStatus==='rejected'){
 
-                $statementRejDocs=$con->prepare("UPDATE approval SET approval.status=? WHERE approval.id=?");
+                $statementRejDocs=$con->prepare("UPDATE {$workflowSchema}approval SET approval.status=? WHERE approval.id=?");
 
                 $statementRejDocs->bind_param("ss",$approvalStatus,$docuId);
 
@@ -538,7 +541,7 @@ if(isset($_POST['updateApprove'])){
 
 
 
-            $finalApStatement=$con->prepare("UPDATE approval SET
+            $finalApStatement=$con->prepare("UPDATE {$workflowSchema}approval SET
 
 approval.status=?,
 
@@ -650,7 +653,7 @@ WHERE approval.id=? AND approval.approvalId=?");
 
             //signature
 
-            $signStatement=$con->prepare("UPDATE userapproval SET 
+            $signStatement=$con->prepare("UPDATE {$workflowSchema}userapproval SET
 
 userapproval.signLeft=?,
 
@@ -706,7 +709,7 @@ WHERE userapproval.docid=? AND userapproval.userid=?");
 
 
 
-        foreach ($con->query("SELECT  `approvalStatus` FROM `approval` WHERE `id`='$docuId'") as $value){
+        foreach ($con->query("SELECT  `approvalStatus` FROM {$workflowSchema}`approval` WHERE `id`='$docuId'") as $value){
 
             if($value['approvalStatus']!==null){
 
@@ -714,11 +717,11 @@ WHERE userapproval.docid=? AND userapproval.userid=?");
 
                     $msg='Your document ws rejected by ['.$_SESSION['userFulname'].'] Please check notes for correction. Thank you..!';
 
-                    $travelQuery="INSERT INTO `documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','$msg')";
+                    $travelQuery="INSERT INTO {$workflowSchema}`documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','$msg')";
 
                 }else{
 
-                    $travelQuery="INSERT INTO `documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','Receiver have reviewed your document. Please wait for the response Thank you..!')";
+                    $travelQuery="INSERT INTO {$workflowSchema}`documenttravel`(`docid`, `userid`, `currentloc`) VALUES ('$docuId','$userID','Receiver have reviewed your document. Please wait for the response Thank you..!')";
 
                 }
 
@@ -774,7 +777,7 @@ if (isset($_POST['updateApprove..'])) {
 
 
 
-        $getQuery = "SELECT * FROM `approval` WHERE `id`='$docId'";
+        $getQuery = "SELECT * FROM {$workflowSchema}`approval` WHERE `id`='$docId'";
 
 
 
@@ -790,7 +793,7 @@ if (isset($_POST['updateApprove..'])) {
 
                 $finalSign = $_POST['signed'];
 
-                $updateFinal = "UPDATE `approval` SET `finalapproval`='$finalSign' WHERE `id`='$docId'";
+                $updateFinal = "UPDATE {$workflowSchema}`approval` SET `finalapproval`='$finalSign' WHERE `id`='$docId'";
 
                 if ($con->query($updateFinal)) {
 
@@ -830,13 +833,13 @@ if (isset($_POST['updateApprove..'])) {
 
                         $approval = json_encode($sign);
 
-                        $query = "UPDATE `approval` SET `status`='approve',`signature`='$approval' WHERE `id`='$docId'";
+                        $query = "UPDATE {$workflowSchema}`approval` SET `status`='approve',`signature`='$approval' WHERE `id`='$docId'";
 
                         for ($ab = 0; $ab < sizeof($sign); $ab++) {
 
                             if ($sign[$ab]->status !== "approved") {
 
-                                $query = "UPDATE `approval` SET `status`='',`signature`='$approval' WHERE `id`='$docId'";
+                                $query = "UPDATE {$workflowSchema}`approval` SET `status`='',`signature`='$approval' WHERE `id`='$docId'";
 
                                 break;
 
@@ -932,7 +935,7 @@ if (isset($_POST['getDocsStat'])) {
 
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
 
-        $query = "SELECT * FROM `approval` WHERE `senderId`='$senderId'";
+        $query = "SELECT * FROM {$workflowSchema}`approval` WHERE `senderId`='$senderId'";
 
         //`id`, `senderemail`, `from`, `file`, `status`, `signature`, `info`
 
@@ -964,7 +967,7 @@ if (isset($_POST['getDocsStat'])) {
 
             $files->doctransferstate=[];
 
-            foreach ($con->query("SELECT  `currentloc`, `date` FROM `documenttravel` WHERE `docid`='$files->docId'") as $trav){
+            foreach ($con->query("SELECT  `currentloc`, `date` FROM {$workflowSchema}`documenttravel` WHERE `docid`='$files->docId'") as $trav){
 
                 $docLoc=new stdClass();
 
@@ -1004,7 +1007,7 @@ if (isset($_POST['getDocsStat'])) {
 
                 $files->approvalDate=$val['approvalDate'];
 
-                foreach ($con->query("SELECT * FROM `userapproval` WHERE `docid`='$docIndex'") as $v){
+                foreach ($con->query("SELECT * FROM {$workflowSchema}`userapproval` WHERE `docid`='$docIndex'") as $v){
 
                     $dat=new stdClass();
 
@@ -1084,11 +1087,11 @@ if (isset($_POST['ssm'])) {
 
                 $fileSource = "../client/SystemFiles/$docName";
 
-                $query = "UPDATE `approval` SET `save`='save' WHERE `id`='$docId'";
+                $query = "UPDATE {$workflowSchema}`approval` SET `save`='save' WHERE `id`='$docId'";
 
                 if ($con->query($query)) {
 
-                    $systemQuery = "INSERT INTO `systemfiles`(`id`, `origin`, `office`, `name`, `type`, `source`) VALUES ('$docId','$userid','$office','$sender','$doctype','$fileSource')";
+                    $systemQuery = "INSERT INTO {$workflowSchema}`systemfiles`(`id`, `origin`, `office`, `name`, `type`, `source`) VALUES ('$docId','$userid','$office','$sender','$doctype','$fileSource')";
 
                     if ($con->query($systemQuery)) {
 
@@ -1148,7 +1151,7 @@ if (isset($_POST['deleteApprovalFile'])) {
 
       //  $queryq = "DELETE FROM `approval` WHERE `id`='$docId'";
 
-        $queryN="DELETE FROM approval WHERE approval.id=? AND approval.status='returned' OR approval.status='removed' OR approval.status='rejected'";
+        $queryN="DELETE FROM {$workflowSchema}approval WHERE approval.id=? AND approval.status='returned' OR approval.status='removed' OR approval.status='rejected'";
 
 
 
@@ -1216,9 +1219,9 @@ if(isset($_POST['docsCancel'])){
 
         $checkCanStatement=$con->prepare("SELECT 
 
-EXISTS(SELECT approval.status FROM approval WHERE approval.id=? AND approval.status IS NOT NULL)+
+EXISTS(SELECT approval.status FROM {$workflowSchema}approval WHERE approval.id=? AND approval.status IS NOT NULL)+
 
-EXISTS(SELECT userapproval.status FROM userapproval WHERE userapproval.docid=? AND userapproval.status IS NOT NULL) as total");
+EXISTS(SELECT userapproval.status FROM {$workflowSchema}userapproval WHERE userapproval.docid=? AND userapproval.status IS NOT NULL) as total");
 
 
 
@@ -1232,7 +1235,7 @@ EXISTS(SELECT userapproval.status FROM userapproval WHERE userapproval.docid=? A
 
             if($row['total']===0){
 
-                if($con->query("UPDATE `approval` SET `status`=NULL WHERE `id`='$docId'")){
+                if($con->query("UPDATE {$workflowSchema}`approval` SET `status`=NULL WHERE `id`='$docId'")){
 
                     $response->status = true;
 
@@ -1276,7 +1279,7 @@ if (isset($_POST['communication'])) {
 
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
 
-        foreach ($con->query("SELECT * FROM `approval`") as $val) {
+        foreach ($con->query("SELECT * FROM {$workflowSchema}`approval`") as $val) {
 
             $idState = true;
 
@@ -1320,7 +1323,7 @@ if (isset($_POST['communication'])) {
 
 
 
-                    foreach ($con->query("SELECT * FROM `userapproval` WHERE `docid`='$dc'") as $v) {
+                    foreach ($con->query("SELECT * FROM {$workflowSchema}`userapproval` WHERE `docid`='$dc'") as $v) {
 
                         $data->signature[] = $v['fullname'];
 
@@ -1382,9 +1385,9 @@ if (isset($_POST['correction'])) {
 
         //UPDATE `approval` SET `doctransferstate`='[value-5]',`status`='[value-6]',`note`='[value-7]' WHERE `id`
 
-        if ($con->query("UPDATE `approval` SET  `status`='returned',`note`='$consNote' WHERE `id`='$docId'")) {
+        if ($con->query("UPDATE {$workflowSchema}`approval` SET  `status`='returned',`note`='$consNote' WHERE `id`='$docId'")) {
 
-            $query2="SELECT approval.senderemail,account_detail.fullName FROM approval 
+            $query2="SELECT approval.senderemail,account_detail.fullName FROM {$workflowSchema}approval
 
 LEFT JOIN account_detail ON approval.senderId=account_detail.id
 
@@ -1460,9 +1463,9 @@ if (isset($_POST['forward'])) {
 
         //UPDATE `approval` SET `doctransferstate`='[value-5]',`status`='[value-6]',`note`='[value-7]' WHERE `id`
 
-        if ($con->query("UPDATE `approval` SET `status`='forwarded' WHERE `id`='$docId'")) {
+        if ($con->query("UPDATE {$workflowSchema}`approval` SET `status`='forwarded' WHERE `id`='$docId'")) {
 
-            $travelUpdate="INSERT INTO `documenttravel`(`docid`, `currentloc`) VALUES ('$docId','Document is currently forwarded to designated receiver')";
+            $travelUpdate="INSERT INTO {$workflowSchema}`documenttravel`(`docid`, `currentloc`) VALUES ('$docId','Document is currently forwarded to designated receiver')";
 
             if($con->query($travelUpdate)){
 
@@ -1498,7 +1501,7 @@ if (isset($_POST['responseUpload'])) {
 
     if ($con = new mysqli($host, $username, $pass, $dbName)) {
 
-        foreach ($con->query("SELECT * FROM `approval`") as $val) {
+        foreach ($con->query("SELECT * FROM {$workflowSchema}`approval`") as $val) {
 
             $idState = true;
 
@@ -1574,7 +1577,7 @@ if (isset($_POST['responseUpload'])) {
 
                     $data->signature[]=$recomendApp;
 
-                    $retrievalQuery="SELECT  `fullname`, `email`, `signLeft`, `signTop`, `signPage`, `status`, `signurl`, `scale`, `note`, `date` FROM `userapproval` WHERE `docid`=' $data->id ' ";
+                    $retrievalQuery="SELECT  `fullname`, `email`, `signLeft`, `signTop`, `signPage`, `status`, `signurl`, `scale`, `note`, `date` FROM {$workflowSchema}`userapproval` WHERE `docid`=' $data->id ' ";
 
                     foreach ($con->query($retrievalQuery) as $value){
 
@@ -1654,9 +1657,9 @@ if(isset($_POST['responseDocument'])){
 
         if(move_uploaded_file($_FILES['file']['tmp_name'],$path)){
 
-            if($con->query("UPDATE `approval` SET `responsedocs`='responded' WHERE `id`='$extendedName'")){
+            if($con->query("UPDATE {$workflowSchema}`approval` SET `responsedocs`='responded' WHERE `id`='$extendedName'")){
 
-                $query="INSERT INTO `communication`(`docid`, `campus`, `senderid`,`rdeStaff`, `file`, `title`,`doc_type`) VALUES ('$extendedName','$campus','$sender','anonymus','$path','$title','$docTYpe')";
+                $query="INSERT INTO {$workflowSchema}`communication`(`docid`, `campus`, `senderid`,`rdeStaff`, `file`, `title`,`doc_type`) VALUES ('$extendedName','$campus','$sender','anonymus','$path','$title','$docTYpe')";
 
                 if($con->query($query)){
 
@@ -1714,7 +1717,7 @@ if(isset($_POST['responseViewerDoc'])){
 
     }
 
-    $result=$con->query("SELECT  `rdeStaff`, `file`, `campus`, `date` FROM `communication` WHERE `docid`='$docId'");
+    $result=$con->query("SELECT  `rdeStaff`, `file`, `campus`, `date` FROM {$workflowSchema}`communication` WHERE `docid`='$docId'");
 
     if($result->num_rows>0){
 
@@ -1770,13 +1773,13 @@ if(isset($_POST['allFile'])){
 
                 $userId=  $_SESSION['userId'];
 
-                $query="SELECT * FROM `communication` WHERE `campus`='$campus' AND `senderid`='$userId'";
+                $query="SELECT * FROM {$workflowSchema}`communication` WHERE `campus`='$campus' AND `senderid`='$userId'";
 
                 break;
 
             case 'allDocs':
 
-                $query="SELECT * FROM `communication`";
+                $query="SELECT * FROM {$workflowSchema}`communication`";
 
                 break;
 
@@ -1838,13 +1841,13 @@ if(isset($_POST['finDocs'])){
 
         //SELECT `docid`, `fileUrl`, `office`, `userid`, `fullname`, `email`, `signLeft`, `signTop`, `signPage`, `status`, `signurl`, `scale`, `note`, `date`, `updated` FROM `userapproval` WHERE 1
 
-        $query="SELECT `fileUrl`,`docid`, `note`, `date` ,`status` FROM `userapproval` WHERE `status` IS NOT NULL  AND `userid`='$id'";
+        $query="SELECT `fileUrl`,`docid`, `note`, `date` ,`status` FROM {$workflowSchema}`userapproval` WHERE `status` IS NOT NULL  AND `userid`='$id'";
 
         foreach ($con->query($query) as $val){
 
             $docID=$val['docid'];
 
-            $inq="SELECT `info` FROM `approval` WHERE `id`='$docID'";
+            $inq="SELECT `info` FROM {$workflowSchema}`approval` WHERE `id`='$docID'";
 
             $title="";
 
@@ -1876,7 +1879,7 @@ if(isset($_POST['finDocs'])){
 
 
 
-        $approval="SELECT `id`,`file`, `approvalNote`, `approvalStatus`,`info`,`date` FROM `approval` WHERE `approvalId`='$id' AND  `approvalStatus` IS NOT NULL ";
+        $approval="SELECT `id`,`file`, `approvalNote`, `approvalStatus`,`info`,`date` FROM {$workflowSchema}`approval` WHERE `approvalId`='$id' AND  `approvalStatus` IS NOT NULL ";
 
         foreach ($con->query($approval) as $val){
 
@@ -1926,7 +1929,7 @@ if(isset($_POST['checkState'])){
 
 approval.responsedocs
 
-FROM approval
+FROM {$workflowSchema}approval
 
 WHERE approval.id=?";
 
@@ -1980,7 +1983,7 @@ if(isset($_POST['removeQueDocs'])){
 
         $docId=$_POST['docId'];
 
-        $query="UPDATE approval SET approval.status='removed' WHERE approval.responsedocs='responded' AND approval.id='$docId'";
+        $query="UPDATE {$workflowSchema}approval SET approval.status='removed' WHERE approval.responsedocs='responded' AND approval.id='$docId'";
 
         if($con->query($query)){
 

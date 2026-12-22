@@ -1,10 +1,13 @@
 <?php
+require_once __DIR__ . '/submissionAuditDatabase.php';
+
 /**
  * Centralized Submission Logger
  * Logs all submission attempts, successes, failures, and duplicates
  */
 class SubmissionLogger {
     private $con;
+    private string $auditSchema;
     private $logId = null;
     private $startTime = null;
     private $requestData = [];
@@ -13,6 +16,7 @@ class SubmissionLogger {
 
     public function __construct($dbConnection) {
         $this->con = $dbConnection;
+        $this->auditSchema = submissionAuditSchemaPrefix();
         $this->startTime = microtime(true);
     }
 
@@ -32,7 +36,7 @@ class SubmissionLogger {
         // Capture file information (without the actual content)
         $this->fileData = $this->captureFileInfo();
 
-        $query = "INSERT INTO submission_logs (
+        $query = "INSERT INTO {$this->auditSchema}submission_logs (
             user_id, submission_type, presentation_type, event_id,
             request_method, request_data, file_data,
             ip_address, user_agent, created_at
@@ -76,7 +80,7 @@ class SubmissionLogger {
         $responseTime = $this->calculateResponseTime();
         $this->responseData = array_merge(['success' => true], $additionalData);
 
-        $query = "UPDATE submission_logs SET 
+        $query = "UPDATE {$this->auditSchema}submission_logs SET
             status = 'success',
             research_id = ?,
             endorsement_id = ?,
@@ -118,7 +122,7 @@ class SubmissionLogger {
         $responseTime = $this->calculateResponseTime();
         $this->responseData = array_merge(['success' => false, 'error' => $errorMessage], $additionalData);
 
-        $query = "UPDATE submission_logs SET 
+        $query = "UPDATE {$this->auditSchema}submission_logs SET
             status = 'failed',
             error_message = ?,
             error_code = ?,
@@ -160,7 +164,7 @@ class SubmissionLogger {
 
         $status = $isBlocked ? 'duplicate_blocked' : 'duplicate_warning';
 
-        $query = "UPDATE submission_logs SET 
+        $query = "UPDATE {$this->auditSchema}submission_logs SET
             status = ?,
             duplicate_detected = 1,
             duplicate_type = ?,
@@ -197,7 +201,7 @@ class SubmissionLogger {
     public function logFileUpload($fileType, $fileName, $fileSize, $uploadStatus, $driveFileId = null, $driveFolderId = null, $driveViewUrl = null, $errorMessage = null) {
         if (!$this->logId) return false;
 
-        $query = "INSERT INTO file_upload_logs (
+        $query = "INSERT INTO {$this->auditSchema}file_upload_logs (
             submission_log_id, file_type, file_name, file_size,
             upload_status, drive_file_id, drive_folder_id, drive_view_url,
             error_message, created_at
@@ -231,7 +235,7 @@ class SubmissionLogger {
         $submissionType = $this->getSubmissionType();
 
         // Get the current log to know the submission type
-        $logQuery = "SELECT submission_type FROM submission_logs WHERE id = ?";
+        $logQuery = "SELECT submission_type FROM {$this->auditSchema}submission_logs WHERE id = ?";
         $logStmt = $this->con->prepare($logQuery);
         $logStmt->bind_param("i", $this->logId);
         $logStmt->execute();
@@ -242,7 +246,7 @@ class SubmissionLogger {
 
         $responseTime = $this->calculateResponseTime();
 
-        $query = "INSERT INTO submission_statistics (
+        $query = "INSERT INTO {$this->auditSchema}submission_statistics (
             stat_date, user_id, submission_type,
             total_attempts, successful, failed, duplicates_blocked, duplicates_warning,
             avg_response_time_ms, updated_at
@@ -291,7 +295,7 @@ class SubmissionLogger {
 
         $submissionType = $this->getSubmissionType();
 
-        $query = "INSERT INTO error_aggregations (
+        $query = "INSERT INTO {$this->auditSchema}error_aggregations (
             error_code, error_message, submission_type,
             occurrence_count, last_occurrence, updated_at
         ) VALUES (?, ?, ?, 1, NOW(), NOW())
@@ -318,7 +322,7 @@ class SubmissionLogger {
      */
     private function getSubmissionType() {
         if ($this->logId) {
-            $query = "SELECT submission_type FROM submission_logs WHERE id = ?";
+            $query = "SELECT submission_type FROM {$this->auditSchema}submission_logs WHERE id = ?";
             $stmt = $this->con->prepare($query);
             $stmt->bind_param("i", $this->logId);
             $stmt->execute();

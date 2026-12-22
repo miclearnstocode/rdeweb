@@ -38,6 +38,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/../../../config/driver_config.php';
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 // Define the database connection variable
 global $con;
@@ -79,15 +80,18 @@ $requestMethod = $_SERVER['REQUEST_METHOD'];
 $action = isset($_POST['action']) ? sanitizeInput($_POST['action']) : (isset($_GET['action']) ? sanitizeInput($_GET['action']) : '');
 
 try {
+    $con = useAccomplishmentDatabase($con);
+    $researchTable = accomplishmentCoreTable($dbName, 'researchfile');
+
     // Route the request based on method and action
     switch ($requestMethod) {
         case 'GET':
             if ($action === 'fetch_igp') {
-                handleFetchIGP();
+                handleFetchIGP($researchTable);
             } elseif ($action === 'fetch_completed_research') {
-                handleFetchCompletedResearch();
+                handleFetchCompletedResearch($researchTable);
             } else {
-                handleGetIGP($_GET);
+                handleGetIGP($_GET, $researchTable);
             }
             break;
             
@@ -99,9 +103,9 @@ try {
             } elseif ($action === 'delete_igp') {
                 handleDeleteIGP($_POST);
             } elseif ($action === 'fetch_igp') {
-                handleFetchIGP();
+                handleFetchIGP($researchTable);
             } elseif ($action === 'fetch_completed_research') {
-                handleFetchCompletedResearch();
+                handleFetchCompletedResearch($researchTable);
             } else {
                 throw new Exception('Invalid action for POST request');
             }
@@ -271,7 +275,7 @@ function validateLocation($type, $location) {
     return false;
 }
 
-function handleFetchCompletedResearch() {
+function handleFetchCompletedResearch(string $researchTable) {
     try {
         $db = getDb();
         if (!$db) {
@@ -329,7 +333,7 @@ function handleFetchCompletedResearch() {
                     campus,
                     completion_status,
                     date_completed
-                  FROM researchfile 
+                  FROM $researchTable
                   $whereClause 
                   ORDER BY date_completed DESC";
         
@@ -376,7 +380,7 @@ function handleFetchCompletedResearch() {
     }
 }
 
-function handleFetchIGP() {
+function handleFetchIGP(string $researchTable) {
     try {
         $db = getDb();
         if (!$db) {
@@ -483,7 +487,7 @@ function handleFetchIGP() {
                     rf.completion_status,
                     rf.date_completed
                   FROM igp_research_projects igp
-                  LEFT JOIN researchfile rf ON igp.researchfile_id = rf.id
+                  LEFT JOIN $researchTable rf ON igp.researchfile_id = rf.id
                   $whereClause 
                   ORDER BY igp.created_at DESC 
                   LIMIT ? OFFSET ?";
@@ -627,7 +631,7 @@ function getDefaultSummary() {
     ];
 }
 
-function handleGetIGP($params) {
+function handleGetIGP($params, string $researchTable) {
     try {
         $db = getDb();
         if (!$db) {
@@ -664,7 +668,7 @@ function handleGetIGP($params) {
                     rf.completion_status,
                     rf.date_completed
                   FROM igp_research_projects igp
-                  LEFT JOIN researchfile rf ON igp.researchfile_id = rf.id
+                  LEFT JOIN $researchTable rf ON igp.researchfile_id = rf.id
                   WHERE igp.id = ?";
         
         $stmt = $db->prepare($query);

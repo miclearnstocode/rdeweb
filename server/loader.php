@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/documentWorkflowDatabase.php';
+$workflowSchema = documentWorkflowSchemaPrefix();
+
 include ('db.php');
 /** @var TYPE_NAME $host */
 /** @var TYPE_NAME $username */
@@ -105,7 +108,7 @@ if(isset($_POST['communication'])){
     if($con=new mysqli($host,$username,$pass,$dbName)){
         $counter=count($_POST['campusName']);
         for($x=0;$x<$counter;$x++){
-            $query="SELECT COUNT(*) FROM approval WHERE approval.office=?";
+            $query="SELECT COUNT(*) FROM {$workflowSchema}approval WHERE approval.office=?";
             $statement=$con->prepare($query);
             $statement->bind_param("s",$_POST['campusName'][$x]);
             $statement->execute();
@@ -125,7 +128,7 @@ if(isset($_POST['getFiles'])){
     $response->list=[];
     if($con=new mysqli($host,$username,$pass,$dbName)){
         $campus=$_POST['campusName'];
-        $query="SELECT approval.file,approval.date,approval.info,approval.froms FROM approval WHERE approval.office=?";
+        $query="SELECT approval.file,approval.date,approval.info,approval.froms FROM {$workflowSchema}approval WHERE approval.office=?";
         $statement=$con->prepare($query);
         $statement->bind_param("s",$campus);
         $statement->execute();

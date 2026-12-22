@@ -37,6 +37,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/../../../config/driver_config.php';
 require_once __DIR__ . '/../../db.php';
+require_once __DIR__ . '/database.php';
 
 date_default_timezone_set('Asia/Manila');
 
@@ -213,7 +214,14 @@ function deleteFileFromDrive($driveService, $fileId) {
     }
 }
 
-$con = new mysqli($host, $username, $pass, $dbName);
+try {
+    $con = useAccomplishmentDatabase(new mysqli($host, $username, $pass, $dbName));
+} catch (Exception $error) {
+    error_log($error->getMessage());
+    http_response_code(503);
+    echo json_encode(['status' => false, 'message' => 'The accomplishment database is unavailable.']);
+    exit;
+}
 if ($con->connect_error) {
     echo json_encode([
         'status' => false,
