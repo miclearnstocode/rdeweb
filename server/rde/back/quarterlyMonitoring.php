@@ -267,7 +267,7 @@ if ($action === 'fetch' || $action === 'search_monitoring') {
     $activityCount = (int)($actStmt->get_result()->fetch_assoc()['total'] ?? 0);
 
     // Publications - simple count
-    $pubQuery = "SELECT COUNT(id) as totalPublication FROM publications";
+    $pubQuery = "SELECT COUNT(id) as totalPublication FROM `rde_quarterlymonitoring`.`publications`";
     $pubStmt = $conn->prepare($pubQuery);
     $pubStmt->execute();
     $publicationsCount = (int)($pubStmt->get_result()->fetch_assoc()['totalPublication'] ?? 0);
@@ -285,7 +285,7 @@ if ($action === 'fetch' || $action === 'search_monitoring') {
 
     // 2. External Levels (International, National, Regional)
     $presExtQuery = "SELECT COUNT(DISTINCT pr.id) as totalExt 
-                     FROM presentation_research pr
+                     FROM `rde_quarterlymonitoring`.`presentation_research` pr
                      INNER JOIN researchfile rf ON pr.research_id = rf.id";
     $presExtStmt = $conn->prepare($presExtQuery);
     $presExtStmt->execute();

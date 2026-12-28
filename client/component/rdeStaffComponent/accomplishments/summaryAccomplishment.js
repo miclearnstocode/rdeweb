@@ -1,4 +1,11 @@
 import { $, Waiting } from "../../../lib/lib.js";
+import {
+    createRejectionReasonBanner,
+    createReviewActions,
+    createRoleBadge,
+    createStatusBadge,
+    createStatusFilterBar
+} from "../../otherComponent/submissionReview.js";
 import { onGoingResearch } from "./reports/onGoingRes.js";
 import { completedResearch } from "./reports/completedRes.js";
 import { conductedResearch } from "./reports/conductedRes.js";
@@ -126,26 +133,41 @@ function reportDetails(report, summaryLabel = 'Report details and attachments') 
     return details;
 }
 
-function ReportHistory() {
+function ReportHistory(onReviewed = null) {
     const page = element('section', '', {
         height: '100%', minHeight: '0', overflow: 'auto', padding: '24px',
-        colorScheme: 'light', background: '#fff', color: '#0f172a', fontFamily: 'Inter, Segoe UI, sans-serif'
+        colorScheme: 'light', background: '#f8fafc', color: '#0f172a', fontFamily: 'Inter, Segoe UI, sans-serif'
     });
-    const status = element('p');
+    const status = element('p', '', {
+        margin: '12px 0', fontSize: '13.5px', color: '#475569', minHeight: '20px'
+    });
     status.setAttribute('role', 'status');
-    const list = element('div', '', { display: 'grid', gap: '12px' });
+    const filterBar = element('div', '', {
+        display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '14px'
+    });
+    const list = element('div', '', { display: 'grid', gap: '14px' });
     const refresh = button('Refresh reports');
+    Object.assign(refresh.style, { fontWeight: '600', fontSize: '13px' });
     const heading = element('header', '', {
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap'
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap',
+        paddingBottom: '16px', borderBottom: '1px solid #e2e8f0'
     });
-    const headingText = element('h2', 'Submitted accomplishment reports', {
-        fontSize: '1.4rem', fontWeight: '600', margin: '0'
+    const headingGroup = element('div', '', { display: 'grid', gap: '4px' });
+    const headingText = element('h2', 'Submitted Accomplishment Reports', {
+        fontSize: '1.3rem', fontWeight: '700', margin: '0', color: '#0f172a'
     });
+    const headingSub = element('p', 'Review submissions from Research Chairs, Extension Chairs, Center Directors, and Faculty.', {
+        fontSize: '13px', margin: '0', color: '#64748b'
+    });
+    headingGroup.append(headingText, headingSub);
     const navigation = element('div', '', { display: 'flex', gap: '8px', flexWrap: 'wrap' });
     navigation.append(refresh);
-    heading.append(headingText, navigation);
-    Object.assign(heading.style, { paddingBottom: '16px', borderBottom: '1px solid #e2e8f0' });
-    page.append(heading, status);
+    heading.append(headingGroup, navigation);
+    page.append(heading, filterBar, status);
+
+    let reports = [];
+    let activeFilter = 'all';
+    let latestLoad = 0;
 
     const run = async (control, task) => {
         control.disabled = true;
@@ -161,63 +183,87 @@ function ReportHistory() {
 
     const renderReport = (report) => {
         const card = element('article', '', {
-            border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px', background: '#f8fafc'
+            border: '1px solid #e2e8f0',
+            borderRadius: '14px',
+            padding: '18px 20px',
+            background: '#ffffff',
+            boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)'
         });
-        const title = element('h3', report.title, { fontSize: '1rem', margin: '0 0 8px', overflowWrap: 'anywhere' });
-        const statusText = { pending: 'Pending review', accepted: 'Accepted', rejected: 'Rejected' }[report.status];
-        const role = report.submitter_role === 'research_chair' ? 'Research Chair' : 'Faculty';
-        const byline = report.submitter_name + ' (' + role + ') · ' +
-            (report.category ? report.category.toUpperCase() + ' · ' : '');
-        card.append(title, element('p', byline + report.reporting_period + ' · ' + statusText, { color: '#475569' }));
-        card.append(reportDetails(report));
+        const topRow = element('div', '', {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: '12px',
+            flexWrap: 'wrap',
+            marginBottom: '10px'
+        });
+        const title = element('h3', report.title, {
+            fontSize: '1.02rem', fontWeight: '700', margin: '0', color: '#0f172a', overflowWrap: 'anywhere'
+        });
+        topRow.append(title, createStatusBadge(report.status));
+
+        const meta = element('div', '', {
+            display: 'flex', gap: '8px', flexWrap: 'wrap', alignItems: 'center',
+            marginBottom: '12px', fontSize: '13px', color: '#475569'
+        });
+
+        const rolePill = createRoleBadge(report.submitter_role);
+        meta.append(
+            element('strong', report.submitter_name || 'Unknown', { color: '#1e293b' }),
+            rolePill,
+            element('span', '· ' + (report.category ? report.category.toUpperCase() + ' · ' : '') + report.reporting_period)
+        );
+
+        card.append(topRow, meta, reportDetails(report));
+
         if (report.rejection_reason) {
-            card.append(element('p', 'Rejection reason: ' + report.rejection_reason, {
-                color: '#991b1b', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', marginTop: '12px'
-            }));
+            card.append(createRejectionReasonBanner(report.rejection_reason));
         }
+
         if (report.status === 'pending') {
-            const actions = element('div', '', { display: 'flex', gap: '8px', flexWrap: 'wrap', marginTop: '12px' });
-            const accept = button('Accept', true);
-            const reject = button('Reject');
-            const rejection = element('form', '', { marginTop: '12px' });
-            rejection.hidden = true;
-            const send = button('Confirm rejection', true);
-            send.type = 'submit';
-            rejection.append(field('Reason for rejection', 'reason', 2000, true), send);
-            const save = async (decision, data = new FormData()) => {
-                accept.disabled = reject.disabled = send.disabled = true;
+            const save = async (decision, reason = '') => {
+                const data = new FormData();
+                data.set('id', report.id);
+                data.set('decision', decision);
+                if (reason) data.set('reason', reason);
+                status.textContent = '';
                 try {
-                    data.set('id', report.id);
-                    data.set('decision', decision);
                     const result = await request('review', data);
                     await loadReports(result.message);
-                } finally {
-                    accept.disabled = reject.disabled = send.disabled = false;
+                    if (typeof onReviewed === 'function') onReviewed();
+                } catch (error) {
+                    status.textContent = error.message;
                 }
             };
-            accept.addEventListener('click', () => run(accept, () => save('accepted')));
-            reject.addEventListener('click', () => {
-                rejection.hidden = !rejection.hidden;
-                if (!rejection.hidden) rejection.elements.reason.focus();
-            });
-            rejection.addEventListener('submit', (event) => {
-                event.preventDefault();
-                run(send, () => save('rejected', new FormData(rejection)));
-            });
-            actions.append(accept, reject);
-            card.append(actions, rejection);
+            card.append(createReviewActions({
+                onAccept: () => save('accepted'),
+                onReject: (reason) => save('rejected', reason)
+            }));
         }
         return card;
     };
 
-    let reports = [];
-    let latestLoad = 0;
+    const renderFilters = () => {
+        filterBar.replaceChildren(createStatusFilterBar({
+            items: reports,
+            getStatus: (r) => r.status,
+            activeFilter,
+            onChange: (key) => {
+                activeFilter = key;
+                renderFilters();
+                renderList();
+            }
+        }));
+    };
 
     const renderList = () => {
-        const visible = reports;
+        const visible = activeFilter === 'all' ? reports : reports.filter(r => r.status === activeFilter);
         list.replaceChildren(...visible.map(renderReport));
         if (!visible.length) {
-            list.append(element('p', 'No reports submitted yet.', { color: '#64748b' }));
+            list.append(element('p', activeFilter === 'all' ? 'No reports submitted yet.' : `No ${activeFilter} reports.`, {
+                color: '#64748b', padding: '24px', textAlign: 'center', background: '#fff',
+                borderRadius: '12px', border: '1px dashed #cbd5e1'
+            }));
         }
     };
 
@@ -226,7 +272,8 @@ function ReportHistory() {
         status.textContent = message || 'Loading reports…';
         const result = await request('list');
         if (load !== latestLoad) return;
-        reports = result.reports;
+        reports = result.reports || [];
+        renderFilters();
         renderList();
         status.textContent = message;
     }
@@ -237,6 +284,223 @@ function ReportHistory() {
     return page;
 }
 
+function parseSubmittedFields(formFieldsJson) {
+    const map = new Map();
+    if (!formFieldsJson) return map;
+    let pairs = [];
+    try {
+        pairs = typeof formFieldsJson === 'string' ? JSON.parse(formFieldsJson) : formFieldsJson;
+    } catch {
+        return map;
+    }
+    if (!Array.isArray(pairs)) return map;
+    for (const pair of pairs) {
+        if (!Array.isArray(pair) || pair.length < 2) continue;
+        const normKey = String(pair[0]).toLowerCase().replace(/[^a-z0-9]/g, '');
+        const val = String(pair[1] ?? '').trim();
+        if (!normKey || !val) continue;
+        map.set(normKey, map.has(normKey) ? map.get(normKey) + ', ' + val : val);
+    }
+    return map;
+}
+
+function resolveFieldValue(fieldMap, headerName) {
+    const normHeader = headerName.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!normHeader) return '';
+    if (fieldMap.has(normHeader)) return fieldMap.get(normHeader);
+
+    const aliases = {
+        researchers: ['researcher', 'authors', 'author', 'proponents', 'proponent', 'faculty', 'presenters', 'presenter', 'nameoffaculty', 'participant', 'participants'],
+        authors: ['author', 'researchers', 'researcher', 'faculty'],
+        datestarted: ['startdate', 'from', 'datefrom'],
+        datecompleted: ['completeddate', 'enddate', 'dateto', 'completiondate'],
+        duration: ['period', 'timeframe'],
+        budget: ['amount', 'cost', 'approvedbudget', 'totalbudget', 'projectcost'],
+        fundsource: ['fundingsource', 'sourceoffunds', 'sourceoffund', 'fundingagency'],
+        venue: ['location', 'place', 'conferencevenue'],
+        date: ['dateconducted', 'dateattended', 'publicationdate', 'datepublished', 'datepresented', 'dategranted', 'datefiled'],
+        title: ['programprojectstudytitle', 'researchtitle', 'projecttitle', 'activitytitle', 'titleofpaper', 'titleoftraining'],
+        type: ['category', 'classification', 'papertype', 'iptype', 'nature'],
+        journal: ['journalname', 'publication', 'publisher'],
+        beneficiaries: ['beneficiary', 'targetbeneficiaries'],
+        remarks: ['notes', 'description', 'comments']
+    };
+
+    const candidates = aliases[normHeader] || [];
+    for (const key of candidates) {
+        if (fieldMap.has(key)) return fieldMap.get(key);
+    }
+    for (const [key, val] of fieldMap.entries()) {
+        if (normHeader.includes(key) || key.includes(normHeader)) {
+            return val;
+        }
+    }
+    return '';
+}
+
+async function openEmbeddedFileModal(report, triggerBtn = null) {
+    if (triggerBtn) {
+        triggerBtn.disabled = true;
+        triggerBtn.textContent = 'Loading…';
+    }
+    try {
+        const form = new FormData();
+        form.set('id', report.id);
+        const payload = await request('detail', form);
+        const attachments = Array.isArray(payload.attachments) ? payload.attachments : [];
+
+        const overlay = document.createElement('div');
+        Object.assign(overlay.style, {
+            position: 'fixed',
+            inset: '0',
+            zIndex: '10060',
+            backgroundColor: 'rgba(15, 23, 42, 0.65)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '20px'
+        });
+
+        const dialog = document.createElement('div');
+        Object.assign(dialog.style, {
+            width: 'min(1080px, 95vw)',
+            height: 'min(860px, 90vh)',
+            backgroundColor: '#ffffff',
+            borderRadius: '16px',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            boxShadow: '0 25px 60px rgba(15, 23, 42, 0.3)',
+            fontFamily: 'Inter, Segoe UI, sans-serif'
+        });
+
+        const header = document.createElement('div');
+        Object.assign(header.style, {
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '12px',
+            padding: '14px 20px',
+            borderBottom: '1px solid #e2e8f0',
+            backgroundColor: '#f8fafc'
+        });
+
+        const titleWrap = document.createElement('div');
+        const heading = element('h3', report.title || 'Attached File', {
+            margin: '0',
+            fontSize: '15px',
+            fontWeight: '700',
+            color: '#0f172a'
+        });
+        const subtitle = element('p', attachments.length ? `${attachments.length} attached ${attachments.length === 1 ? 'file' : 'files'}` : 'No files attached', {
+            margin: '2px 0 0',
+            fontSize: '12.5px',
+            color: '#64748b'
+        });
+        titleWrap.append(heading, subtitle);
+
+        const headerActions = document.createElement('div');
+        Object.assign(headerActions.style, { display: 'flex', alignItems: 'center', gap: '8px' });
+        const downloadLink = document.createElement('a');
+        downloadLink.textContent = 'Download';
+        Object.assign(downloadLink.style, {
+            padding: '7px 12px',
+            borderRadius: '8px',
+            border: '1px solid #cbd5e1',
+            backgroundColor: '#ffffff',
+            color: '#1e293b',
+            fontSize: '12.5px',
+            fontWeight: '600',
+            textDecoration: 'none',
+            display: attachments.length ? 'inline-block' : 'none'
+        });
+        const closeBtn = button('Close');
+        Object.assign(closeBtn.style, { fontSize: '12.5px', fontWeight: '600' });
+        closeBtn.addEventListener('click', () => overlay.remove());
+        headerActions.append(downloadLink, closeBtn);
+        header.append(titleWrap, headerActions);
+
+        const tabsBar = document.createElement('div');
+        Object.assign(tabsBar.style, {
+            display: attachments.length > 1 ? 'flex' : 'none',
+            gap: '8px',
+            flexWrap: 'wrap',
+            padding: '10px 20px',
+            borderBottom: '1px solid #e2e8f0',
+            backgroundColor: '#ffffff'
+        });
+
+        const body = document.createElement('div');
+        Object.assign(body.style, {
+            flex: '1',
+            minHeight: '0',
+            backgroundColor: '#f1f5f9',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+        });
+
+        if (!attachments.length) {
+            body.append(element('p', 'No files were attached to this submission.', {
+                color: '#64748b',
+                fontSize: '14px'
+            }));
+        } else {
+            const iframe = document.createElement('iframe');
+            Object.assign(iframe.style, {
+                width: '100%',
+                height: '100%',
+                border: 'none',
+                backgroundColor: '#ffffff'
+            });
+            body.append(iframe);
+
+            const selectFile = (idx) => {
+                const file = attachments[idx];
+                const viewUrl = `/accomplishment-report-file/${report.id}/${idx}`;
+                iframe.src = viewUrl;
+                iframe.title = file?.name || 'Attachment preview';
+                downloadLink.href = viewUrl;
+                downloadLink.download = file?.name || 'attachment';
+
+                Array.from(tabsBar.children).forEach((tab, tabIdx) => {
+                    const active = tabIdx === idx;
+                    tab.style.backgroundColor = active ? '#1d4ed8' : '#ffffff';
+                    tab.style.color = active ? '#ffffff' : '#334155';
+                    tab.style.borderColor = active ? '#1d4ed8' : '#cbd5e1';
+                });
+            };
+
+            attachments.forEach((file, idx) => {
+                const tab = button(file.name || `File ${idx + 1}`, idx === 0);
+                Object.assign(tab.style, {
+                    padding: '6px 12px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    borderRadius: '999px'
+                });
+                tab.addEventListener('click', () => selectFile(idx));
+                tabsBar.append(tab);
+            });
+
+            selectFile(0);
+        }
+
+        dialog.append(header, tabsBar, body);
+        overlay.append(dialog);
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+        document.body.append(overlay);
+    } catch (error) {
+        alert(error.message || 'Unable to load the attached file.');
+    } finally {
+        if (triggerBtn) {
+            triggerBtn.disabled = false;
+            triggerBtn.textContent = 'View File';
+        }
+    }
+}
+
 function populateSubmissionTable(tableBody, records, category, message = 'No reports submitted yet.') {
     const table = tableBody.closest('table');
     const headers = table?.tHead?.rows[0];
@@ -244,7 +508,7 @@ function populateSubmissionTable(tableBody, records, category, message = 'No rep
     const width = Array.from(headers.cells).reduce((sum, cell) => sum + cell.colSpan, 0);
     const cellStyle = {
         padding: '12px', color: '#0f172a', background: '#fff', borderBottom: '1px solid #e2e8f0',
-        verticalAlign: 'top', whiteSpace: 'normal', overflowWrap: 'anywhere'
+        verticalAlign: 'top', whiteSpace: 'normal', overflowWrap: 'anywhere', fontSize: '13px'
     };
     if (!records.length) {
         const row = element('tr');
@@ -256,28 +520,69 @@ function populateSubmissionTable(tableBody, records, category, message = 'No rep
     }
 
     const titleColumn = ['attended', 'facilities'].includes(category) ? 2 : 1;
-    const statuses = { pending: 'Pending review', accepted: 'Accepted', rejected: 'Rejected' };
     const columnNames = Array.from(headers.cells).flatMap(cell =>
         Array(cell.colSpan).fill(cell.textContent.trim().toLowerCase()));
+
     tableBody.replaceChildren(...records.map((report, index) => {
         const row = element('tr');
-        const status = statuses[report.status] ?? report.status;
+        const fieldMap = parseSubmittedFields(report.form_fields);
+
         for (let column = 0; column < width; column++) {
             const hasNumber = category !== 'ip' && column === 0;
-            const name = columnNames[column];
+            const name = columnNames[column] || '';
+            const normName = name.replace(/[^a-z0-9]/g, '');
             const cell = element('td', hasNumber ? String(index + 1) : '—', cellStyle);
+
             if (column === titleColumn) {
-                const details = reportDetails(report, report.title);
-                const review = element('p', report.reporting_period + ' · ' + status, { margin: '8px 0' });
+                const titleBlock = element('div', '', { display: 'grid', gap: '6px' });
+                titleBlock.append(element('div', report.title || 'Untitled', {
+                    fontWeight: '600',
+                    color: '#0f172a',
+                    lineHeight: '1.4'
+                }));
+                const metaRow = element('div', '', {
+                    display: 'flex',
+                    gap: '8px',
+                    alignItems: 'center',
+                    flexWrap: 'wrap'
+                });
+                metaRow.append(
+                    element('span', report.reporting_period || '', { fontSize: '12px', color: '#64748b' }),
+                    createStatusBadge(report.status)
+                );
+                titleBlock.append(metaRow);
                 if (report.rejection_reason) {
-                    review.append(element('span', ' · ' + report.rejection_reason, { color: '#991b1b' }));
+                    titleBlock.append(createRejectionReasonBanner(report.rejection_reason, true));
                 }
-                details.insertBefore(review, details.children[1] ?? null);
-                cell.replaceChildren(details);
-            } else if (name === 'status' || name === 'review status') {
-                cell.textContent = status;
-            } else if (name === 'remarks' && report.rejection_reason) {
+                cell.replaceChildren(titleBlock);
+            } else if (normName === 'status' || normName === 'reviewstatus' || normName === 'actions') {
+                cell.replaceChildren(createStatusBadge(report.status));
+            } else if (normName === 'files' || normName === 'attachments' || normName === 'supportingdocs') {
+                const viewFileBtn = button('View File');
+                Object.assign(viewFileBtn.style, {
+                    padding: '5px 12px',
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    borderRadius: '8px',
+                    background: '#eff6ff',
+                    color: '#1d4ed8',
+                    borderColor: '#bfdbfe',
+                    whiteSpace: 'nowrap'
+                });
+                viewFileBtn.addEventListener('click', () => openEmbeddedFileModal(report, viewFileBtn));
+                cell.replaceChildren(viewFileBtn);
+            } else if (normName === 'remarks' && report.rejection_reason) {
                 cell.textContent = report.rejection_reason;
+                cell.style.color = '#991b1b';
+            } else if (!hasNumber) {
+                let value = resolveFieldValue(fieldMap, name);
+                if (value && normName.includes('budget')) {
+                    const num = Number(String(value).replace(/[^0-9.-]/g, ''));
+                    if (Number.isFinite(num) && num > 0) {
+                        value = '₱' + num.toLocaleString('en-PH', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+                    }
+                }
+                if (value) cell.textContent = value;
             }
             row.append(cell);
         }
@@ -596,7 +901,7 @@ const AccomplishmentSummary = (submitter = false) => {
                     flexDirection: 'column',
                     gap: '12px',
                     cursor: 'pointer',
-                    border: '1px solid #333',
+                    border: '1px solid #e2e8f0',
                     transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
                     position: 'relative',
                     overflow: 'hidden',
@@ -619,7 +924,7 @@ const AccomplishmentSummary = (submitter = false) => {
                     type3: 'mouseleave',
                     method3: (e) => {
                         e.currentTarget.style.transform = 'translateY(0)'
-                        e.currentTarget.style.borderColor = '#333'
+                        e.currentTarget.style.borderColor = '#e9ecef'
                         e.currentTarget.style.boxShadow = 'none'
                         const overlay = e.currentTarget.querySelector('.stat-overlay')
                         if (overlay) overlay.style.opacity = '0'
@@ -848,7 +1153,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -971,7 +1276,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1093,7 +1398,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1215,7 +1520,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1337,7 +1642,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1459,7 +1764,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1581,7 +1886,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1703,7 +2008,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1825,7 +2130,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -1947,7 +2252,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -2069,7 +2374,7 @@ const AccomplishmentSummary = (submitter = false) => {
                             height: '90vh',
                             maxHeight: '90vh',
                             borderRadius: '20px',
-                            border: '1px solid #333',
+                            border: '1px solid #e2e8f0',
                             boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
                             display: 'flex',
                             flexDirection: 'column',
@@ -2704,6 +3009,100 @@ const AccomplishmentSummary = (submitter = false) => {
                     child: [
                         submitter ? null : $({
                             tag: 'button',
+                            att: { className: 'summary-review-btn' },
+                            style: {
+                                padding: '8px 16px',
+                                backgroundColor: '#eff6ff',
+                                border: '1px solid #bfdbfe',
+                                borderRadius: '8px',
+                                color: '#1d4ed8',
+                                fontSize: '13px',
+                                fontWeight: '600',
+                                cursor: 'pointer',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '8px',
+                                transition: 'all 0.2s ease'
+                            },
+                            child: [
+                                $({ tag: 'span', att: { className: 'fa-solid fa-inbox' }, style: { fontSize: '13px' } }),
+                                $({ tag: 'span', text: 'Review Submissions' }),
+                                $({
+                                    tag: 'span',
+                                    att: { className: 'summary-pending-badge' },
+                                    text: '0',
+                                    style: {
+                                        display: 'none',
+                                        padding: '1px 7px',
+                                        borderRadius: '999px',
+                                        backgroundColor: '#dc2626',
+                                        color: '#ffffff',
+                                        fontSize: '11px',
+                                        fontWeight: '700'
+                                    },
+                                    elementHandler: async (badge) => {
+                                        try {
+                                            const res = await request('list');
+                                            const pending = (res.reports || []).filter(r => r.status === 'pending').length;
+                                            if (pending > 0) {
+                                                badge.textContent = String(pending);
+                                                badge.style.display = 'inline-block';
+                                            }
+                                        } catch {
+                                            // Ignore badge load error
+                                        }
+                                    }
+                                })
+                            ],
+                            event: {
+                                type: 'click',
+                                method: () => {
+                                    const overlay = document.createElement('div');
+                                    Object.assign(overlay.style, {
+                                        position: 'fixed', inset: '0', zIndex: '10050',
+                                        backgroundColor: 'rgba(15, 23, 42, 0.55)', backdropFilter: 'blur(3px)',
+                                        display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px'
+                                    });
+                                    const dialog = document.createElement('div');
+                                    Object.assign(dialog.style, {
+                                        width: 'min(1040px, 96vw)', height: 'min(860px, 92vh)',
+                                        backgroundColor: '#f8fafc', borderRadius: '18px',
+                                        overflow: 'hidden', display: 'flex', flexDirection: 'column',
+                                        boxShadow: '0 25px 60px rgba(15, 23, 42, 0.28)'
+                                    });
+                                    const topBar = document.createElement('div');
+                                    Object.assign(topBar.style, {
+                                        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                                        padding: '12px 20px', backgroundColor: '#ffffff', borderBottom: '1px solid #e2e8f0'
+                                    });
+                                    const label = element('span', 'RDE Office · Accomplishment Submissions', {
+                                        fontWeight: '700', fontSize: '14px', color: '#1e293b'
+                                    });
+                                    const closeBtn = button('Close');
+                                    closeBtn.addEventListener('click', () => overlay.remove());
+                                    topBar.append(label, closeBtn);
+                                    const bodyWrap = document.createElement('div');
+                                    Object.assign(bodyWrap.style, { flex: '1', minHeight: '0', overflow: 'hidden' });
+                                    bodyWrap.append(ReportHistory(() => {
+                                        fetchSummaryData();
+                                        const badge = mainContainer?.querySelector('.summary-pending-badge');
+                                        if (badge) {
+                                            request('list').then(res => {
+                                                const pending = (res.reports || []).filter(r => r.status === 'pending').length;
+                                                badge.textContent = String(pending);
+                                                badge.style.display = pending > 0 ? 'inline-block' : 'none';
+                                            }).catch(() => {});
+                                        }
+                                    }));
+                                    dialog.append(topBar, bodyWrap);
+                                    overlay.append(dialog);
+                                    overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+                                    document.body.append(overlay);
+                                }
+                            }
+                        }),
+                        submitter ? null : $({
+                            tag: 'button',
                             att: { className: 'summary-export-btn' },
                             style: {
                                 padding: '8px 16px',
@@ -2802,7 +3201,9 @@ const AccomplishmentSummary = (submitter = false) => {
         style: {
             width: '100%',
             height: '100%',
-            backgroundColor: submitter ? '#fff' : '#f8f9fa',
+            backgroundColor: '#ffffff',
+            border: '1px solid #e9ecef',
+            borderRadius: '12px',
             display: 'flex',
             flexDirection: 'column',
             overflow: 'hidden',
@@ -2823,36 +3224,7 @@ const AccomplishmentSummary = (submitter = false) => {
 }
 
 export const SummaryAccomplishment = () => {
-    const summary = AccomplishmentSummary();
-    const container = $({
-        tag: 'div',
-        style: { height: '100%', display: 'flex', flexDirection: 'column', minHeight: '0' }
-    });
-    const content = $({ tag: 'div', style: { flex: '1 1 0', minHeight: '0' } });
-    const controls = $({
-        tag: 'div',
-        style: { display: 'flex', gap: '8px', padding: '10px 24px', background: '#fff', borderBottom: '1px solid #e2e8f0' }
-    });
-    const overviewButton = $({ tag: 'button', text: 'Overview', att: { type: 'button', className: 'btn btn-outline-primary', 'aria-pressed': 'true' } });
-    const reviewButton = $({ tag: 'button', text: 'Review submissions', att: { type: 'button', className: 'btn btn-outline-primary', 'aria-pressed': 'false' } });
-    let review;
-    const show = (showReview) => {
-        if (showReview && !review) {
-            review = ReportHistory();
-            content.append(review);
-        }
-        summary.hidden = showReview;
-        summary.style.display = showReview ? 'none' : 'flex';
-        if (review) review.hidden = !showReview;
-        overviewButton.setAttribute('aria-pressed', String(!showReview));
-        reviewButton.setAttribute('aria-pressed', String(showReview));
-    };
-    overviewButton.addEventListener('click', () => show(false));
-    reviewButton.addEventListener('click', () => show(true));
-    controls.append(overviewButton, reviewButton);
-    content.append(summary);
-    container.append(controls, content);
-    return container;
+    return AccomplishmentSummary();
 };
 
 export const AccomplishmentSubmissionPage = () => AccomplishmentSummary(true);

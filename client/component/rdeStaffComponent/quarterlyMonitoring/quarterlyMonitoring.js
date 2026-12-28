@@ -1,4 +1,11 @@
 import { $, Waiting } from "../../../lib/lib.js"
+import {
+    createRejectionReasonBanner,
+    createReviewActions,
+    createRoleBadge,
+    createStatusBadge,
+    createStatusFilterBar
+} from "../../otherComponent/submissionReview.js"
 import { Publication } from "./publication.js";
 import { PresentationResearch } from "./presentationResearch.js";
 import { PatentUM } from "./patentUM.js";
@@ -727,7 +734,25 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                                 }
                             }
                         }
-                    })
+                    }),
+                    submissionMode && item.submissionStatus === 'rejected' && item.rejectionReason ? $({
+                        tag: 'div',
+                        text: 'Reason: ' + item.rejectionReason,
+                        style: {
+                            marginTop: '6px',
+                            padding: '6px 8px',
+                            borderRadius: '6px',
+                            backgroundColor: '#fef2f2',
+                            border: '1px solid #fecaca',
+                            color: '#991b1b',
+                            fontSize: '11px',
+                            lineHeight: '1.4',
+                            textAlign: 'left',
+                            maxWidth: '220px',
+                            whiteSpace: 'normal',
+                            overflowWrap: 'anywhere'
+                        }
+                    }) : null
                 ]
             })
         )
@@ -1724,21 +1749,23 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '24px',
-            backgroundColor: 'rgba(0, 0, 0, 0.5)'
+            padding: '20px',
+            backgroundColor: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(3px)'
         })
 
         const dialog = document.createElement('section')
         Object.assign(dialog.style, {
             display: 'flex',
             flexDirection: 'column',
-            width: 'min(1200px, 96vw)',
-            height: 'min(900px, 92vh)',
+            width: 'min(1100px, 96vw)',
+            height: 'min(860px, 92vh)',
             overflow: 'hidden',
-            borderRadius: '16px',
-            backgroundColor: '#ffffff',
+            borderRadius: '18px',
+            backgroundColor: '#f8fafc',
             color: '#0f172a',
-            fontFamily: 'Inter, Segoe UI, sans-serif'
+            fontFamily: 'Inter, Segoe UI, sans-serif',
+            boxShadow: '0 25px 60px rgba(15, 23, 42, 0.28)'
         })
 
         const header = document.createElement('header')
@@ -1746,12 +1773,20 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            padding: '16px 20px',
+            gap: '12px',
+            padding: '16px 22px',
+            backgroundColor: '#ffffff',
             borderBottom: '1px solid #e2e8f0'
         })
+        const headingWrap = document.createElement('div')
         const heading = document.createElement('h2')
-        heading.textContent = 'Quarterly report review'
-        heading.style.margin = '0'
+        heading.textContent = 'Quarterly Monitoring Submissions'
+        Object.assign(heading.style, { margin: '0', fontSize: '1.2rem', fontWeight: '700', color: '#0f172a' })
+        const subheading = document.createElement('p')
+        subheading.textContent = 'Review submissions from Research Chairs, Extension Chairs, Center Directors, and Faculty.'
+        Object.assign(subheading.style, { margin: '2px 0 0', fontSize: '13px', color: '#64748b' })
+        headingWrap.append(heading, subheading)
+
         const close = document.createElement('button')
         close.type = 'button'
         close.textContent = 'Close'
@@ -1760,43 +1795,44 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             border: '1px solid #cbd5e1',
             borderRadius: '8px',
             backgroundColor: '#ffffff',
+            color: '#334155',
+            fontWeight: '600',
+            fontSize: '13px',
             cursor: 'pointer'
         })
         close.addEventListener('click', () => modal.remove())
-        header.append(heading, close)
+        header.append(headingWrap, close)
+
+        const filterBar = document.createElement('div')
+        Object.assign(filterBar.style, {
+            display: 'flex',
+            gap: '8px',
+            flexWrap: 'wrap',
+            padding: '14px 22px 0'
+        })
 
         const message = document.createElement('p')
         message.setAttribute('role', 'status')
-        message.style.padding = '0 20px'
+        Object.assign(message.style, {
+            margin: '10px 22px 12px',
+            fontSize: '13.5px',
+            color: '#475569'
+        })
+
         const submissions = document.createElement('div')
         Object.assign(submissions.style, {
             display: 'grid',
             alignContent: 'start',
-            gap: '12px',
-            padding: '0 20px 20px',
+            gap: '14px',
+            padding: '0 22px 22px',
             overflowY: 'auto'
         })
-        dialog.append(header, message, submissions)
+        dialog.append(header, filterBar, message, submissions)
         modal.append(dialog)
+        modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove() })
         document.body.append(modal)
 
-        const makeButton = (text, primary = false) => {
-            const button = document.createElement('button')
-            button.type = 'button'
-            button.textContent = text
-            Object.assign(button.style, {
-                padding: '8px 14px',
-                border: `1px solid ${primary ? '#1d4ed8' : '#cbd5e1'}`,
-                borderRadius: '8px',
-                backgroundColor: primary ? '#1d4ed8' : '#ffffff',
-                color: primary ? '#ffffff' : '#1e293b',
-                cursor: 'pointer'
-            })
-            return button
-        }
-
-        const review = async (control, id, decision, reason = '') => {
-            control.disabled = true
+        const review = async (id, decision, reason = '') => {
             const formData = new FormData()
             formData.set('action', 'review_submission')
             formData.set('id', id)
@@ -1813,7 +1849,6 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             } catch (error) {
                 console.error('Error reviewing quarterly report:', error)
                 message.textContent = error.message || 'The review decision could not be saved.'
-                control.disabled = false
             }
         }
 
@@ -1821,23 +1856,55 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
             const card = document.createElement('article')
             Object.assign(card.style, {
                 border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '16px',
-                backgroundColor: '#f8fafc'
+                borderRadius: '14px',
+                padding: '18px 20px',
+                backgroundColor: '#ffffff',
+                boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)'
+            })
+            const topRow = document.createElement('div')
+            Object.assign(topRow.style, {
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'flex-start',
+                gap: '12px',
+                flexWrap: 'wrap',
+                marginBottom: '8px'
             })
             const title = document.createElement('h3')
             title.textContent = submission.title || 'Untitled project'
-            Object.assign(title.style, { margin: '0 0 8px', fontSize: '1rem' })
-            const role = submission.submitter_role === 'research_chair' ? 'Research Chair' : 'Faculty'
-            const summary = document.createElement('p')
-            summary.textContent = `${submission.submitter_name} (${role}) · ${submission.quarter} ${submission.year} · ${submission.submission_status}`
-            summary.style.color = '#475569'
+            Object.assign(title.style, { margin: '0', fontSize: '1.02rem', fontWeight: '700', color: '#0f172a' })
+
+            const statusPill = createStatusBadge(submission.submission_status)
+            topRow.append(title, statusPill)
+
+            const summary = document.createElement('div')
+            Object.assign(summary.style, {
+                display: 'flex',
+                gap: '8px',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                fontSize: '13px',
+                color: '#475569',
+                marginBottom: '12px'
+            })
+            const nameEl = document.createElement('strong')
+            nameEl.textContent = submission.submitter_name || 'Unknown'
+            nameEl.style.color = '#1e293b'
+            const rolePill = createRoleBadge(submission.submitter_role)
+            const quarterText = document.createElement('span')
+            quarterText.textContent = `· ${submission.quarter} ${submission.year}`
+            summary.append(nameEl, rolePill, quarterText)
+
             const fields = document.createElement('dl')
             Object.assign(fields.style, {
                 display: 'grid',
                 gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-                gap: '8px 16px',
-                margin: '12px 0'
+                gap: '10px 16px',
+                margin: '12px 0',
+                padding: '12px 14px',
+                borderRadius: '10px',
+                backgroundColor: '#f8fafc',
+                border: '1px solid #e2e8f0'
             })
             const values = [
                 ['Start date', submission.start_date || '—'],
@@ -1849,58 +1916,64 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                 ['Measures', submission.measures || '—']
             ]
             values.forEach(([label, value]) => {
+                const wrap = document.createElement('div')
                 const term = document.createElement('dt')
                 term.textContent = label
-                term.style.fontWeight = '700'
+                Object.assign(term.style, { fontWeight: '700', fontSize: '11.5px', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.03em' })
                 const description = document.createElement('dd')
                 description.textContent = value
-                Object.assign(description.style, { margin: '0', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
-                fields.append(term, description)
+                Object.assign(description.style, { margin: '2px 0 0', fontSize: '13.5px', color: '#0f172a', whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' })
+                wrap.append(term, description)
+                fields.append(wrap)
             })
-            card.append(title, summary, fields)
+            card.append(topRow, summary, fields)
 
             if (submission.submission_status === 'pending') {
-                const actions = document.createElement('div')
-                Object.assign(actions.style, { display: 'flex', gap: '8px', flexWrap: 'wrap' })
-                const accept = makeButton('Accept', true)
-                accept.addEventListener('click', () => review(accept, submission.id, 'accepted'))
-                const reject = makeButton('Reject')
-                const rejectionForm = document.createElement('form')
-                Object.assign(rejectionForm.style, { display: 'grid', gap: '8px', marginTop: '12px' })
-                rejectionForm.hidden = true
-                const reason = document.createElement('textarea')
-                reason.name = 'reason'
-                reason.required = true
-                reason.maxLength = 2000
-                reason.rows = 3
-                reason.placeholder = 'Enter a reason for rejection'
-                Object.assign(reason.style, {
-                    width: '100%',
-                    boxSizing: 'border-box',
-                    padding: '8px',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '8px'
-                })
-                const confirm = makeButton('Confirm rejection', true)
-                confirm.type = 'submit'
-                reject.addEventListener('click', () => {
-                    rejectionForm.hidden = !rejectionForm.hidden
-                    if (!rejectionForm.hidden) reason.focus()
-                })
-                rejectionForm.addEventListener('submit', (event) => {
-                    event.preventDefault()
-                    if (reason.value.trim()) review(confirm, submission.id, 'rejected', reason.value.trim())
-                })
-                actions.append(accept, reject)
-                rejectionForm.append(reason, confirm)
-                card.append(actions, rejectionForm)
+                card.append(createReviewActions({
+                    onAccept: () => review(submission.id, 'accepted'),
+                    onReject: (reason) => review(submission.id, 'rejected', reason)
+                }))
             } else if (submission.rejection_reason) {
-                const reason = document.createElement('p')
-                reason.textContent = `Rejection reason: ${submission.rejection_reason}`
-                reason.style.color = '#991b1b'
-                card.append(reason)
+                card.append(createRejectionReasonBanner(submission.rejection_reason))
             }
             return card
+        }
+
+        let allSubmissions = []
+        let activeFilter = 'all'
+
+        const renderFilters = () => {
+            filterBar.replaceChildren(createStatusFilterBar({
+                items: allSubmissions,
+                getStatus: (s) => s.submission_status,
+                activeFilter,
+                onChange: (key) => {
+                    activeFilter = key
+                    renderFilters()
+                    renderList()
+                }
+            }))
+        }
+
+        const renderList = () => {
+            const visible = activeFilter === 'all'
+                ? allSubmissions
+                : allSubmissions.filter(s => s.submission_status === activeFilter)
+            if (!visible.length) {
+                const empty = document.createElement('p')
+                empty.textContent = activeFilter === 'all' ? 'No quarterly reports submitted yet.' : `No ${activeFilter} reports.`
+                Object.assign(empty.style, {
+                    color: '#64748b',
+                    padding: '24px',
+                    textAlign: 'center',
+                    backgroundColor: '#ffffff',
+                    borderRadius: '12px',
+                    border: '1px dashed #cbd5e1'
+                })
+                submissions.replaceChildren(empty)
+                return
+            }
+            submissions.replaceChildren(...visible.map(createSubmissionCard))
         }
 
         async function loadSubmissions(statusMessage = '') {
@@ -1913,8 +1986,10 @@ export const QuarterlyMonitoringComponent = ({ submissionMode = false } = {}) =>
                 if (!response.ok || !result.success) {
                     throw new Error(result.message || 'Unable to load quarterly reports.')
                 }
-                submissions.replaceChildren(...result.submissions.map(createSubmissionCard))
-                message.textContent = statusMessage || (result.submissions.length
+                allSubmissions = result.submissions || []
+                renderFilters()
+                renderList()
+                message.textContent = statusMessage || (allSubmissions.length
                     ? 'Accept a report to add its data to the monitoring table, or reject it with a reason.'
                     : 'No quarterly reports have been submitted yet.')
             } catch (error) {

@@ -500,7 +500,7 @@ const encodeCenterChair = () => {
                                     message: `Successfully registered ${accountData.userType} account!`,
                                     type: 'success',
                                     confirmText: 'OK',
-                                    onConfirm: () => window.location.replace('/account/Login')
+                                    onConfirm: () => window.location.replace('/login')
                                 })
                             } else {
                                 ConfirmationModal({

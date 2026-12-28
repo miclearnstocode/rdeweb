@@ -1,6 +1,7 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 if(isset($_POST['upload'])){
-    if(move_uploaded_file($_FILES['file']['tmp_name'], 'local/' .$_FILES['file']['name'])){
+    if(storeSafeUpload($_FILES['file'] ?? [], __DIR__ . '/local')){
         echo 'okey';
     }else{
         echo 'failed';

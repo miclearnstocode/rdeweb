@@ -259,6 +259,25 @@ const LoginPanel = (prop) => {
                             }
                         },
                         child: [
+                            // Google Sign-In Error Banner (if redirected back with ?google=...)
+                            (() => {
+                                const gErr = new URLSearchParams(window.location.search).get('google')
+                                if (!gErr) return null
+                                return $({
+                                    tag: 'div',
+                                    att: { className: 'signup-alert signup-alert-error', role: 'alert' },
+                                    style: { marginBottom: '16px', textAlign: 'left' },
+                                    child: [
+                                        $({ tag: 'i', att: { className: 'fa-solid fa-circle-exclamation' }, style: { fontSize: '16px', marginTop: '2px', flexShrink: '0' } }),
+                                        $({
+                                            tag: 'span',
+                                            text: gErr === 'config'
+                                                ? 'Google sign-in is not configured. Add the Google OAuth web client ID and secret to the local .env file, then restart the PHP server.'
+                                                : 'Google sign-in did not complete. Use a verified @capsu.edu.ph account and try again.'
+                                        })
+                                    ]
+                                })
+                            })(),
                             // Username Field
                             $({
                                 tag: 'div',
@@ -607,6 +626,35 @@ const LoginPanel = (prop) => {
                                     }
                                 ]
                             }),
+                            // Divider
+                            $({
+                                tag: 'div',
+                                style: {
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '12px',
+                                    margin: '18px 0 14px',
+                                    color: '#94a3b8',
+                                    fontSize: '12.5px',
+                                    fontWeight: '600',
+                                    fontFamily: 'Inter, Segoe UI, sans-serif'
+                                },
+                                child: [
+                                    $({ tag: 'span', style: { flex: '1', height: '1px', backgroundColor: '#e2e8f0' } }),
+                                    $({ tag: 'span', text: 'OR' }),
+                                    $({ tag: 'span', style: { flex: '1', height: '1px', backgroundColor: '#e2e8f0' } })
+                                ]
+                            }),
+                            // Sign in with Google Button
+                            $({
+                                tag: 'button',
+                                att: { type: 'button', id: 'login-google-btn', className: 'signup-google-btn' },
+                                html: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Sign in with Google</span>',
+                                event: {
+                                    type: 'click',
+                                    method: () => window.location.assign('/auth/google/start?mode=login')
+                                }
+                            }),
                             // Sign Up Link
                             $({
                                 tag: 'div',
@@ -676,6 +724,8 @@ const LoginPanel = (prop) => {
 }
 
 const Signup = (prop) => {
+    const googleSignIn = () => window.location.assign('/auth/google/start')
+
     let email
     let center
     let campus
@@ -717,53 +767,28 @@ const Signup = (prop) => {
     ]
 
     // Modern Select Component (Used in Modal and Main Form)
-    const ModernSelect = ({ label, id, options, onchange }) => {
+    const ModernSelect = ({ label, id, options, onchange, icon = 'fa-solid fa-building-columns' }) => {
         return $({
             tag: 'div',
-            style: {
-                marginBottom: '1.25rem',
-                width: '100%'
-            },
+            att: { className: 'signup-field' },
             child: [
-                $({
+                label ? $({
                     tag: 'label',
-                    att: { for: id },
-                    text: label,
-                    style: {
-                        display: 'block',
-                        color: '#2c3e50',
-                        fontSize: '0.85rem',
-                        fontWeight: '600',
-                        marginBottom: '0.5rem',
-                        fontFamily: 'Inter, Segoe UI, sans-serif'
-                    }
-                }),
+                    att: { for: id, className: 'signup-label' },
+                    text: label
+                }) : null,
                 $({
                     tag: 'div',
-                    style: {
-                        position: 'relative',
-                        width: '100%'
-                    },
+                    att: { className: 'signup-input-wrap' },
                     child: [
                         $({
+                            tag: 'span',
+                            att: { className: 'signup-input-icon' },
+                            child: [$({ tag: 'i', att: { className: icon } })]
+                        }),
+                        $({
                             tag: 'select',
-                            att: { id: id, className: 'selectSign' },
-                            style: {
-                                width: '100%',
-                                padding: '12px 12px 12px 40px',
-                                backgroundColor: '#ffffff',
-                                border: '1px solid #dee2e6',
-                                borderRadius: '10px',
-                                color: '#2c3e50',
-                                fontSize: '0.95rem',
-                                outline: 'none',
-                                cursor: 'pointer',
-                                appearance: 'none',
-                                boxSizing: 'border-box',
-                                height: '52px',
-                                lineHeight: '1.2',
-                                transition: 'all 0.3s ease'
-                            },
+                            att: { id: id, className: 'signup-select' },
                             event: {
                                 type: 'change',
                                 method: onchange
@@ -776,88 +801,51 @@ const Signup = (prop) => {
         })
     }
 
-    // Modern Input without label (just placeholder)
-    const ModernInput = ({ type, id, placeholder, icon, onInput, required = true }) => {
+    // Modern Input with optional label and helper hint
+    const ModernInput = ({ type, id, label, placeholder, icon, onInput, required = true, autocomplete = 'off', hint = '' }) => {
         return $({
             tag: 'div',
-            style: {
-                marginBottom: '1.25rem',
-                width: '100%'
-            },
+            att: { className: 'signup-field' },
             child: [
+                label ? $({
+                    tag: 'label',
+                    att: { for: id, className: 'signup-label' },
+                    text: label
+                }) : null,
                 $({
                     tag: 'div',
-                    style: {
-                        position: 'relative',
-                        width: '100%'
-                    },
+                    att: { className: 'signup-input-wrap' },
                     child: [
-                        $({
+                        icon ? $({
                             tag: 'span',
-                            style: {
-                                position: 'absolute',
-                                left: '12px',
-                                top: '50%',
-                                transform: 'translateY(-50%)',
-                                color: '#6c757d',
-                                fontSize: '1rem',
-                                zIndex: '2'
-                            },
-                            child: [
-                                $({
-                                    tag: 'i',
-                                    att: { className: icon }
-                                })
-                            ]
-                        }),
+                            att: { className: 'signup-input-icon' },
+                            child: [$({ tag: 'i', att: { className: icon } })]
+                        }) : null,
                         $({
                             tag: 'input',
                             att: {
                                 type: type,
                                 id: id,
                                 name: id,
+                                className: 'signup-input',
                                 placeholder: placeholder,
                                 required: required,
-                                autocomplete: 'off'
+                                autocomplete: autocomplete
                             },
+                            style: icon ? {} : { paddingLeft: '14px' },
                             elementHandler: (el) => {
                                 el.addEventListener('input', (e) => {
                                     if (onInput) onInput(e.target.value)
                                 })
-                            },
-                            style: {
-                                width: '100%',
-                                padding: '12px 12px 12px 40px',
-                                backgroundColor: '#ffffff',
-                                border: '1px solid #dee2e6',
-                                borderRadius: '10px',
-                                color: '#2c3e50',
-                                fontSize: '0.95rem',
-                                outline: 'none',
-                                transition: 'all 0.3s ease',
-                                boxSizing: 'border-box'
-                            },
-                            event: {
-                                type: 'focus',
-                                method: (e) => {
-                                    e.target.style.borderColor = '#0d6efd'
-                                    e.target.style.boxShadow = '0 0 0 3px rgba(13, 110, 253, 0.1)'
-                                    const icon = e.target.parentElement.querySelector('span')
-                                    if (icon) icon.style.color = '#0d6efd'
-                                }
-                            },
-                            event: {
-                                type: 'blur',
-                                method: (e) => {
-                                    e.target.style.borderColor = '#dee2e6'
-                                    e.target.style.boxShadow = 'none'
-                                    const icon = e.target.parentElement.querySelector('span')
-                                    if (icon) icon.style.color = '#6c757d'
-                                }
                             }
                         })
                     ]
-                })
+                }),
+                hint ? $({
+                    tag: 'div',
+                    att: { className: 'signup-hint' },
+                    text: hint
+                }) : null
             ]
         })
     }
@@ -1209,462 +1197,471 @@ const Signup = (prop) => {
         }, 50);
     };
 
-    const getContainer = (container) => {
-        const form = $({
-            tag: 'form',
-            att: { id: 'signup-form', autocomplete: 'on' },
-            style: { width: '100%' },
-            event: {
-                type: 'submit',
-                method: (event) => {
-                    event.preventDefault()
-                    const submitBtn = document.getElementById('signup-submit-btn')
-                    if (submitBtn) submitBtn.click()
-                }
+    const buildMobileBrandHeader = () => $({
+        tag: 'div',
+        att: { className: 'auth-mobile-brand' },
+        child: [
+            $({ tag: 'img', att: { src: '/client/images/cap.png', alt: 'CAPSU Logo' } }),
+            $({
+                tag: 'div',
+                child: [
+                    $({ tag: 'div', att: { className: 'auth-mobile-brand-title' }, text: 'Capiz State University' }),
+                    $({ tag: 'div', att: { className: 'auth-mobile-brand-sub' }, text: 'Research, Development & Extension' })
+                ]
+            })
+        ]
+    })
+
+    const buildStepper = (activeStep) => $({
+        tag: 'div',
+        att: { className: 'signup-stepper' },
+        child: [
+            $({
+                tag: 'div',
+                att: { className: `signup-step ${activeStep > 1 ? 'is-done' : 'is-active'}` },
+                child: [
+                    $({
+                        tag: 'span',
+                        att: { className: 'signup-step-num' },
+                        html: activeStep > 1 ? '<i class="fa-solid fa-check"></i>' : '1'
+                    }),
+                    $({ tag: 'span', text: 'Verify Google' })
+                ]
+            }),
+            $({
+                tag: 'div',
+                att: { className: `signup-step-line ${activeStep > 1 ? 'is-done' : ''}` }
+            }),
+            $({
+                tag: 'div',
+                att: { className: `signup-step ${activeStep === 2 ? 'is-active' : ''}` },
+                child: [
+                    $({ tag: 'span', att: { className: 'signup-step-num' }, text: '2' }),
+                    $({ tag: 'span', text: 'Complete Profile' })
+                ]
+            })
+        ]
+    })
+
+    const buildCardFooter = () => $({
+        tag: 'div',
+        att: { className: 'auth-card-footer' },
+        child: [
+            $({
+                tag: 'div',
+                child: [
+                    document.createTextNode('Already have an account? '),
+                    $({ tag: 'a', att: { href: '/login' }, text: 'Sign in' })
+                ]
+            }),
+            $({
+                tag: 'div',
+                att: { className: 'auth-copyright' },
+                text: '© 2026 Capiz State University. All rights reserved.'
+            })
+        ]
+    })
+
+    const createGoogleSignupView = (cardBody) => {
+        let signupFirstName = ''
+        let signupLastName = ''
+        let signupUsername = ''
+        let signupRole = ''
+        let signupCampus = ''
+        let signupCenter = ''
+
+        const statusBox = $({
+            tag: 'div',
+            att: { id: 'google-signup-status', role: 'alert', className: 'signup-alert signup-alert-info' },
+            style: { display: 'none' }
+        })
+
+        const setStatus = (type, message) => {
+            if (!message) {
+                statusBox.style.display = 'none'
+                return
             }
+            const iconClass = type === 'error'
+                ? 'fa-solid fa-circle-exclamation'
+                : type === 'warning'
+                    ? 'fa-solid fa-triangle-exclamation'
+                    : 'fa-solid fa-circle-info'
+            statusBox.className = `signup-alert signup-alert-${type}`
+            statusBox.replaceChildren(
+                $({ tag: 'i', att: { className: iconClass }, style: { marginTop: '2px', flexShrink: '0' } }),
+                $({ tag: 'span', text: message })
+            )
+            statusBox.style.display = 'flex'
+        }
+
+        const accountAvatarEl = $({
+            tag: 'div',
+            att: { id: 'google-signup-avatar', className: 'signup-google-avatar' },
+            text: 'G'
+        })
+        const accountNameEl = $({
+            tag: 'span',
+            att: { id: 'google-signup-account-name', className: 'signup-google-name' },
+            text: 'Loading Google account…'
+        })
+        const accountEmailEl = $({
+            tag: 'div',
+            att: { id: 'google-signup-account-email', className: 'signup-google-email' },
+            text: 'Fetching verified @capsu.edu.ph email…'
         })
 
-        const infoText = $({
+        const selectedGoogleAccount = $({
             tag: 'div',
-            style: {
-                backgroundColor: '#e7f1ff',
-                borderLeft: '4px solid #0d6efd',
-                padding: '12px 16px',
-                borderRadius: '8px',
-                marginBottom: '1.5rem',
-                fontFamily: 'Inter, Segoe UI, sans-serif',
-                fontSize: '0.85rem',
-                color: '#0d5a8a',
-                display: 'flex',
-                textAlign: 'left',
-                alignItems: 'center',
-                gap: '10px'
-            },
-            child: [
-                $({
-                    tag: 'span',
-                    att: { className: 'fa-solid fa-info-circle' },
-                    style: {
-                        fontSize: '18px',
-                        color: '#0d6efd',
-                        flexShrink: '0'
-                    }
-                }),
-                $({
-                    tag: 'span',
-                    text: 'Sign up is available only for users whose email addresses have been registered by the RDE Office Admin. If you have not received a registration email, please contact the RDE Office.',
-                    style: {
-                        lineHeight: '1.5'
-                    }
-                })
-            ]
-        })
-
-        form.appendChild(infoText)
-
-        // Main UI - Display selected role and a button to change it
-        const roleDisplayContainer = $({
-            tag: 'div',
-            style: {
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                textAlign: 'left',
-                backgroundColor: '#f8f9fa',
-                padding: '12px 16px',
-                borderRadius: '12px',
-                marginBottom: '1.5rem'
-            },
+            att: { id: 'google-signup-account', className: 'signup-google-card' },
             child: [
                 $({
                     tag: 'div',
-                    style: { display: 'flex', flexDirection: 'column' },
+                    att: { className: 'signup-google-profile' },
                     child: [
+                        accountAvatarEl,
                         $({
-                            tag: 'span',
-                            text: 'Selected Role',
-                            style: { fontSize: '12px', color: '#6c757d', fontFamily: 'Inter, Segoe UI, sans-serif' }
-                        }),
-                        $({
-                            tag: 'span',
-                            att: { id: 'displayed-role-text' },
-                            text: 'None selected',
-                            style: { fontWeight: '600', fontSize: '15px', color: '#1a2a3a', fontFamily: 'Inter, Segoe UI, sans-serif' }
+                            tag: 'div',
+                            att: { className: 'signup-google-meta' },
+                            child: [
+                                $({
+                                    tag: 'div',
+                                    att: { className: 'signup-google-name-row' },
+                                    child: [
+                                        accountNameEl,
+                                        $({
+                                            tag: 'span',
+                                            att: { className: 'signup-verified-pill' },
+                                            html: '<i class="fa-solid fa-circle-check"></i> Verified'
+                                        })
+                                    ]
+                                }),
+                                accountEmailEl
+                            ]
                         })
                     ]
-                }),
-                $({
-                    tag: 'button',
-                    att: { id: 'open-role-modal-btn' },
-                    text: 'Choose Role',
-                    style: {
-                        padding: '8px 16px', borderRadius: '8px', border: 'none',
-                        backgroundColor: '#0d6efd', color: '#ffffff', cursor: 'pointer', fontWeight: '500', fontFamily: 'Inter, Segoe UI, sans-serif',
-                        transition: 'all 0.3s ease'
-                    },
-                    event: {
-                        type: 'click',
-                        method: (e) => {
-                            createRoleModal((role, centerVal, campusVal) => {
-                                userRole = role;
-                                center = centerVal;
-                                campus = campusVal;
-                                
-                                const displayText = document.getElementById('displayed-role-text');
-                                if(displayText) {
-                                    let text = role === 'research_chair' ? 'Research Campus Chair' : 'Research Center or Extension Chair';
-                                    if(campusVal) text += ` (${campusVal})`;
-                                    if(centerVal && centerVal !== 'Extension') text += ` (${centerVal})`;
-                                    if(centerVal === 'Extension') text += ` (Extension - ${campusVal})`;
-                                    displayText.innerText = text;
-                                }
-                            });
-                        }
-                    },
-                    mouseenter: (e) => { e.target.style.backgroundColor = '#0a58ca'; },
-                    mouseleave: (e) => { e.target.style.backgroundColor = '#0d6efd'; }
-                })
-            ]
-        });
-
-        form.appendChild(roleDisplayContainer);
-
-        // 1. Full Name - Full width
-        form.appendChild(ModernInput({
-            type: 'text',
-            id: 'signinput-fullname',
-            placeholder: 'Full name',
-            icon: 'fa-solid fa-user-circle',
-            onInput: (val) => get.fullName(val)
-        }))
-
-        // 2. Two column layout for remaining fields
-        const twoColumnContainer = $({
-            tag: 'div',
-            style: {
-                display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
-                gap: '1rem',
-                marginTop: '0.5rem'
-            },
-            child: [
-                $({
-                    tag: 'div',
-                    style: { width: '100%' },
-                    child: [
-                        ModernInput({
-                            type: 'email',
-                            id: 'signup-email',
-                            placeholder: 'Email Address',
-                            icon: 'fa-solid fa-envelope',
-                            onInput: (val) => get.email(val)
-                        }),
-                        ModernInput({
-                            type: 'text',
-                            id: 'signinput-Username',
-                            placeholder: 'Username',
-                            icon: 'fa-solid fa-user',
-                            onInput: (val) => get.username(val)
-                        })
-                    ]
-                }),
-                $({
-                    tag: 'div',
-                    style: { width: '100%' },
-                    child: [
-                        ModernPasswordInput({
-                            id: 'signup-password',
-                            placeholder: 'Password',
-                            icon: 'fa-solid fa-lock',
-                            onInput: (val) => get.password(val)
-                        }),
-                        ModernPasswordInput({
-                            id: 'signup-confirm-password',
-                            placeholder: 'Re-enter password',
-                            icon: 'fa-solid fa-lock',
-                            onInput: (val) => get.conPass(val)
-                        })
-                    ]
-                })
-            ]
-        })
-
-        form.appendChild(twoColumnContainer)
-        
-        // Submit Button
-        form.appendChild($({
-            tag: 'button',
-            att: {
-                type: 'submit',
-                id: 'signup-submit-btn'
-            },
-            text: 'Create Account',
-            style: {
-                width: '100%',
-                background: 'linear-gradient(135deg, #0d6efd, #0a58ca)',
-                border: 'none',
-                padding: '14px 24px',
-                fontSize: '1rem',
-                fontWeight: '600',
-                borderRadius: '10px',
-                cursor: 'pointer',
-                color: '#fff',
-                marginTop: '1.5rem',
-                transition: 'all 0.3s ease',
-                boxShadow: '0 2px 8px rgba(13, 110, 253, 0.3)'
-            },
-            event: {
-                type: 'click',
-                method: async (event) => {
-                    event.preventDefault()
-
-                    // IDEMPOTENCY LOCK: Check if a request is already ongoing
-                    if (isSubmitting) {
-                        console.warn("Request already in progress. Dropping duplicate click.");
-                        return;
-                    }
-                    isSubmitting = true; // Lock it
-
-                    // Save reference to the button to restore it later
-                    const submitBtn = document.getElementById('signup-submit-btn');
-                    const originalBtnText = submitBtn ? submitBtn.innerText : 'Create Account';
-                    
-                    if (submitBtn) {
-                        submitBtn.innerText = 'Creating...';
-                        submitBtn.style.opacity = '0.7';
-                        submitBtn.style.cursor = 'not-allowed';
-                    }
-
-                    if (userRole === undefined) {
-                        alert("Please select a role by clicking the 'Choose Role' button.")
-                        isSubmitting = false;
-                        if (submitBtn) {
-                            submitBtn.innerText = originalBtnText;
-                            submitBtn.style.opacity = '1';
-                            submitBtn.style.cursor = 'pointer';
-                        }
-                        return
-                    }
-
-                    if (userRole === 'research_chair') {
-                        if (campus === undefined) {
-                            alert("Please select a Campus inside the Role Selection modal.")
-                            isSubmitting = false;
-                            if (submitBtn) {
-                                submitBtn.innerText = originalBtnText;
-                                submitBtn.style.opacity = '1';
-                                submitBtn.style.cursor = 'pointer';
-                            }
-                            return
-                        }
-                    } else if (userRole === 'research_center_chair') {
-                        if (center === undefined) {
-                            alert("Please select a Research Center inside the Role Selection modal.")
-                            isSubmitting = false;
-                            if (submitBtn) {
-                                submitBtn.innerText = originalBtnText;
-                                submitBtn.style.opacity = '1';
-                                submitBtn.style.cursor = 'pointer';
-                            }
-                            return
-                        }
-                        if (center === 'Extension' && campus === undefined) {
-                            alert("Please select an Extension Campus inside the Role Selection modal.")
-                            isSubmitting = false;
-                            if (submitBtn) {
-                                submitBtn.innerText = originalBtnText;
-                                submitBtn.style.opacity = '1';
-                                submitBtn.style.cursor = 'pointer';
-                            }
-                            return
-                        }
-                    }
-
-                    if (email === undefined) { alert("E-Mail is missing..!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-                    if (fullName === undefined) { alert("Full name is missing..!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-                    if (username === undefined) { alert("Username is missing..!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-                    if (password === undefined) { alert("Password is missing..!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-                    if (password.length < 8) { alert("Please provide at least 8 characters password...!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-                    if (password !== conPass) { alert("Passwords do not match!"); isSubmitting = false; if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; } return; }
-
-                    const formData = new FormData()
-                    formData.append('auth', 'signup')
-
-                    if (userRole === 'research_chair') {
-                        formData.append('campus', campus.toUpperCase())
-                    } else if (userRole === 'research_center_chair') {
-                        formData.append('cName', center.toUpperCase())
-                        if (center === 'Extension' && campus) {
-                            formData.append('campus', campus.toUpperCase())
-                        }
-                    }
-
-                    formData.append('userEmail', email)
-                    formData.append('fullName', fullName)
-                    formData.append('username', username)
-                    formData.append('password', password)
-
-                    let loading = Waiting()
-                    document.body.appendChild(loading)
-
-                    const remove = () => {
-                        if (loading && loading.parentNode) {
-                            loading.remove()
-                        }
-                    }
-
-                    try {
-                        const res = await fetch('/loginAuth', {
-                            method: "POST",
-                            body: formData
-                        });
-
-                        const rawText = await res.text();
-                        console.log('Raw server response:', rawText);
-
-                        let dat;
-                        try {
-                            dat = JSON.parse(rawText);
-                        } catch (parseError) {
-                            console.error('Failed to parse JSON:', parseError);
-                            remove();
-                            isSubmitting = false; // UNLOCK on error
-                            if(submitBtn){ submitBtn.innerText=originalBtnText; submitBtn.style.opacity='1'; submitBtn.style.cursor='pointer'; }
-                            alert("Server returned an invalid response. Please check the console.");
-                            return;
-                        }
-
-                        remove();
-
-                        if (dat.status === true) {
-                            document.body.appendChild(ConfirmationAlert(
-                                "Your account has been successfully created!\nPlease check your email to verify your account.",
-                                () => {
-                                    window.location.replace('/account/Login')
-                                }
-                            ))
-                        } else {
-                            document.body.appendChild(ConfirmationAlert(
-                                dat.message || "Registration failed. Please try again.",
-                                () => {
-                                    window.location.reload()
-                                }
-                            ))
-                        }
-                    } catch (error) {
-                        remove()
-                        console.error('Signup error:', error)
-                        alert("An error occurred during registration. Please try again.")
-                    } finally {
-                        isSubmitting = false; // UNLOCK finally
-                        if(submitBtn){ 
-                            submitBtn.innerText = originalBtnText; 
-                            submitBtn.style.opacity = '1'; 
-                            submitBtn.style.cursor = 'pointer'; 
-                        }
-                    }
-                }
-            }
-        }))
-
-        // Login Link
-        form.appendChild($({
-            tag: 'div',
-            style: {
-                textAlign: 'center',
-                marginTop: '16px',
-                fontFamily: 'Inter, Segoe UI, sans-serif'
-            },
-            child: [
-                $({
-                    tag: 'span',
-                    text: "Already have an account? ",
-                    style: {
-                        color: '#6c757d',
-                        fontSize: '14px'
-                    }
                 }),
                 $({
                     tag: 'a',
-                    text: 'Sign in',
-                    style: {
-                        color: '#0d6efd',
-                        fontSize: '14px',
-                        fontWeight: '600',
-                        textDecoration: 'none',
-                        cursor: 'pointer',
-                        transition: 'all 0.2s ease'
-                    },
-                    event: {
-                        type: 'click',
-                        method: (e) => {
-                            e.preventDefault()
-                            window.location.assign('/account/Login?')
-                        }
-                    },
-                    mouseenter: (e) => {
-                        e.target.style.color = '#0a58ca'
-                        e.target.style.textDecoration = 'underline'
-                    },
-                    mouseleave: (e) => {
-                        e.target.style.color = '#0d6efd'
-                        e.target.style.textDecoration = 'none'
-                    }
+                    att: { href: '/auth/google/start', className: 'signup-switch-link' },
+                    text: 'Switch account'
                 })
             ]
-        }))
+        })
 
-        // --- Append only the card WITH THE HEADER ---
-        container.appendChild($({
+        const campusField = $({
             tag: 'div',
-            style: {
-                width: '100%',
-                maxWidth: '600px',
-                backgroundColor: '#ffffff',
-                borderRadius: '20px',
-                padding: '40px 36px',
-                boxShadow: '0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04)'
-            },
+            att: { id: 'google-signup-campus-wrap', className: 'signup-field' },
+            style: { display: 'none' },
+            child: [ModernSelect({
+                label: 'Campus',
+                id: 'google-signup-campus',
+                icon: 'fa-solid fa-location-dot',
+                options: [option({ label: '-- Select Campus --', placeholder: true }), ...campuses.map((name) => option({ label: name, value: name }))],
+                onchange: (event) => { signupCampus = event.target.value }
+            })]
+        })
+
+        const centerField = $({
+            tag: 'div',
+            att: { id: 'google-signup-center-wrap', className: 'signup-field' },
+            style: { display: 'none' },
+            child: [ModernSelect({
+                label: 'Research Center',
+                id: 'google-signup-center',
+                icon: 'fa-solid fa-flask',
+                options: [option({ label: '-- Select Research Center --', placeholder: true }), ...CapsuOffice.filter((value) => value !== 'Extension').map((value) => {
+                    const match = value.match(/\(([^)]+)\)/)
+                    return option({ label: value, value: match ? match[1] : value })
+                })],
+                onchange: (event) => { signupCenter = event.target.value }
+            })]
+        })
+
+        const firstNameField = ModernInput({
+            type: 'text',
+            id: 'google-signup-firstname',
+            label: 'First Name',
+            placeholder: 'First name',
+            icon: 'fa-solid fa-user',
+            autocomplete: 'given-name',
+            onInput: (value) => { signupFirstName = value }
+        })
+        const lastNameField = ModernInput({
+            type: 'text',
+            id: 'google-signup-lastname',
+            label: 'Last Name',
+            placeholder: 'Last name',
+            icon: 'fa-solid fa-user',
+            autocomplete: 'family-name',
+            onInput: (value) => { signupLastName = value }
+        })
+        const submitBtn = $({
+            tag: 'button',
+            att: { type: 'submit', id: 'google-signup-submit', className: 'signup-primary-btn' },
+            text: 'Create Account'
+        })
+
+        const form = $({
+            tag: 'form',
+            att: { id: 'google-signup-form', autocomplete: 'on' },
+            style: { width: '100%' },
             child: [
-                // Welcome Header (RESTORED)
+                selectedGoogleAccount,
                 $({
-                    tag: 'div',
-                    style: {
-                        textAlign: 'left',
-                        marginBottom: '24px',
-                        width: '100%'
-                    },
+                    tag: 'section',
+                    att: { className: 'signup-section' },
                     child: [
                         $({
-                            tag: 'h2',
-                            style: {
-                                color: '#1a2a3a',
-                                fontSize: '24px',
-                                fontWeight: '700',
-                                marginBottom: '6px',
-                                fontFamily: 'Inter, Segoe UI, sans-serif',
-                                letterSpacing: '-0.5px'
-                            },
-                            text: 'Create Account'
+                            tag: 'div',
+                            att: { className: 'signup-section-title' },
+                            child: [
+                                $({ tag: 'span', att: { className: 'signup-section-heading' }, text: 'Personal Information' }),
+                                $({ tag: 'span', att: { className: 'signup-section-badge' }, text: 'From Google' })
+                            ]
                         }),
                         $({
-                            tag: 'p',
-                            style: {
-                                color: '#6c757d',
-                                fontSize: '14px',
-                                marginTop: '0',
-                                marginBottom: '0',
-                                fontFamily: 'Inter, Segoe UI, sans-serif',
-                                fontWeight: '400',
-                                lineHeight: '1.5'
-                            },
-                            text: 'Register as a Research or Extension Chair to access RDE services.'
+                            tag: 'div',
+                            att: { className: 'signup-name-grid' },
+                            child: [firstNameField, lastNameField]
                         })
                     ]
                 }),
-                form
+                $({
+                    tag: 'section',
+                    att: { className: 'signup-section' },
+                    child: [
+                        $({
+                            tag: 'div',
+                            att: { className: 'signup-section-title' },
+                            child: [
+                                $({ tag: 'span', att: { className: 'signup-section-heading' }, text: 'RDE Account Details' })
+                            ]
+                        }),
+                        ModernInput({
+                            type: 'text',
+                            id: 'google-signup-username',
+                            label: 'Username',
+                            placeholder: 'Choose a username',
+                            icon: 'fa-solid fa-at',
+                            autocomplete: 'username',
+                            hint: '3–40 characters: letters, numbers, dots, underscores, or hyphens.',
+                            onInput: (value) => { signupUsername = value }
+                        }),
+                        ModernSelect({
+                            label: 'RDE Role',
+                            id: 'google-signup-role',
+                            icon: 'fa-solid fa-user-tag',
+                            options: [
+                                option({ label: '-- Select Role --', placeholder: true }),
+                                option({ label: 'Research Campus Chair', value: 'research_chair' }),
+                                option({ label: 'Research Center Director', value: 'center_director' }),
+                                option({ label: 'Extension Chair', value: 'extension_chair' })
+                            ],
+                            onchange: (event) => {
+                                signupRole = event.target.value
+                                campusField.style.display = ['research_chair', 'extension_chair'].includes(signupRole) ? 'block' : 'none'
+                                centerField.style.display = signupRole === 'center_director' ? 'block' : 'none'
+                                if (signupRole === 'extension_chair') signupCenter = 'Extension'
+                                else if (signupRole !== 'center_director') signupCenter = ''
+                            }
+                        }),
+                        campusField,
+                        centerField
+                    ]
+                }),
+                statusBox,
+                submitBtn
+            ],
+            event: {
+                type: 'submit',
+                method: async (event) => {
+                    event.preventDefault()
+                    if (!signupFirstName.trim() || !signupLastName.trim() || !signupUsername.trim() || !signupRole) {
+                        setStatus('error', 'Enter your first name, last name, and username, then choose your RDE role.')
+                        return
+                    }
+                    if (['research_chair', 'extension_chair'].includes(signupRole) && !signupCampus) {
+                        setStatus('error', 'Please choose your campus.')
+                        return
+                    }
+                    if (signupRole === 'center_director' && !signupCenter) {
+                        setStatus('error', 'Please choose your research center.')
+                        return
+                    }
+                    submitBtn.disabled = true
+                    submitBtn.textContent = 'Creating Account…'
+                    try {
+                        const response = await fetch('/googleSignupComplete', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                            body: new URLSearchParams({
+                                googleSignup: 'complete',
+                                firstName: signupFirstName.trim(),
+                                lastName: signupLastName.trim(),
+                                username: signupUsername.trim(),
+                                role: signupRole,
+                                campus: signupCampus,
+                                center: signupCenter
+                            })
+                        })
+                        const result = await response.json()
+                        if (!result.status) throw new Error(result.message || 'Account setup failed.')
+                        window.location.replace(result.redirect)
+                    } catch (error) {
+                        setStatus('error', error.message || 'Account setup failed. Please try again.')
+                        submitBtn.disabled = false
+                        submitBtn.textContent = 'Create Account'
+                    }
+                }
+            }
+        })
+
+        cardBody.appendChild(form)
+
+        // Query within `form` directly so references work even before `cardBody` is mounted in `document`.
+        const firstNameInput = form.querySelector('#google-signup-firstname')
+        const lastNameInput = form.querySelector('#google-signup-lastname')
+
+        setStatus('info', 'Loading your name from Google…')
+        fetch('/googleSignupProfile', {
+            method: 'POST',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams({ googleSignup: 'profile' })
+        }).then((response) => {
+            if (!response.ok) throw new Error('Could not load the Google profile.')
+            return response.json()
+        }).then((profile) => {
+            if (!profile.status) throw new Error(profile.message || 'Google profile is unavailable.')
+
+            const first = (profile.firstName || '').trim()
+            const last = (profile.lastName || '').trim()
+            const displayName = (profile.fullName || `${first} ${last}`.trim() || 'CAPSU Google Account').trim()
+
+            accountNameEl.textContent = displayName
+            accountEmailEl.textContent = profile.email || 'CAPSU Google account verified'
+
+            if (profile.picture) {
+                const avatarImg = document.createElement('img')
+                avatarImg.src = profile.picture
+                avatarImg.alt = displayName
+                avatarImg.referrerPolicy = 'no-referrer'
+                accountAvatarEl.replaceChildren(avatarImg)
+            } else {
+                const initials = `${first.charAt(0)}${last.charAt(0)}`.toUpperCase() || displayName.charAt(0).toUpperCase() || 'G'
+                accountAvatarEl.textContent = initials
+            }
+
+            if (firstNameInput && !firstNameInput.value) {
+                firstNameInput.value = first
+                signupFirstName = first
+            }
+            if (lastNameInput && !lastNameInput.value) {
+                lastNameInput.value = last
+                signupLastName = last
+            }
+            if (!first || !last) {
+                setStatus('warning', 'Google did not provide both name fields. Please fill in any missing name before continuing.')
+            } else {
+                setStatus(null, '')
+            }
+        }).catch((error) => {
+            accountNameEl.textContent = 'Google session unavailable'
+            setStatus('error', error.message || 'Could not load your Google name. Enter your name or restart Google sign-in.')
+            console.error('Could not load the Google account name:', error)
+        })
+    }
+
+    const getContainer = (container) => {
+        const params = new URLSearchParams(window.location.search)
+        const googleState = params.get('google')
+        const isCompleteStep = googleState === 'complete'
+
+        const cardBody = $({ tag: 'div', style: { width: '100%' } })
+
+        const card = $({
+            tag: 'div',
+            att: { className: 'auth-card' },
+            child: [
+                buildMobileBrandHeader(),
+                buildStepper(isCompleteStep ? 2 : 1),
+                $({
+                    tag: 'div',
+                    att: { className: 'auth-card-header' },
+                    child: [
+                        $({
+                            tag: 'h2',
+                            att: { className: 'auth-card-title' },
+                            text: isCompleteStep ? 'Complete your profile' : 'Create your RDE account'
+                        }),
+                        $({
+                            tag: 'p',
+                            att: { className: 'auth-card-subtitle' },
+                            text: isCompleteStep
+                                ? 'Confirm your name from Google and select your RDE role to finish.'
+                                : 'Sign up with your official @capsu.edu.ph Google account to get started.'
+                        })
+                    ]
+                }),
+                cardBody,
+                buildCardFooter()
             ]
-        }))
+        })
+
+        container.appendChild(card)
+
+        if (isCompleteStep) {
+            createGoogleSignupView(cardBody)
+            return
+        }
+
+        const infoText = $({
+            tag: 'div',
+            att: { className: 'signup-alert signup-alert-info' },
+            child: [
+                $({
+                    tag: 'i',
+                    att: { className: 'fa-solid fa-shield-halved' },
+                    style: { fontSize: '16px', marginTop: '2px', flexShrink: '0' }
+                }),
+                $({
+                    tag: 'span',
+                    text: 'Only verified @capsu.edu.ph Google accounts can register. After Google confirms your identity, you will verify your name and choose your RDE role.'
+                })
+            ]
+        })
+
+        const googleError = googleState
+            ? $({
+                tag: 'div',
+                att: { className: 'signup-alert signup-alert-error', role: 'alert' },
+                child: [
+                    $({
+                        tag: 'i',
+                        att: { className: 'fa-solid fa-circle-exclamation' },
+                        style: { fontSize: '16px', marginTop: '2px', flexShrink: '0' }
+                    }),
+                    $({
+                        tag: 'span',
+                        text: googleState === 'config'
+                            ? 'Google sign-in is not configured. Add the Google OAuth web client ID and secret to the local .env file, then restart the PHP server.'
+                            : 'Google sign-in did not complete. Use a verified @capsu.edu.ph account and try again. If account setup failed, contact the RDE Office.'
+                    })
+                ]
+            })
+            : null
+
+        const googleButton = $({
+            tag: 'button',
+            att: { type: 'button', id: 'signup-google-btn', className: 'signup-google-btn' },
+            html: '<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg><span>Continue with Google</span>',
+            event: { type: 'click', method: googleSignIn }
+        })
+
+        cardBody.appendChild(infoText)
+        if (googleError) cardBody.appendChild(googleError)
+        cardBody.appendChild(googleButton)
     }
 
     return $({
@@ -1701,11 +1698,11 @@ export const LoginPage = () => {
         clsObj.style.justifyContent = 'center'
         clsObj.style.alignItems = 'center'
         
-        const currentPath = window.location.href.replace(window.location.origin, '');
+        const currentPath = window.location.pathname;
 
         // Determine which component to render
-        const isLogin = currentPath === '/account/Login?' || currentPath === '/account/Login';
-        const isSignup = currentPath === '/account/Signup?' || currentPath === '/account/Signup';
+        const isLogin = currentPath === '/login';
+        const isSignup = currentPath === '/account/Signup';
 
         if (isLogin || isSignup) {
             clsObj.style.maxWidth = '100%'
@@ -1715,36 +1712,12 @@ export const LoginPage = () => {
             // Create Split Container
             const splitContainer = $({
                 tag: 'div',
-                style: {
-                    display: 'flex',
-                    width: '100%',
-                    height: '100vh',
-                    overflow: 'hidden',
-                    backgroundColor: '#ffffff',
-                    borderRadius: '0'
-                },
+                att: { className: 'auth-split' },
                 child: [
                     // LEFT PANEL
                     $({
                         tag: 'div',
-                        style: {
-                            flex: '1',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            padding: '40px',
-                            position: 'relative',
-                            opacity: '0.70',
-                            backgroundImage: 'url("/client/images/building.png")',
-                            backgroundSize: 'cover',
-                            backgroundPosition: 'center',
-                            background: 'linear-gradient(to bottom, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.85) 100%), url("/client/images/building.png") center/cover no-repeat',
-                            height: '100%',
-                            '@media (max-width: 992px)': {
-                                display: 'none'
-                            }
-                        },
+                        att: { className: 'auth-left-panel' },
                         child: [
                             // Logo & Title Section (Centered perfectly)
                             $({
@@ -1900,21 +1873,7 @@ export const LoginPage = () => {
                     // RIGHT PANEL
                     $({
                         tag: 'div',
-                        style: {
-                            flex: '1',
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            backgroundColor: '#f8f9fa',
-                            padding: '40px',
-                            height: '100vh',
-                            '@media (max-width: 992px)': {
-                                flex: '1 1 100%',
-                                padding: '20px',
-                                height: 'auto',
-                                minHeight: '100vh'
-                            }
-                        },
+                        att: { className: 'auth-right-panel' },
                         child: [
                             isLogin ? LoginPanel() : Signup()
                         ]
@@ -1928,12 +1887,10 @@ export const LoginPage = () => {
 
     // --- START: SPLASH SCREEN LOGIC ---
     const currentPath = window.location.href.replace(window.location.origin, '');
-    const isLogin = currentPath === '/account/Login?' || currentPath === '/account/Login';
+    const isLogin = window.location.pathname === '/login';
 
-    if (isLogin && !sessionStorage.getItem('splash_shown')) {
-        const splash = SplashScreen(() => {
-            sessionStorage.setItem('splash_shown', 'true');
-        });
+    if (isLogin) {
+        const splash = SplashScreen();
         document.body.appendChild(splash);
     }
     // --- END: SPLASH SCREEN LOGIC ---
@@ -1943,10 +1900,9 @@ export const LoginPage = () => {
         att: { className: 'LoginPageWrapper' },
         style: {
             width: '100%',
-            height: '100vh',
+            minHeight: '100vh',
             margin: '0',
-            padding: '0',
-            overflow: 'hidden'
+            padding: '0'
         },
         child: [
             $({

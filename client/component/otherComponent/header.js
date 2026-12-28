@@ -80,7 +80,7 @@ export const Header = () => {
                 throw new Error(`HTTP error! status: ${response.status}`)
             }
             const data = await response.json()
-            el.innerText = data.username || 'UNKNOWN'
+            el.innerText = data.displayName || data.fullName || data.username || 'UNKNOWN'
         } catch (error) {
             console.error('Error fetching username:', error)
             el.innerText = 'UNKNOWN'

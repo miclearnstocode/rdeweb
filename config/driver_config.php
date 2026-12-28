@@ -7,13 +7,14 @@ if (!file_exists(__DIR__ . '/vendor/autoload.php')) {
 
 class GoogleDriveService {
     private $service;
-    private $serviceAccountFile = __DIR__ . '/rdesystem-secret.json';
+    private $serviceAccountFile;
     private $rootFolderId = '1CzaefvD9Xw9uHwlAfYWM7evCSIBUPjt2'; // Shared Drive folder ID
     
     public function __construct() {
         try {
-            if (!file_exists($this->serviceAccountFile)) {
-                throw new Exception("Service account file not found: " . $this->serviceAccountFile);
+            $this->serviceAccountFile = getenv('RDE_GOOGLE_SERVICE_ACCOUNT_FILE') ?: '';
+            if ($this->serviceAccountFile === '' || !is_file($this->serviceAccountFile) || !is_readable($this->serviceAccountFile)) {
+                throw new Exception('Google service account file is not configured or is unreadable.');
             }
             
             $client = new Google_Client();

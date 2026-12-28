@@ -3,6 +3,8 @@ require_once("{$_SERVER['DOCUMENT_ROOT']}/server/router.php");
 
 // ========== API ROUTES (POST) ==========
 post('/loginAuth','server/authToken.php');
+post('/googleSignupComplete', 'server/googleSignup.php');
+post('/googleSignupProfile', 'server/googleSignup.php');
 post('/sessionCheck','server/session.php');
 post('/evaluatorReg','server/evalReg.php');
 post('/researchChairAuth','server/researchChairAuth.php');
@@ -90,15 +92,19 @@ post('/presentationResearch', 'server/rde/accomplishment/presentationRes.php');
 post('/trainingActivitiesResearch', 'server/rde/accomplishment/traiActConductRes.php');
 post('/publication', 'server/rde/accomplishment/publicationsRes.php');
 post('/accomplishment-report-submissions', 'server/rde/accomplishment/reportSubmissions.php');
+get('/accomplishment-report-file/$id/$index', 'server/rde/accomplishment/reportSubmissions.php');
 post('/summaryAccomplish', 'server/rde/accomplishment/summaryAccomplishment.php');
 post('/uploadResearchChair', 'server/researchChairAPI/researchChairSub.php');
 post('/researchChairSettings', 'server/researchChairAPI/settings.php');
 
-// ROOT route
-get('/', 'server/auth.php'); 
+// Public landing page at the local server root.
+get('/', '/index.html');
 
 // Account routes
-get('/account/Login','/index.html');
+get('/login', '/index.html');
+get('/auth/google/start', 'server/googleAuth.php');
+get('/auth/google/callback', 'server/googleAuth.php');
+get('/account/Login','server/login-redirect.php');
 get('/account/Signup','/index.html');
 
 // Admin routes - ALL admin pages

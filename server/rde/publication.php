@@ -6,9 +6,11 @@ header('Cache-Control: no-cache, must-revalidate');
 
 class PublicationAPI {
     private $con;
+    private $quarterlyCon;
     
-    public function __construct($dbConnection) {
+    public function __construct($dbConnection, $quarterlyConnection) {
         $this->con = $dbConnection;
+        $this->quarterlyCon = $quarterlyConnection;
     }
 
     /**
@@ -144,10 +146,10 @@ class PublicationAPI {
         $response->message = '';
         
         // Check if publication already exists for this research
-        $checkQuery = "SELECT id FROM publications WHERE research_id = ?";
-        $checkStmt = $this->con->prepare($checkQuery);
+        $checkQuery = "SELECT id FROM `rde_quarterlymonitoring`.`publications` WHERE research_id = ?";
+        $checkStmt = $this->quarterlyCon->prepare($checkQuery);
         if (!$checkStmt) {
-            $response->message = 'Query preparation failed: ' . $this->con->error;
+            $response->message = 'Query preparation failed: ' . $this->quarterlyCon->error;
             echo json_encode($response);
             return;
         }
@@ -166,7 +168,7 @@ class PublicationAPI {
         
         // Insert publication
         $query = "
-            INSERT INTO publications (
+            INSERT INTO `rde_quarterlymonitoring`.`publications` (
                 research_id,
                 endorsement_id,
                 title,
@@ -184,9 +186,9 @@ class PublicationAPI {
             ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW(), NOW())
         ";
         
-        $stmt = $this->con->prepare($query);
+        $stmt = $this->quarterlyCon->prepare($query);
         if (!$stmt) {
-            $response->message = 'Insert preparation failed: ' . $this->con->error;
+            $response->message = 'Insert preparation failed: ' . $this->quarterlyCon->error;
             echo json_encode($response);
             return;
         }
@@ -208,7 +210,7 @@ class PublicationAPI {
         );
         
         if ($stmt->execute()) {
-            $publicationId = $this->con->insert_id;
+            $publicationId = $this->quarterlyCon->insert_id;
             $response->success = true;
             $response->message = 'Publication added successfully';
             $response->data = [
@@ -262,7 +264,7 @@ class PublicationAPI {
                 rf.coauthor,
                 rf.presenter,
                 e.event as event_name
-            FROM publications p
+            FROM `rde_quarterlymonitoring`.`publications` p
             LEFT JOIN researchfile rf ON p.research_id = rf.id
             LEFT JOIN endorsement e ON p.endorsement_id = e.id
             $whereSQL
@@ -333,7 +335,7 @@ class PublicationAPI {
         }
 
         $query = "
-            UPDATE publications SET 
+            UPDATE `rde_quarterlymonitoring`.`publications` SET
                 published_title = ?,
                 publication_date = ?,
                 journal_title = ?,
@@ -347,9 +349,9 @@ class PublicationAPI {
             WHERE id = ?
         ";
 
-        $stmt = $this->con->prepare($query);
+        $stmt = $this->quarterlyCon->prepare($query);
         if (!$stmt) {
-            echo json_encode(['success' => false, 'message' => 'Update preparation failed: ' . $this->con->error]);
+            echo json_encode(['success' => false, 'message' => 'Update preparation failed: ' . $this->quarterlyCon->error]);
             return;
         }
 
@@ -391,8 +393,17 @@ if ($con->connect_error) {
 // Set charset to utf8mb4
 $con->set_charset("utf8mb4");
 
+$quarterlyCon = new mysqli($host, $username, $pass, 'rde_quarterlymonitoring');
+
+if ($quarterlyCon->connect_error) {
+    echo json_encode(['success' => false, 'message' => 'Quarterly Monitoring database connection failed: ' . $quarterlyCon->connect_error]);
+    exit;
+}
+
+$quarterlyCon->set_charset("utf8mb4");
+
 // Create API instance
-$api = new PublicationAPI($con);
+$api = new PublicationAPI($con, $quarterlyCon);
 
 // Handle different actions based on request
 $action = $_POST['action'] ?? $_GET['action'] ?? '';

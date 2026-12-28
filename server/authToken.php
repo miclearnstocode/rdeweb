@@ -338,7 +338,7 @@ if(isset($_POST['auth'])){
 
 if(isset($_POST['logout'])){
     session_destroy();
-    echo "/account/Login?";
+    echo "/login";
 }
 
 ob_end_flush();

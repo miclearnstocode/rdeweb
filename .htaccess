@@ -1,6 +1,12 @@
 RewriteEngine On
 RewriteBase /
 
+# Keep application configuration and credential files out of HTTP access.
+RewriteRule ^config(?:/|$) - [F,L,NC]
+<FilesMatch "(?i)(^\.env|\.pem$|\.key$|secret|credential|login_sec\.json$|composer\.(json|lock)$)">
+    Require all denied
+</FilesMatch>
+
 # Don't rewrite PHP files - let them execute
 RewriteCond %{REQUEST_URI} \.php$ [NC]
 RewriteRule ^ - [L]

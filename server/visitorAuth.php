@@ -48,7 +48,7 @@ if (isset($_POST['auth'])) {
 
                     $_SESSION['userId']=$id;
 
-                    $_SESSION['userName']=$username;
+                    $_SESSION['userName']=$email;
 
                     $_SESSION['userType']='EXTERNAL';
 

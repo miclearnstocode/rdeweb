@@ -1,3 +1,10 @@
+import {
+    createRejectionReasonBanner,
+    createReviewActions,
+    createRoleBadge,
+    createStatusBadge
+} from '../../../otherComponent/submissionReview.js';
+
 const endpoint = '/accomplishment-report-submissions';
 
 function element(tag, text = '', style = {}) {
@@ -117,12 +124,25 @@ export function quarterlyReportList(category, title, onReviewed = () => {}) {
 
         body.replaceChildren(...reports.map(report => {
             const row = element('tr');
-            const role = report.submitter_role === 'research_chair' ? 'Research Chair' : 'Faculty';
+            const reportCell = element('td');
+            reportCell.append(reportDetails(report));
+
+            const submitterCell = element('td');
+            submitterCell.append(
+                element('div', report.submitter_name || 'Unknown', { fontWeight: '600', marginBottom: '4px' }),
+                createRoleBadge(report.submitter_role)
+            );
+
+            const statusCell = element('td');
+            statusCell.append(createStatusBadge(report.status));
+            if (report.rejection_reason) {
+                statusCell.append(createRejectionReasonBanner(report.rejection_reason, true));
+            }
             const cells = [
-                reportDetails(report),
+                reportCell,
                 element('td', report.reporting_period),
-                element('td', `${report.submitter_name} (${role})`),
-                element('td', { pending: 'Pending review', accepted: 'Accepted', rejected: 'Rejected' }[report.status] ?? report.status),
+                submitterCell,
+                statusCell,
                 element('td')
             ];
             for (const cell of cells) {
@@ -135,26 +155,12 @@ export function quarterlyReportList(category, title, onReviewed = () => {}) {
             }
 
             if (report.status === 'pending') {
-                const actions = cells[4];
-                const accept = button('Accept', true);
-                const reject = button('Reject');
-                const rejectionForm = element('form', '', { marginTop: '8px' });
-                rejectionForm.hidden = true;
-                const reason = element('textarea');
-                reason.name = 'reason';
-                reason.required = true;
-                reason.maxLength = 2000;
-                reason.placeholder = 'Reason for rejection';
-                reason.setAttribute('aria-label', 'Reason for rejection');
-                const confirm = button('Confirm rejection', true);
-                confirm.type = 'submit';
-                rejectionForm.append(reason, confirm);
-
-                const review = async (decision, data = new FormData()) => {
-                    accept.disabled = reject.disabled = confirm.disabled = true;
+                const review = async (decision, reason = '') => {
                     status.textContent = '';
+                    const data = new FormData();
                     data.set('id', report.id);
                     data.set('decision', decision);
+                    if (reason) data.set('reason', reason);
                     try {
                         const result = await request('review', data);
                         status.textContent = result.message;
@@ -162,21 +168,16 @@ export function quarterlyReportList(category, title, onReviewed = () => {}) {
                         await onReviewed();
                     } catch (error) {
                         status.textContent = error.message;
-                    } finally {
-                        accept.disabled = reject.disabled = confirm.disabled = false;
                     }
                 };
 
-                accept.addEventListener('click', () => review('accepted'));
-                reject.addEventListener('click', () => {
-                    rejectionForm.hidden = !rejectionForm.hidden;
-                    if (!rejectionForm.hidden) reason.focus();
-                });
-                rejectionForm.addEventListener('submit', event => {
-                    event.preventDefault();
-                    review('rejected', new FormData(rejectionForm));
-                });
-                actions.append(accept, reject, rejectionForm);
+                cells[4].append(createReviewActions({
+                    compact: true,
+                    acceptLabel: 'Accept',
+                    rejectLabel: 'Reject',
+                    onAccept: () => review('accepted'),
+                    onReject: (reason) => review('rejected', reason)
+                }));
             }
             return row;
         }));

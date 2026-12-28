@@ -1,0 +1,90 @@
+[22-Dec-2026 10:25:24 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:25:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php:644
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php(644): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/quarterlyMonit...', 'server/rde/quar...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(80): post('/quarterlyMonit...', 'server/rde/quar...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php on line 644
+[22-Dec-2026 10:25:35 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:27:29 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:31:25 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:33:12 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:33:30 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:34:00 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(72): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191
+[22-Dec-2026 10:39:18 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php:407
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php(407): mysqli->prepare('SELECT rf.id, r...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/quarterlyMonit...', 'server/rde/quar...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(80): post('/quarterlyMonit...', 'server/rde/quar...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\quarterlyMonitoring.php on line 407
+[28-Dec-2026 04:16:09 Europe/Berlin] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php:191
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php(191): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/monitor', 'server/rde/moni...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(74): post('/monitor', 'server/rde/moni...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(50): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rde\monitoring.php on line 191

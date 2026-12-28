@@ -6,7 +6,7 @@ include ('db.php');
 
 if(!isset($_SESSION['login'])){
     ob_clean();
-    header('location:/account/Login?');
+    header('location:/login');
     exit();
 }
 
@@ -87,14 +87,14 @@ if(isset($_SESSION['login'])){
                 }
                 ob_clean();
                 session_destroy();
-                header('location:/account/Login?');
+                header('location:/login');
                 exit();
                 break;
         }
 
     }else{
         ob_clean();
-        header('location:/account/Login?');
+        header('location:/login');
         exit();
     }
 }

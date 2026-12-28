@@ -53,8 +53,17 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
     $isLoggedIn = ($_SESSION['login'] ?? false) === true;
     $accountId = filter_var($_SESSION['userId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
     $role = $_SESSION['userType'] ?? '';
-    $isChair = ($_SESSION['isResearchChair'] ?? false) === true;
+    $designation = (string)($_SESSION['userDesignation'] ?? '');
+    $isExtensionChair = ($_SESSION['isExtensionChair'] ?? false) === true || $role === 'EXTENSION' || stripos($designation, 'Extension Chair') !== false;
+    $isCenterDirector = stripos($designation, 'Center Director') !== false;
+    $isResearchChair = (($_SESSION['isResearchChair'] ?? false) === true || stripos($designation, 'Research Chair') !== false) && !$isCenterDirector;
+    $isChair = $isResearchChair || $isExtensionChair || $isCenterDirector;
     $isOffice = $role === 'RDEOFFICE' && !$isChair;
+    $submitterRole = $isExtensionChair
+        ? 'extension_chair'
+        : ($isCenterDirector
+            ? 'center_director'
+            : ($isResearchChair ? 'research_chair' : 'faculty'));
     $name = trim((string)($_SESSION['userFulname'] ?? '')) ?: (string)($_SESSION['userName'] ?? '');
     $center = trim((string)($_SESSION['userCenter'] ?? ''));
 
@@ -67,7 +76,7 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
         id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         research_id INT NOT NULL,
         submitter_id BIGINT UNSIGNED NOT NULL,
-        submitter_role ENUM('faculty','research_chair') NOT NULL,
+        submitter_role VARCHAR(32) NOT NULL,
         submitter_name VARCHAR(255) NOT NULL,
         quarter ENUM('Q1','Q2','Q3','Q4') NOT NULL,
         year SMALLINT UNSIGNED NOT NULL,
@@ -87,6 +96,11 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
         INDEX submission_status (submission_status, id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
+    $roleColumn = $conn->query("SHOW COLUMNS FROM quarterly_monitoring_submissions LIKE 'submitter_role'")->fetch_assoc();
+    if ($roleColumn && stripos((string)($roleColumn['Type'] ?? ''), 'enum(') !== false) {
+        $conn->query("ALTER TABLE quarterly_monitoring_submissions MODIFY COLUMN submitter_role VARCHAR(32) NOT NULL");
+    }
+
     if ($action === 'list_research') {
         if ($isOffice) {
             echo json_encode(['success' => false, 'message' => 'RDE staff review submissions from this page']);
@@ -103,10 +117,10 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
                 FROM researchfile rf
                 INNER JOIN event_list el ON rf.event_id = el.id
                 WHERE (el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')
-                  AND (rf.center = ? OR rf.center LIKE ?)
+                  AND (rf.center = ? OR rf.center LIKE ? OR rf.senderid = ?)
                 ORDER BY rf.id DESC");
             $centerLike = '%' . $center . '%';
-            $statement->bind_param('ss', $center, $centerLike);
+            $statement->bind_param('ssi', $center, $centerLike, $accountId);
         } else {
             $statement = $conn->prepare("SELECT rf.id, rf.title, rf.author, rf.category, rf.center
                 FROM researchfile rf
@@ -126,7 +140,6 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
     }
 
     if ($action === 'list_submissions') {
-        $submitterRole = $isChair ? 'research_chair' : 'faculty';
         $fields = "s.id, s.research_id, s.submitter_name, s.submitter_role, s.quarter, s.year,
             s.start_date, s.location, s.fund_source, s.completion, s.status_value, s.remarks, s.measures,
             s.submission_status, s.rejection_reason, s.reviewed_at, s.submitted_at,
@@ -174,20 +187,15 @@ if (in_array($action, ['list_submissions', 'list_research', 'submit', 'review_su
             exit;
         }
 
-        $submitterRole = $isChair ? 'research_chair' : 'faculty';
-        if ($isChair && $center === '') {
-            echo json_encode(['success' => false, 'message' => 'Your account is not assigned to a research center']);
-            exit;
-        }
         $ownership = $conn->prepare("SELECT rf.id
             FROM researchfile rf
             INNER JOIN event_list el ON rf.event_id = el.id
             WHERE rf.id = ?
               AND (el.name LIKE '%In-House Review%' OR el.name LIKE '%In House Review%')
-              AND " . ($isChair ? "(rf.center = ? OR rf.center LIKE ?)" : "(rf.senderid = ? OR TRIM(LOWER(rf.author)) = TRIM(LOWER(?)))"));
+              AND " . ($isChair ? "(rf.center = ? OR rf.center LIKE ? OR rf.senderid = ?)" : "(rf.senderid = ? OR TRIM(LOWER(rf.author)) = TRIM(LOWER(?)))"));
         if ($isChair) {
             $centerLike = '%' . $center . '%';
-            $ownership->bind_param('iss', $researchId, $center, $centerLike);
+            $ownership->bind_param('issi', $researchId, $center, $centerLike, $accountId);
         } else {
             $ownership->bind_param('iis', $researchId, $accountId, $name);
         }
@@ -722,7 +730,7 @@ if ($action === 'fetch' || $action === 'search_monitoring') {
     $activityCount = (int)($actStmt->get_result()->fetch_assoc()['total'] ?? 0);
 
     // Publications
-    $pubQuery = "SELECT COUNT(id) as totalPublication FROM publications";
+    $pubQuery = "SELECT COUNT(id) as totalPublication FROM `rde_quarterlymonitoring`.`publications`";
     $pubStmt = $conn->prepare($pubQuery);
     $pubStmt->execute();
     $publicationsCount = (int)($pubStmt->get_result()->fetch_assoc()['totalPublication'] ?? 0);
@@ -740,7 +748,7 @@ if ($action === 'fetch' || $action === 'search_monitoring') {
 
     // 2. External Levels (International, National, Regional)
     $presExtQuery = "SELECT COUNT(DISTINCT pr.id) as totalExt 
-                     FROM presentation_research pr
+                     FROM `rde_quarterlymonitoring`.`presentation_research` pr
                      INNER JOIN researchfile rf ON pr.research_id = rf.id";
     $presExtStmt = $conn->prepare($presExtQuery);
     $presExtStmt->execute();

@@ -13,12 +13,14 @@ import { ReqButton } from './extensionChairComponent/requests/Request.js';
 import { Publication } from './extensionChairComponent/research/outputs/publicationUser.js';
 import { PatentUM } from './extensionChairComponent/research/outputs/patentUMuser.js';
 import { Utilization } from './extensionChairComponent/utilization/utilizationUser.js';
+import { AccomplishmentSubmissionPage } from './rdeStaffComponent/accomplishments/summaryAccomplishment.js';
+import { QuarterlyMonitoringComponent } from './rdeStaffComponent/quarterlyMonitoring/quarterlyMonitoring.js';
 
 // Map of tab IDs to their components and configurations
 const tabs = {
     'research-tab': {
         url: '/extension-chair/submittedDocs/submittedFiles',
-        urlPattern: '/extension-chair/',
+        urlPattern: '/extension-chair/submittedDocs',
         label: 'Event/Activity Documents',
         icon: 'fa fa-calendar',
         page: Extension,
@@ -45,6 +47,24 @@ const tabs = {
         disabled: false,
         index: 2
     },
+    'accomplishment-tab': {
+        url: '/extension-chair/accomplishmentReport',
+        urlPattern: '/extension-chair/accomplishmentReport',
+        label: 'Accomplishment Reports',
+        icon: 'fa fa-trophy',
+        page: AccomplishmentSubmissionPage,
+        disabled: false,
+        index: 3
+    },
+    'quarterly-monitoring-tab': {
+        url: '/extension-chair/quarterlyMonitoring',
+        urlPattern: '/extension-chair/quarterlyMonitoring',
+        label: 'Quarterly Monitoring',
+        icon: 'fa fa-chart-line',
+        page: () => QuarterlyMonitoringComponent({ submissionMode: true }),
+        disabled: false,
+        index: 4
+    },
     'settings-tab': {
         url: '/extension-chair/settings/userInfo',
         urlPattern: '/extension-chair/settings/',
@@ -57,7 +77,7 @@ const tabs = {
 }
 
 // Order of tabs for display (using IDs)
-const tabOrder = ['research-tab', 'proposal-tab', 'communication-tab', 'settings-tab'];
+const tabOrder = ['research-tab', 'proposal-tab', 'communication-tab', 'accomplishment-tab', 'quarterly-monitoring-tab', 'settings-tab'];
 
 //Logo of CAPSU
 export const ExtensionUserPanel = () => {

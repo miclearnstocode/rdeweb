@@ -102,22 +102,22 @@ class DashboardAPI {
             }
 
             // 5. Presented research count
-            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM presentation_research");
+            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM `rde_quarterlymonitoring`.`presentation_research`");
             $data['presented'] = (int)($r->fetch_assoc()['total'] ?? 0);
 
             // 6. Publications
-            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM publications");
+            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM `rde_quarterlymonitoring`.`publications`");
             $data['published'] = (int)($r->fetch_assoc()['total'] ?? 0);
 
             // 7. Patent / UM / IP Assets
-            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM patent");
+            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM `rde_quarterlymonitoring`.`patent`");
             $data['patents'] = (int)($r->fetch_assoc()['total'] ?? 0);
 
-            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM utility_model");
+            $r = $this->con->query("SELECT COUNT(DISTINCT research_id) as total FROM `rde_quarterlymonitoring`.`utility_model`");
             $data['utilityModels'] = (int)($r->fetch_assoc()['total'] ?? 0);
 
             // 8. Utilization breakdown
-            $r = $this->con->query("SELECT utilizationType, COUNT(*) as count FROM utilization_programs GROUP BY utilizationType");
+            $r = $this->con->query("SELECT utilizationType, COUNT(*) as count FROM `rde_quarterlymonitoring`.`utilization_programs` GROUP BY utilizationType");
             $data['utilization'] = [];
             if ($r) {
                 while ($row = $r->fetch_assoc()) {

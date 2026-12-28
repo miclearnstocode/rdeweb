@@ -2,6 +2,19 @@
 $request_uri = $_SERVER['REQUEST_URI'];
 $path = parse_url($request_uri, PHP_URL_PATH);
 
+// Never serve OAuth client credentials as a static JSON file.
+if ($path === '/server/login_sec.json') {
+    http_response_code(404);
+    exit();
+}
+
+// The built-in PHP server sends the document root through this router.
+// Serve the SPA shell so the client can render its public landing route.
+if ($path === '/' || $path === '') {
+    require __DIR__ . '/index.html';
+    exit();
+}
+
 
 // Serve static files directly
 $static_ext = ['css', 'js', 'png', 'jpg', 'jpeg', 'gif', 'ico', 'html', 'pdf', 'svg', 'woff', 'woff2', 'ttf', 'eot', 'map', 'json', 'txt'];

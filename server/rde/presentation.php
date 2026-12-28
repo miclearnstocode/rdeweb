@@ -30,10 +30,12 @@ require_once(__DIR__ . '/../db.php');
 
 class PresentationAPI {
     private $con;
+    private $quarterlyCon;
     private $response;
     
-    public function __construct($dbConnection) {
+    public function __construct($dbConnection, $quarterlyConnection) {
         $this->con = $dbConnection;
+        $this->quarterlyCon = $quarterlyConnection;
         $this->response = new stdClass();
         $this->response->status = false;
         $this->response->message = '';
@@ -201,13 +203,13 @@ class PresentationAPI {
                 $query .= " AND rf.event_id IS NOT NULL 
                             AND (rf.event LIKE '%Symposium%' OR rf.event LIKE '%symposium%')
                             AND NOT EXISTS (
-                                SELECT 1 FROM presentation_research pr 
+                                SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                                 WHERE pr.research_id = rf.id
                             )";
             } else if (!empty($level)) {
                 // International/National/Regional: Must have matching presentation in presentation_research
                 $query .= " AND EXISTS (
-                    SELECT 1 FROM presentation_research pr 
+                    SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                     WHERE pr.research_id = rf.id 
                     AND LOWER(pr.forum_type) = '" . $this->con->real_escape_string(strtolower($level)) . "'
                 )";
@@ -215,7 +217,7 @@ class PresentationAPI {
                 // "All" View: Show either University symposiums OR anything with an external presentation
                 $query .= " AND (
                     (rf.event_id IS NOT NULL AND (rf.event LIKE '%Symposium%' OR rf.event LIKE '%symposium%'))
-                    OR EXISTS (SELECT 1 FROM presentation_research pr WHERE pr.research_id = rf.id)
+                    OR EXISTS (SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr WHERE pr.research_id = rf.id)
                 )";
             }
 
@@ -231,7 +233,7 @@ class PresentationAPI {
                     OR rf.campus LIKE '%$search%'
                     OR rf.center LIKE '%$search%'
                     OR EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id 
                         AND (
                             pr.forum_title LIKE '%$search%'
@@ -304,10 +306,10 @@ class PresentationAPI {
                                     presentation_date,
                                     forum_type,
                                     date_completed as pr_date_completed
-                                FROM presentation_research 
+                                FROM presentation_research
                                 WHERE research_id = " . intval($researchId);
                 
-                $externalResult = $this->con->query($externalQuery);
+                $externalResult = $this->quarterlyCon->query($externalQuery);
                 
                 // Initialize arrays - start empty
                 $forumTitles = [];
@@ -537,7 +539,7 @@ class PresentationAPI {
                     OR rf.author LIKE '%$search%'
                     OR rf.presenter LIKE '%$search%'
                     OR EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id 
                         AND (
                             pr.forum_title LIKE '%$search%'
@@ -556,7 +558,7 @@ class PresentationAPI {
                         WHERE e.status = 'accepted'
                         AND (rf.event LIKE '%Symposium%' OR rf.event LIKE '%symposium%')
                         AND NOT EXISTS (
-                            SELECT 1 FROM presentation_research pr 
+                            SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                             WHERE pr.research_id = rf.id
                         )
                         $searchSql";
@@ -573,7 +575,7 @@ class PresentationAPI {
                 $q = "SELECT COUNT(DISTINCT rf.id) as count
                       FROM researchfile rf
                       INNER JOIN endorsement e ON rf.endorsementid = e.id
-                      INNER JOIN presentation_research pr ON rf.id = pr.research_id
+                      INNER JOIN `rde_quarterlymonitoring`.`presentation_research` pr ON rf.id = pr.research_id
                       WHERE e.status = 'accepted'
                       AND LOWER(pr.forum_type) = '$type'
                       $searchSql";
@@ -642,7 +644,7 @@ class PresentationAPI {
             // First, check if a presentation already exists for this research_id
             if (!$id) {
                 $checkQuery = "SELECT id FROM presentation_research WHERE research_id = ?";
-                $checkStmt = $this->con->prepare($checkQuery);
+                $checkStmt = $this->quarterlyCon->prepare($checkQuery);
                 $checkStmt->bind_param("i", $research_id);
                 $checkStmt->execute();
                 $checkResult = $checkStmt->get_result();
@@ -713,21 +715,21 @@ class PresentationAPI {
                 $params[] = $id;
                 $types .= 'i';
 
-                $stmt = $this->con->prepare($query);
+                $stmt = $this->quarterlyCon->prepare($query);
                 if (!$stmt) {
-                    throw new Exception("Prepare failed: " . $this->con->error);
+                    throw new Exception("Prepare failed: " . $this->quarterlyCon->error);
                 }
 
                 $stmt->bind_param($types, ...$params);
             } else {
                 // Insert new record - all fields are required
-                $query = "INSERT INTO presentation_research 
+                $query = "INSERT INTO presentation_research
                         (research_id, user_id, presentor, date_completed, forum_title, venue, forum_type, presentation_date)
                         VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
                 
-                $stmt = $this->con->prepare($query);
+                $stmt = $this->quarterlyCon->prepare($query);
                 if (!$stmt) {
-                    throw new Exception("Prepare failed: " . $this->con->error);
+                    throw new Exception("Prepare failed: " . $this->quarterlyCon->error);
                 }
                 
                 // Bind parameters: 8 parameters total
@@ -819,7 +821,7 @@ class PresentationAPI {
                     OR rf.campus LIKE '%$searchTerm%'
                     OR rf.center LIKE '%$searchTerm%'
                     OR EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id 
                         AND (
                             pr.forum_title LIKE '%$searchTerm%'
@@ -839,12 +841,12 @@ class PresentationAPI {
             if ($level) {
                 if ($level === 'university') {
                     $query .= " AND NOT EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id
                     )";
                 } else {
                     $query .= " AND EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id 
                         AND LOWER(pr.forum_type) = '" . $this->con->real_escape_string(strtolower($level)) . "'
                     )";
@@ -908,10 +910,10 @@ class PresentationAPI {
                                     presentation_date,
                                     forum_type,
                                     date_completed as pr_date_completed
-                                FROM presentation_research 
+                                FROM presentation_research
                                 WHERE research_id = " . intval($researchId);
                 
-                $externalResult = $this->con->query($externalQuery);
+                $externalResult = $this->quarterlyCon->query($externalQuery);
                 $allForumTitles = [];
                 $allVenues = [];
                 $allPresentationDates = [];
@@ -1118,7 +1120,7 @@ class PresentationAPI {
                     OR rf.campus LIKE '%$searchTerm%'
                     OR rf.center LIKE '%$searchTerm%'
                     OR EXISTS (
-                        SELECT 1 FROM presentation_research pr 
+                        SELECT 1 FROM `rde_quarterlymonitoring`.`presentation_research` pr
                         WHERE pr.research_id = rf.id 
                         AND (
                             pr.forum_title LIKE '%$searchTerm%'
@@ -1173,8 +1175,20 @@ if ($con->connect_error) {
 // Set charset to utf8mb4
 $con->set_charset("utf8mb4");
 
+$quarterlyCon = new mysqli($host, $username, $pass, 'rde_quarterlymonitoring');
+
+if ($quarterlyCon->connect_error) {
+    $response = new stdClass();
+    $response->status = false;
+    $response->message = 'Quarterly Monitoring database connection failed: ' . $quarterlyCon->connect_error;
+    echo json_encode($response);
+    exit;
+}
+
+$quarterlyCon->set_charset("utf8mb4");
+
 // Create API instance
-$api = new PresentationAPI($con);
+$api = new PresentationAPI($con, $quarterlyCon);
 
 // Handle different actions based on request
 $action = $_POST['action'] ?? $_GET['action'] ?? '';

@@ -635,7 +635,7 @@ export const PatentUM = (submitReport) => {
                         child: reviewColumns.map(col => {
                             const tdStyle = {
                                 padding: '14px 12px', fontSize: '13px', color: '#ddd',
-                                borderBottom: '1px solid #333', verticalAlign: 'top',
+                                borderBottom: '1px solid #e2e8f0', verticalAlign: 'top',
                                 maxWidth: col.width, overflow: 'hidden', textOverflow: 'ellipsis'
                             }
                             let content
@@ -767,7 +767,7 @@ export const PatentUM = (submitReport) => {
                         $({
                             tag: 'div',
                             style: {
-                                padding: '22px 32px', borderBottom: '1px solid #333',
+                                padding: '22px 32px', borderBottom: '1px solid #e2e8f0',
                                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                 backgroundColor: '#242424', flexShrink: '0'
                             },
@@ -840,7 +840,7 @@ export const PatentUM = (submitReport) => {
                                                     style: {
                                                         padding: '14px 12px', textAlign: 'left', fontSize: '11px',
                                                         fontWeight: '700', color: '#888', backgroundColor: '#242424',
-                                                        borderBottom: '2px solid #333', whiteSpace: 'nowrap',
+                                                        borderBottom: '2px solid #e2e8f0', whiteSpace: 'nowrap',
                                                         width: col.width, position: 'sticky', top: '0', zIndex: '5',
                                                         textTransform: 'uppercase', letterSpacing: '0.6px'
                                                     },
@@ -861,7 +861,7 @@ export const PatentUM = (submitReport) => {
                         $({
                             tag: 'div',
                             style: {
-                                padding: '16px 32px', borderTop: '1px solid #333',
+                                padding: '16px 32px', borderTop: '1px solid #e2e8f0',
                                 display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                                 backgroundColor: '#242424', flexShrink: '0'
                             },

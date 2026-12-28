@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 //SELECT account.id,account.name,account.office FROM account
 include('db.php');
 /** @var TYPE_NAME $username */
@@ -202,11 +203,17 @@ if(isset($_POST['sendChat'])){
                 $path="../client/Files/chatFile/";
                 $fileCounter=count($_FILES['fileDocs']['name']);
                 for($x=0;$x<$fileCounter;$x++){
-                    $exName = round(microtime(true) * 1000).'-';
-                    $fullPath=$path.$exName.'-'.$_FILES['fileDocs']['name'][$x];
-                    $fileName=$_FILES['fileDocs']['name'][$x];
-                    $fileType=$_FILES['fileDocs']['type'][$x];
-                    if(move_uploaded_file($_FILES['fileDocs']['tmp_name'][$x],$fullPath)){
+                    $upload = [
+                        'name' => $_FILES['fileDocs']['name'][$x] ?? '',
+                        'type' => $_FILES['fileDocs']['type'][$x] ?? '',
+                        'tmp_name' => $_FILES['fileDocs']['tmp_name'][$x] ?? '',
+                        'error' => $_FILES['fileDocs']['error'][$x] ?? UPLOAD_ERR_NO_FILE,
+                        'size' => $_FILES['fileDocs']['size'][$x] ?? 0
+                    ];
+                    $fullPath=storeSafeUpload($upload, $path);
+                    $fileName=basename($fullPath ?? '');
+                    $fileType='application/octet-stream';
+                    if($fullPath !== null){
                         $fileQuery="INSERT INTO chat_file (chat_file.id,chat_file.convoid,chat_file.file_name,chat_file.file_type,chat_file.url,chat_file.sender) 
 SELECT chat.id,?,?,?,?,? FROM chat WHERE chat.convo_id=? ORDER BY chat.date DESC LIMIT 1";
                         $fileStatement=$con->prepare($fileQuery);

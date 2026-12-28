@@ -4,6 +4,14 @@ require_once(__DIR__ . '/../../config/driver_config.php');
 
 header('Content-Type: application/json; charset=utf-8');
 
+$quarterlyConn = new mysqli($host, $username, $pass, 'rde_quarterlymonitoring');
+if ($quarterlyConn->connect_error) {
+    echo json_encode(['success' => false, 'message' => 'Quarterly Monitoring database connection failed: ' . $quarterlyConn->connect_error]);
+    exit;
+}
+$quarterlyConn->set_charset('utf8mb4');
+$coreResearchFileTable = '`' . str_replace('`', '``', $dbName) . '`.`researchfile`';
+
 // Helper to clean names for Google Drive
 function cleanNameForDrive($name) {
     if (empty($name)) return 'Untitled';
@@ -17,9 +25,13 @@ function cleanNameForDrive($name) {
 
 class UtilizationAPI {
     private $con;
+    private $quarterlyCon;
+    private $coreResearchFileTable;
     
-    public function __construct($dbConnection) {
+    public function __construct($dbConnection, $quarterlyConnection, $coreResearchFileTable) {
         $this->con = $dbConnection;
+        $this->quarterlyCon = $quarterlyConnection;
+        $this->coreResearchFileTable = $coreResearchFileTable;
     }
 
     public function searchResearch() {
@@ -160,10 +172,10 @@ class UtilizationAPI {
         $supportDocsMetaJson = json_encode($supportDocsMetadata);
         $moaDocsMetaJson = json_encode($moaDocsMetadata);
 
-        $query = "INSERT INTO utilization_programs (research_id, endorsement_id, utilizationType, programTitle, productName, patentNo, benefitingIndustry, dateConducted, traineesCount, supportDocs, supportDocsMetadata, moaDocs, moaDocsMetadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
-        $stmt = $this->con->prepare($query);
+        $query = "INSERT INTO `rde_quarterlymonitoring`.`utilization_programs` (research_id, endorsement_id, utilizationType, programTitle, productName, patentNo, benefitingIndustry, dateConducted, traineesCount, supportDocs, supportDocsMetadata, moaDocs, moaDocsMetadata) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $stmt = $this->quarterlyCon->prepare($query);
         if (!$stmt) {
-            echo json_encode(['success' => false, 'message' => 'Preparation failed: ' . $this->con->error]);
+            echo json_encode(['success' => false, 'message' => 'Preparation failed: ' . $this->quarterlyCon->error]);
             return;
         }
         
@@ -171,7 +183,7 @@ class UtilizationAPI {
         $stmt->bind_param('iissssssissss', $research_id, $endorsement_id, $utilizationType, $programTitle, $productName, $patentNo, $benefitingIndustry, $dateConducted, $traineesCount, $supportDocs, $supportDocsMetaJson, $moaDocsStr, $moaDocsMetaJson);
 
         if ($stmt->execute()) {
-            echo json_encode(['success' => true, 'message' => 'Program added successfully', 'id' => $this->con->insert_id]);
+            echo json_encode(['success' => true, 'message' => 'Program added successfully', 'id' => $this->quarterlyCon->insert_id]);
         } else {
             echo json_encode(['success' => false, 'message' => 'Insert failed: ' . $stmt->error]);
         }
@@ -180,9 +192,10 @@ class UtilizationAPI {
 
     public function getAllPrograms() {
         $searchTerm = $_POST['search'] ?? '';
+        $coreResearchFileTable = $this->coreResearchFileTable;
         $query = "SELECT u.*, r.title as research_title, r.author as research_author 
-                  FROM utilization_programs u
-                  LEFT JOIN researchfile r ON u.research_id = r.id";
+                  FROM `rde_quarterlymonitoring`.`utilization_programs` u
+                  LEFT JOIN $coreResearchFileTable r ON u.research_id = r.id";
         
         if (!empty($searchTerm)) {
             $query .= " WHERE u.utilizationType LIKE ? 
@@ -190,9 +203,9 @@ class UtilizationAPI {
                         OR r.title LIKE ? 
                         OR r.author LIKE ?";
             $query .= " ORDER BY u.dateConducted DESC";
-            $stmt = $this->con->prepare($query);
+            $stmt = $this->quarterlyCon->prepare($query);
             if (!$stmt) {
-                echo json_encode(['success' => false, 'message' => 'Query preparation failed: ' . $this->con->error]);
+                echo json_encode(['success' => false, 'message' => 'Query preparation failed: ' . $this->quarterlyCon->error]);
                 return;
             }
             $searchPattern = "%$searchTerm%";
@@ -201,7 +214,7 @@ class UtilizationAPI {
             $result = $stmt->get_result();
         } else {
             $query .= " ORDER BY u.dateConducted DESC";
-            $result = $this->con->query($query);
+            $result = $this->quarterlyCon->query($query);
         }
 
         $data = [];
@@ -222,8 +235,8 @@ class UtilizationAPI {
         }
 
         // Optionally trash files from Google Drive
-        $metaQuery = "SELECT supportDocsMetadata FROM utilization_programs WHERE id = ?";
-        $metaStmt = $this->con->prepare($metaQuery);
+        $metaQuery = "SELECT supportDocsMetadata FROM `rde_quarterlymonitoring`.`utilization_programs` WHERE id = ?";
+        $metaStmt = $this->quarterlyCon->prepare($metaQuery);
         $metaStmt->bind_param('i', $id);
         $metaStmt->execute();
         $metaResult = $metaStmt->get_result();
@@ -245,8 +258,8 @@ class UtilizationAPI {
             }
         }
 
-        $query = "DELETE FROM utilization_programs WHERE id = ?";
-        $stmt = $this->con->prepare($query);
+        $query = "DELETE FROM `rde_quarterlymonitoring`.`utilization_programs` WHERE id = ?";
+        $stmt = $this->quarterlyCon->prepare($query);
         $stmt->bind_param('i', $id);
         
         if ($stmt->execute()) {
@@ -281,8 +294,8 @@ class UtilizationAPI {
         }
 
         // Fetch existing record
-        $existingQuery = "SELECT * FROM utilization_programs WHERE id = ?";
-        $stmt = $this->con->prepare($existingQuery);
+        $existingQuery = "SELECT * FROM `rde_quarterlymonitoring`.`utilization_programs` WHERE id = ?";
+        $stmt = $this->quarterlyCon->prepare($existingQuery);
         $stmt->bind_param('i', $id);
         $stmt->execute();
         $existingRow = $stmt->get_result()->fetch_assoc();
@@ -358,14 +371,14 @@ class UtilizationAPI {
         $supportDocs = implode(', ', $allUrls);
         $moaDocs = implode(', ', array_map(function($f) { return $f['view_url']; }, $finalMoaMeta));
 
-        $query = "UPDATE utilization_programs SET 
+        $query = "UPDATE `rde_quarterlymonitoring`.`utilization_programs` SET
                     research_id = ?, endorsement_id = ?, utilizationType = ?, 
                     programTitle = ?, productName = ?, patentNo = ?, benefitingIndustry = ?,
                     dateConducted = ?, traineesCount = ?, supportDocs = ?, 
                     supportDocsMetadata = ?, moaDocs = ?, moaDocsMetadata = ? 
                 WHERE id = ?";
         
-        $stmt = $this->con->prepare($query);
+        $stmt = $this->quarterlyCon->prepare($query);
         $sm = json_encode($finalSupportMeta);
         $mm = json_encode($finalMoaMeta);
         $stmt->bind_param('iissssssissssi', $research_id, $endorsement_id, $utilizationType, $programTitle, $productName, $patentNo, $benefitingIndustry, $dateConducted, $traineesCount, $supportDocs, $sm, $moaDocs, $mm, $id);
@@ -379,8 +392,8 @@ class UtilizationAPI {
     }
 }
 
-// Global $conn from db.php
-$api = new UtilizationAPI($conn);
+// $conn from db.php is used for research metadata lookups.
+$api = new UtilizationAPI($conn, $quarterlyConn, $coreResearchFileTable);
 $action = $_POST['action'] ?? '';
 
 switch ($action) {

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 include_once('db.php');
 /** @var TYPE_NAME $host */
 /** @var TYPE_NAME $username */
@@ -19,10 +20,11 @@ if(isset($_POST['eSignature'])){
         $response->upload->status=false;
 
         //public/template/signature/maam alfon.png
-        if(move_uploaded_file($_FILES['file']['tmp_name'],"public/template/signature/".$_FILES['file']['name'])){
+        $uploadedSignature = storeSafeUpload($_FILES['file'] ?? [], __DIR__ . '/public/template/signature');
+        if($uploadedSignature !== null){
             $response->message='uploaded successfully...!';
             $response->upload->status=true;
-            $file="public/template/signature/".$_FILES['file']['name'];
+            $file="public/template/signature/" . basename($uploadedSignature);
             $query="UPDATE `account` SET `signature`='$file' WHERE `id`='$id'";
             if($con->query($query)){
                 $response->message='Uploaded successfully...!';
@@ -109,12 +111,11 @@ if(isset($_POST['saveEsign'])){
     $id=$_SESSION['userId'];
     $idSIG = round(microtime(true) * 1000) . '';
     if($con){
-        $imageFile=$_FILES['signatureIMG']['name'];
-        $pathFile="../server/signature/".$idSIG.$_SESSION['userFulname']."-".$imageFile;
-        if(move_uploaded_file($_FILES['signatureIMG']['tmp_name'],$pathFile)){
+        $pathFile = storeSafeUpload($_FILES['signatureIMG'] ?? [], __DIR__ . '/signature', $idSIG . '-');
+        if($pathFile !== null){
 
             $signature=new stdClass();
-            $signature->url=$pathFile;
+            $signature->url='../server/signature/' . basename($pathFile);
             $signature->scale=$_POST['imageRes'];
 
         //    $query="UPDATE `account` SET `signature`='$strSign' WHERE `id`='$id'";

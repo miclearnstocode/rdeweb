@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 require_once __DIR__ . '/documentWorkflowDatabase.php';
 $workflowSchema = documentWorkflowSchemaPrefix();
 
@@ -96,9 +97,8 @@ if (isset($_POST['approvalFiles'])) {
             mkdir($userDir, 0755, true);
         }
 
-        $fileName = $_FILES['files']['name'];
         $path = $userDir;
-        $file = $path . $fileName;
+        $file = storeSafeUpload($_FILES['files'] ?? [], $userDir);
 
         $approval = json_decode($_POST['finalApprove']);
 
@@ -108,9 +108,9 @@ if (isset($_POST['approvalFiles'])) {
 
 
 
-        if (move_uploaded_file($_FILES['files']['tmp_name'], $file)) {
+        if ($file !== null) {
 
-            $fullFilePath = $path . $_FILES['files']['name'];
+            $fullFilePath = $file;
 
 
 
@@ -1639,7 +1639,7 @@ if(isset($_POST['responseDocument'])){
 
         $fileName=$_POST['fileName'];
 
-        $file=$_FILES['file']['name'];
+        $file=$_FILES['file']['name'] ?? '';
 
         $title=$_POST['title'];
 
@@ -1651,11 +1651,11 @@ if(isset($_POST['responseDocument'])){
 
         $docTYpe=$_POST['docuType'];
 
-        $path="../client/SystemFiles/response/$extendedName-$file";
+        $path = storeSafeUpload($_FILES['file'] ?? [], __DIR__ . '/../client/SystemFiles/response/', preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $extendedName) . '-');
 
 
 
-        if(move_uploaded_file($_FILES['file']['tmp_name'],$path)){
+        if($path !== null){
 
             if($con->query("UPDATE {$workflowSchema}`approval` SET `responsedocs`='responded' WHERE `id`='$extendedName'")){
 

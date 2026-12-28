@@ -18,10 +18,10 @@ export const CheckLogOut=async ()=>{
 
     try {
         const data = await LogRequest();
-        window.location.replace('/account/Login?')
+        window.location.replace('/login')
     } catch(error) {
         console.error('CheckLogOut error:', error);
-        window.location.replace('/account/Login?')
+        window.location.replace('/login')
     }
 
  }

@@ -7,8 +7,6 @@ use PHPMailer\PHPMailer\Exception;
 
 require 'vendor/autoload.php';
 
-//emailAdd:capizstatecapsudayao@gmail.com
-//password:vuxbtbqimnjiawkw
 
 
 /**

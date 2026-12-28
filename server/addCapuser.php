@@ -1,5 +1,23 @@
 <?php
 
+// This endpoint is used by the admin account creation page. Enforce the
+// authorization here because client-side route checks can be bypassed.
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+header('Content-Type: application/json; charset=utf-8');
+
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'
+    || ($_SESSION['login'] ?? false) !== true
+    || ($_SESSION['userType'] ?? '') !== 'ADMIN') {
+    http_response_code(403);
+    echo json_encode([
+        'status' => false,
+        'message' => 'Administrator login is required to create accounts.'
+    ]);
+    exit;
+}
+
 include('db.php');
 
 /** @var TYPE_NAME $username */

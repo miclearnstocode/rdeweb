@@ -27,3 +27,12 @@ Stack trace:
 #5 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
 #6 {main}
   thrown in C:\Users\Cogito\Documents\rdeweb\server\db.php on line 9
+[22-Dec-2026 17:25:20 Asia/Manila] PHP Fatal error:  Uncaught mysqli_sql_exception: Table 'capsued_rdesystem.research_monitoring' doesn't exist in C:\Users\Cogito\Documents\rdeweb\server\rdeAcceptance.php:361
+Stack trace:
+#0 C:\Users\Cogito\Documents\rdeweb\server\rdeAcceptance.php(361): mysqli->prepare('SELECT \r\n      ...')
+#1 C:\Users\Cogito\Documents\rdeweb\server\router.php(80): include_once('C:\\Users\\Cogito...')
+#2 C:\Users\Cogito\Documents\rdeweb\server\router.php(11): route('/getresearch', 'server/rdeAccep...')
+#3 C:\Users\Cogito\Documents\rdeweb\server\routes.php(21): post('/getresearch', 'server/rdeAccep...')
+#4 C:\Users\Cogito\Documents\rdeweb\index.php(37): require_once('C:\\Users\\Cogito...')
+#5 {main}
+  thrown in C:\Users\Cogito\Documents\rdeweb\server\rdeAcceptance.php on line 361

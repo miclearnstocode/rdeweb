@@ -123,8 +123,9 @@ const renderWithLoading = async (componentLoader, container) => {
 
 const routes = {
     public: {
+        '/': { loader: LazyLanding },
         '/landing': { loader: LazyLanding },
-        '/account/Login': { loader: LazyLogin },
+        '/login': { loader: LazyLogin },
         '/account/Signup': { loader: LazyLogin },
         '/accountSupport': { component: Retrieval },
         '/view': { component: DocumentViewer }
@@ -155,7 +156,7 @@ async function checkAndProtectSession() {
 
         if (data.status === true || data.redirect === true) {
             console.log('Session invalid, redirecting to login...');
-            window.location.href = '/account/Login';
+            window.location.href = '/login';
             return false;
         }
 
@@ -171,7 +172,7 @@ async function checkAndProtectSession() {
 
         if (userData.redirect === true || userData.username === 'UNKNOWN' || userData.username === '') {
             console.log('UNKNOWN username detected, redirecting to login...');
-            window.location.href = '/account/Login';
+            window.location.href = '/login';
             return false;
         }
 
@@ -179,7 +180,7 @@ async function checkAndProtectSession() {
 
     } catch (error) {
         console.error('Session protection error:', error);
-        window.location.href = '/account/Login';
+        window.location.href = '/login';
         return false;
     }
 }
@@ -190,7 +191,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     const urlPath = window.location.href.replace(window.location.origin, '');
     const root = document.getElementById('root');
 
-    const publicRoute = Object.entries(routes.public).find(([path]) => urlPath.startsWith(path));
+    const pathname = window.location.pathname;
+    const publicRoute = pathname === '/'
+        ? ['/', routes.public['/']]
+        : Object.entries(routes.public).find(([path]) => path !== '/' && pathname.startsWith(path));
 
     if (publicRoute) {
         const [path, route] = publicRoute;

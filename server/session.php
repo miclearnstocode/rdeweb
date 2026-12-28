@@ -16,14 +16,14 @@ if (isset($_SESSION['userName']) && $_SESSION['userName'] === 'UNKNOWN') {
     }
     session_destroy();
     
-    header('Location: /account/Login');
+    header('Location: /login');
     exit();
 }
 
 if (!isset($_SESSION['userName']) || empty($_SESSION['userName']) || $_SESSION['userName'] === '') {
     if (!isset($_SERVER['HTTP_X_REQUESTED_WITH']) || 
         strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) != 'xmlhttprequest') {
-        header('Location: /account/Login');
+    header('Location: /login');
         exit();
     }
 }
@@ -60,7 +60,7 @@ if(isset($_POST['sessionChecker'])){
         $response->status = true;
         $response->redirect = true;
         $response->message = 'Invalid session - please login again';
-        $response->redirectUrl = '/account/Login';
+        $response->redirectUrl = '/login';
         
         if(isset($_SESSION['login'])) {
             $_SESSION = array();
@@ -88,15 +88,35 @@ if(isset($_POST['getUserName'])){
                         $_SESSION['userName'] !== null;
     
     if($hasValidUsername && isset($_SESSION['login']) && $_SESSION['login'] === true){
+        $fullName = trim((string)($_SESSION['userFulname'] ?? ''));
+        if ($fullName === '' && !empty($_SESSION['userId']) && isset($conn) && $conn instanceof mysqli) {
+            if ($stmt = $conn->prepare('SELECT fullName FROM account_detail WHERE id = ? LIMIT 1')) {
+                $userId = (int)$_SESSION['userId'];
+                $stmt->bind_param('i', $userId);
+                if ($stmt->execute()) {
+                    $res = $stmt->get_result();
+                    if ($row = $res ? $res->fetch_assoc() : null) {
+                        $fullName = trim((string)($row['fullName'] ?? ''));
+                        if ($fullName !== '') {
+                            $_SESSION['userFulname'] = $fullName;
+                        }
+                    }
+                }
+                $stmt->close();
+            }
+        }
+        $displayName = $fullName !== '' ? $fullName : (string)$_SESSION['userName'];
         $response = [
             'username' => $_SESSION['userName'],
+            'fullName' => $fullName,
+            'displayName' => $displayName,
             'redirect' => false
         ];
     } else {
         $response = [
             'username' => '',
             'redirect' => true,
-            'redirectUrl' => '/account/Login',
+            'redirectUrl' => '/login',
             'message' => 'Session invalid - please login'
         ];
         
@@ -117,7 +137,7 @@ echo json_encode([
     'error' => 'Invalid request',
     'status' => true,
     'redirect' => true,
-    'redirectUrl' => '/account/Login',
+    'redirectUrl' => '/login',
     'message' => 'Please login to continue'
 ]);
 ob_end_flush();

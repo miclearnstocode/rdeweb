@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 include ('db.php');
 
 /** @var TYPE_NAME $username */
@@ -20,12 +21,11 @@ if(isset($_POST['category'])){
     $category=$_POST['category'];
     $userId=$_SESSION['userId'];
     $eventName=$_POST['event_name'];
-    $path="../server/umdFiles/";
-
-    $file_url=$path.$userId.time().$_FILES['file_url']['name'];
+    $path=__DIR__ . "/umdFiles/";
     $title=$_POST['title'];
     if($con=new mysqli($host,$username,$pass,$dbName)){
-        if (move_uploaded_file($_FILES['file_url']['tmp_name'],$file_url)) {
+        $file_url = storeSafeUpload($_FILES['file_url'] ?? [], $path, preg_replace('/[^a-zA-Z0-9_-]/', '', (string) $userId) . '-');
+        if ($file_url !== null) {
             $statement=$con->prepare("INSERT INTO umd_files (umd_files.user_id,umd_files.title,umd_files.file_url,umd_files.category,umd_files.event_id) VALUES (?,?,?,?,?)");
             $statement->bind_param("sssss",$userId,$title,$file_url,$category,$eventName);
             $status=$statement->execute();

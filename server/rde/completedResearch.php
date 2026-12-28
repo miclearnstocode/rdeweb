@@ -251,11 +251,11 @@ class CompletedResearchAPI {
                         
                     FROM endorsement e
                     INNER JOIN researchfile rf ON e.id = rf.endorsementid
-                    LEFT JOIN presentation_research pr ON rf.id = pr.research_id
-                    LEFT JOIN publications pub ON rf.id = pub.research_id
-                    LEFT JOIN utilization_programs util ON rf.id = util.research_id
-                    LEFT JOIN patent p ON rf.id = p.research_id
-                    LEFT JOIN utility_model um ON rf.id = um.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`presentation_research` pr ON rf.id = pr.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`publications` pub ON rf.id = pub.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`utilization_programs` util ON rf.id = util.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`patent` p ON rf.id = p.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`utility_model` um ON rf.id = um.research_id
                     LEFT JOIN industrial_design idesign ON rf.id = idesign.research_id
                     
                     WHERE $whereSql
@@ -1087,11 +1087,11 @@ class CompletedResearchAPI {
                         MAX(COALESCE(p.benefitingIndustry, um.benefitingIndustryUM)) as benefitingIndustryVal
                     FROM endorsement e
                     INNER JOIN researchfile rf ON e.id = rf.endorsementid
-                    LEFT JOIN presentation_research pr ON rf.id = pr.research_id
-                    LEFT JOIN publications pub ON rf.id = pub.research_id
-                    LEFT JOIN utilization_programs util ON rf.id = util.research_id
-                    LEFT JOIN patent p ON rf.id = p.research_id
-                    LEFT JOIN utility_model um ON rf.id = um.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`presentation_research` pr ON rf.id = pr.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`publications` pub ON rf.id = pub.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`utilization_programs` util ON rf.id = util.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`patent` p ON rf.id = p.research_id
+                    LEFT JOIN `rde_quarterlymonitoring`.`utility_model` um ON rf.id = um.research_id
                     LEFT JOIN industrial_design idesign ON rf.id = idesign.research_id
                     WHERE $whereSql
                     GROUP BY rf.id

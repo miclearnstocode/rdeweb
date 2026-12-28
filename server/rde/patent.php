@@ -4,6 +4,14 @@ require_once(__DIR__ . '/../../config/driver_config.php');
 
 header('Content-Type: application/json');
 
+$quarterlyConn = new mysqli($host, $username, $pass, 'rde_quarterlymonitoring');
+if ($quarterlyConn->connect_error) {
+    echo json_encode(['success' => false, 'message' => 'Quarterly Monitoring database connection failed: ' . $quarterlyConn->connect_error]);
+    exit;
+}
+$quarterlyConn->set_charset('utf8mb4');
+$coreResearchFileTable = '`' . str_replace('`', '``', $dbName) . '`.`researchfile`';
+
 // Define allowed tables and their specific columns for centralized access
 $table_map = [
     'patent' => [
@@ -226,8 +234,9 @@ switch ($action) {
 
             $cols_str = implode(', ', array_keys($data));
             $placeholders = implode(', ', array_fill(0, count($data), '?'));
-            $sql = "INSERT INTO $table ($cols_str) VALUES ($placeholders)";
-            $stmt = $conn->prepare($sql);
+            $qualifiedTable = "`rde_quarterlymonitoring`.`$table`";
+            $sql = "INSERT INTO $qualifiedTable ($cols_str) VALUES ($placeholders)";
+            $stmt = $quarterlyConn->prepare($sql);
             $types = "";
             $values = [];
             foreach ($data as $k => $v) {
@@ -237,9 +246,10 @@ switch ($action) {
             $stmt->bind_param($types, ...$values);
         } else {
             $set_part = implode('=?, ', array_keys($data)) . '=?';
-            $sql = "UPDATE $table SET $set_part WHERE id=?";
+            $qualifiedTable = "`rde_quarterlymonitoring`.`$table`";
+            $sql = "UPDATE $qualifiedTable SET $set_part WHERE id=?";
             
-            $stmt = $conn->prepare($sql);
+            $stmt = $quarterlyConn->prepare($sql);
             $types = "";
             $values = [];
             foreach ($data as $k => $v) {
@@ -255,7 +265,7 @@ switch ($action) {
             $msgType = (strpos($action, 'save') !== false) ? "saved" : "updated";
             echo json_encode(['success' => true, 'message' => "Record $msgType in $table successfully"]);
         } else {
-            echo json_encode(['success' => false, 'message' => $conn->error]);
+            echo json_encode(['success' => false, 'message' => $quarterlyConn->error]);
         }
         break;
 
@@ -266,7 +276,8 @@ switch ($action) {
         $table = in_array($type, $allowed) ? $type : 'patent';
 
         // 1. Fetch record first to get file URLs
-        $stmt = $conn->prepare("SELECT * FROM $table WHERE id = ?");
+        $qualifiedTable = "`rde_quarterlymonitoring`.`$table`";
+        $stmt = $quarterlyConn->prepare("SELECT * FROM $qualifiedTable WHERE id = ?");
         $stmt->bind_param('i', $id);
         $stmt->execute();
         $record = $stmt->get_result()->fetch_assoc();
@@ -315,14 +326,14 @@ switch ($action) {
         }
 
         // 3. Delete from database
-        $sql = "DELETE FROM $table WHERE id = ?";
-        $stmt = $conn->prepare($sql);
+        $sql = "DELETE FROM `rde_quarterlymonitoring`.`$table` WHERE id = ?";
+        $stmt = $quarterlyConn->prepare($sql);
         $stmt->bind_param('i', $id);
         
         if ($stmt->execute()) {
             echo json_encode(['success' => true, 'message' => 'Record and associated files removed successfully']);
         } else {
-            echo json_encode(['success' => false, 'message' => $conn->error]);
+            echo json_encode(['success' => false, 'message' => $quarterlyConn->error]);
         }
         break;
 
@@ -334,6 +345,10 @@ switch ($action) {
         
         $tables_to_query = [];
         if ($typeFilter && $typeFilter !== 'all') {
+            if (!array_key_exists($typeFilter, $table_map)) {
+                echo json_encode(['success' => false, 'message' => 'Invalid table type']);
+                break;
+            }
             $tables_to_query = [$typeFilter];
         } else {
             $tables_to_query = ['patent', 'utility_model', 'copyright', 'industrial_design', 'trademark'];
@@ -345,9 +360,10 @@ switch ($action) {
             $has_research = isset($table_map[$table]) && in_array('research_id', $table_map[$table]);
             $select_fields = "p.*, '$table' as type";
             $select_fields .= $has_research ? ", r.title as research_title" : ", NULL as research_title";
-            $join_sql = $has_research ? " LEFT JOIN researchfile r ON p.research_id = r.id" : "";
+            $qualifiedTable = "`rde_quarterlymonitoring`.`$table`";
+            $join_sql = $has_research ? " LEFT JOIN $coreResearchFileTable r ON p.research_id = r.id" : "";
             
-            $sql = "SELECT $select_fields FROM $table p $join_sql WHERE 1=1";
+            $sql = "SELECT $select_fields FROM $qualifiedTable p $join_sql WHERE 1=1";
             
             if (session_status() === PHP_SESSION_NONE) session_start();
 
@@ -355,11 +371,11 @@ switch ($action) {
                 // CAPSU users: see only their own submissions (all statuses)
                 $sql .= " AND p.senderId = " . (int)$_SESSION['userId'];
                 if ($submissionStatus) {
-                    $sql .= " AND p.submissionStatus = '" . $conn->real_escape_string($submissionStatus) . "'";
+                    $sql .= " AND p.submissionStatus = '" . $quarterlyConn->real_escape_string($submissionStatus) . "'";
                 }
             } elseif ($submissionStatus) {
                 // Explicit filter (e.g. review modal requesting 'under review')
-                $sql .= " AND p.submissionStatus = '" . $conn->real_escape_string($submissionStatus) . "'";
+                $sql .= " AND p.submissionStatus = '" . $quarterlyConn->real_escape_string($submissionStatus) . "'";
             } else {
                 // RDE staff main table: show only verified CAPSU submissions + directly-added records (NULL status)
                 $sql .= " AND (p.submissionStatus IS NULL OR p.submissionStatus = 'verified')";
@@ -387,7 +403,7 @@ switch ($action) {
                 }
             }
             
-            $stmt = $conn->prepare($sql);
+            $stmt = $quarterlyConn->prepare($sql);
             if ($search) {
                 $types = str_repeat('s', $num_params);
                 $params = array_fill(0, $num_params, $searchTerm);
@@ -415,8 +431,8 @@ switch ($action) {
         $prefix = "CAPSU IPMO $year-";
         $pattern = $prefix . "%";
         
-        $sql = "SELECT $col FROM $table WHERE $col LIKE ? ORDER BY CAST(SUBSTRING_INDEX($col, '-', -1) AS UNSIGNED) DESC LIMIT 1";
-        $stmt = $conn->prepare($sql);
+        $sql = "SELECT $col FROM `rde_quarterlymonitoring`.`$table` WHERE $col LIKE ? ORDER BY CAST(SUBSTRING_INDEX($col, '-', -1) AS UNSIGNED) DESC LIMIT 1";
+        $stmt = $quarterlyConn->prepare($sql);
         $stmt->bind_param('s', $pattern);
         $stmt->execute();
         $result = $stmt->get_result();
@@ -454,8 +470,8 @@ switch ($action) {
 
         $table = array_key_exists($type, $table_map) ? $type : 'patent';
 
-        $sql  = "UPDATE $table SET submissionStatus = ? WHERE id = ?";
-        $stmt = $conn->prepare($sql);
+        $sql  = "UPDATE `rde_quarterlymonitoring`.`$table` SET submissionStatus = ? WHERE id = ?";
+        $stmt = $quarterlyConn->prepare($sql);
         $stmt->bind_param('si', $status, $id);
 
         if ($stmt->execute()) {
@@ -465,7 +481,7 @@ switch ($action) {
                 echo json_encode(['success' => false, 'message' => "No record found with id=$id in table '$table'."]);
             }
         } else {
-            echo json_encode(['success' => false, 'message' => $conn->error]);
+            echo json_encode(['success' => false, 'message' => $quarterlyConn->error]);
         }
         break;
 

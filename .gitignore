@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+config/rdesystem-secret.json
+/server/login_sec.json
+.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*

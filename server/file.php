@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/upload_guard.php';
 require_once __DIR__ . '/documentWorkflowDatabase.php';
 $workflowSchema = documentWorkflowSchemaPrefix();
 
@@ -40,10 +41,17 @@ if (isset($_POST['sendFile'])) {
         $receiverCount = count($_POST['receiver']);
         for ($xc = 0; $xc < $receiverCount; $xc++) {
             for ($x = 0; $x < $fileCount; $x++) {
-                $filePath='../server/files/'.$_POST['receiver'][$xc].'/' . $_FILES['file']['name'][$x];
+                $receiverId = preg_replace('/[^a-zA-Z0-9_-]/', '', (string) ($_POST['receiver'][$xc] ?? ''));
+                $filePath = storeSafeUpload([
+                    'name' => $_FILES['file']['name'][$x] ?? '',
+                    'type' => $_FILES['file']['type'][$x] ?? '',
+                    'tmp_name' => $_FILES['file']['tmp_name'][$x] ?? '',
+                    'error' => $_FILES['file']['error'][$x] ?? UPLOAD_ERR_NO_FILE,
+                    'size' => $_FILES['file']['size'][$x] ?? 0
+                ], __DIR__ . '/files/' . $receiverId);
                 $description= isset($_POST['description']) ? $_POST['description'] : 'No Description';
 
-                if (move_uploaded_file($_FILES['file']['tmp_name'][$x],$filePath)) {
+                if ($filePath !== null) {
                     $idocs = round(microtime(true) * 1000) . '';
                     $date=date("Y-m-d");
                     $idRec=$_POST['receiver'][$xc];
@@ -62,8 +70,8 @@ if (isset($_POST['sendFile'])) {
             }
 
             $from=new stdClass();
-            $from->email='capizstatecapsudayao@gmail.com';
-            $from->password='vuxbtbqimnjiawkw';
+            $from->email = getenv('RDE_SMTP_USER') ?: '';
+            $from->password = getenv('RDE_SMTP_PASSWORD') ?: '';
             $from->name='Andy Mark Servania';
 
             $to=new stdClass();
@@ -169,11 +177,18 @@ if (isset($_POST['fileSubmit2'])) {
 
 
     for ($x = 0; $x < $count; $x++) {
-        if (move_uploaded_file($_FILES['file']['tmp_name'][$x], 'public/files/' . $_FILES['file']['name'][$x])) {
+        $storedFile = storeSafeUpload([
+            'name' => $_FILES['file']['name'][$x] ?? '',
+            'type' => $_FILES['file']['type'][$x] ?? '',
+            'tmp_name' => $_FILES['file']['tmp_name'][$x] ?? '',
+            'error' => $_FILES['file']['error'][$x] ?? UPLOAD_ERR_NO_FILE,
+            'size' => $_FILES['file']['size'][$x] ?? 0
+        ], __DIR__ . '/public/files');
+        if ($storedFile !== null) {
             if ($con) {
                 $fileType = new stdClass();
                 $fileType->type = 'uploadedFile';
-                $fileType->file = 'public/files/' . $_FILES['file']['name'][$x];
+                $fileType->file = str_replace(__DIR__ . DIRECTORY_SEPARATOR, '', $storedFile);
                 $description = $_POST['description'];
                 $status = $_POST['status'];
                 $source = mysqli_escape_string($con, json_encode($fileType));

@@ -1,8 +1,6 @@
 <?php
-$host='localhost';
-$username='capsued_rde';
-$pass='capsurde123456';
-$dbName='capsued_rdesystem';
+require_once __DIR__ . '/db.php';
+$con = $conn;
 
 if(true){
     $response=new stdClass();

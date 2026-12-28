@@ -16,7 +16,11 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $accountId = filter_var($_SESSION['userId'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $role = $_SESSION['userType'] ?? '';
-$isChair = ($_SESSION['isResearchChair'] ?? false) === true;
+$designation = (string)($_SESSION['userDesignation'] ?? '');
+$isExtensionChair = ($_SESSION['isExtensionChair'] ?? false) === true || $role === 'EXTENSION' || stripos($designation, 'Extension Chair') !== false;
+$isCenterDirector = stripos($designation, 'Center Director') !== false;
+$isResearchChair = (($_SESSION['isResearchChair'] ?? false) === true || stripos($designation, 'Research Chair') !== false) && !$isCenterDirector;
+$isChair = $isResearchChair || $isExtensionChair || $isCenterDirector;
 $isOffice = $role === 'RDEOFFICE' && !$isChair;
 $name = trim((string) ($_SESSION['userFulname'] ?? '')) ?: (string) ($_SESSION['userName'] ?? '');
 $isLoggedIn = ($_SESSION['login'] ?? false) === true;
@@ -25,16 +29,21 @@ session_write_close();
 if (!$isLoggedIn || !$accountId || (!$isOffice && !$isChair && $role !== 'CAPSUUSERS')) {
     reportResponse(403, ['message' => 'Sign in with an authorized account.']);
 }
-if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
-    reportResponse(400, ['message' => 'Invalid report request.']);
-}
+$isFileGet = ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET' && preg_match('#^/accomplishment-report-file/(\d+)/(\d+)$#', (string)(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?? ''), $fileRouteMatch);
+if (!$isFileGet) {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') !== 'XMLHttpRequest') {
+        reportResponse(400, ['message' => 'Invalid report request.']);
+    }
 
-$action = $_POST['action'] ?? '';
-if (!in_array($action, ['list', 'submit', 'review', 'detail'], true)) {
-    reportResponse(400, ['message' => 'Unknown report action.']);
-}
-if (($action === 'review' && !$isOffice) || ($action === 'submit' && $isOffice)) {
-    reportResponse(403, ['message' => 'You cannot perform this action.']);
+    $action = $_POST['action'] ?? '';
+    if (!in_array($action, ['list', 'submit', 'review', 'detail'], true)) {
+        reportResponse(400, ['message' => 'Unknown report action.']);
+    }
+    if (($action === 'review' && !$isOffice) || ($action === 'submit' && $isOffice)) {
+        reportResponse(403, ['message' => 'You cannot perform this action.']);
+    }
+} else {
+    $action = 'file';
 }
 
 function reportInput(string $field, int $max): string {
@@ -91,7 +100,7 @@ try {
     $conn->query("CREATE TABLE IF NOT EXISTS accomplishment_report_submissions (
         id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         submitter_id BIGINT UNSIGNED NOT NULL,
-        submitter_role ENUM('faculty', 'research_chair') NOT NULL,
+        submitter_role VARCHAR(32) NOT NULL,
         submitter_name VARCHAR(255) NOT NULL,
         title VARCHAR(200) NOT NULL,
         reporting_period VARCHAR(100) NOT NULL,
@@ -104,6 +113,11 @@ try {
         INDEX (submitter_role, submitter_id, id),
         INDEX (status, id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $roleColumn = $conn->query("SHOW COLUMNS FROM accomplishment_report_submissions LIKE 'submitter_role'")->fetch_assoc();
+    if ($roleColumn && stripos((string)($roleColumn['Type'] ?? ''), 'enum(') !== false) {
+        $conn->query("ALTER TABLE accomplishment_report_submissions MODIFY COLUMN submitter_role VARCHAR(32) NOT NULL");
+    }
 
     $conn->query("CREATE TABLE IF NOT EXISTS accomplishment_report_payloads (
         submission_id BIGINT UNSIGNED PRIMARY KEY,
@@ -120,11 +134,71 @@ try {
         FOREIGN KEY (submission_id) REFERENCES accomplishment_report_payloads(submission_id) ON DELETE CASCADE
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 
-    $submitterRole = $isChair ? 'research_chair' : 'faculty';
+    $submitterRole = $isExtensionChair
+        ? 'extension_chair'
+        : ($isCenterDirector
+            ? 'center_director'
+            : ($isResearchChair ? 'research_chair' : 'faculty'));
+
+    if ($action === 'file') {
+        $reportId = (int)$fileRouteMatch[1];
+        $fileIndex = (int)$fileRouteMatch[2];
+        $checkSql = $isOffice
+            ? 'SELECT id FROM accomplishment_report_submissions WHERE id = ? LIMIT 1'
+            : 'SELECT id FROM accomplishment_report_submissions WHERE id = ? AND submitter_role = ? AND submitter_id = ? LIMIT 1';
+        $checkStmt = $conn->prepare($checkSql);
+        if ($isOffice) {
+            $checkStmt->bind_param('i', $reportId);
+        } else {
+            $checkStmt->bind_param('isi', $reportId, $submitterRole, $accountId);
+        }
+        $checkStmt->execute();
+        if (!$checkStmt->get_result()->fetch_assoc()) {
+            http_response_code(404);
+            exit('File not found.');
+        }
+
+        $chunkStmt = $conn->prepare('SELECT content FROM accomplishment_report_attachment_chunks WHERE submission_id = ? ORDER BY chunk_index');
+        $chunkStmt->bind_param('i', $reportId);
+        $chunkStmt->execute();
+        $chunks = $chunkStmt->get_result();
+        $encoded = '';
+        while ($chunk = $chunks->fetch_assoc()) {
+            $encoded .= $chunk['content'];
+        }
+        $attachments = json_decode($encoded ?: '[]', true);
+        if (!is_array($attachments) || !isset($attachments[$fileIndex])) {
+            http_response_code(404);
+            exit('Attachment not found.');
+        }
+        $file = $attachments[$fileIndex];
+        $bytes = base64_decode((string)($file['content'] ?? ''), true);
+        if ($bytes === false) {
+            http_response_code(500);
+            exit('Unable to decode attachment.');
+        }
+        $fileName = basename((string)($file['name'] ?? 'attachment'));
+        $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+        $mimeMap = [
+            'pdf' => 'application/pdf',
+            'png' => 'image/png',
+            'jpg' => 'image/jpeg',
+            'jpeg' => 'image/jpeg',
+            'gif' => 'image/gif',
+            'webp' => 'image/webp',
+            'txt' => 'text/plain; charset=utf-8'
+        ];
+        $mime = $mimeMap[$ext] ?? 'application/octet-stream';
+        header('Content-Type: ' . $mime);
+        header('Content-Disposition: inline; filename="' . str_replace('"', '', $fileName) . '"');
+        header('Content-Length: ' . strlen($bytes));
+        echo $bytes;
+        exit;
+    }
 
     if ($action === 'list') {
         $fields = 'r.id, r.submitter_name, r.submitter_role, r.title, r.reporting_period, r.details, r.status,
-            r.rejection_reason, r.reviewed_at, r.submitted_at, p.category';
+            r.rejection_reason, r.reviewed_at, r.submitted_at, p.category, p.form_fields';
         $source = 'accomplishment_report_submissions r LEFT JOIN accomplishment_report_payloads p ON p.submission_id = r.id';
         if ($isOffice) {
             $reports = $conn->query("SELECT $fields FROM $source ORDER BY r.status, r.id DESC");

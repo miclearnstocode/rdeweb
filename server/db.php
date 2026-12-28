@@ -1,9 +1,25 @@
 <?php
 
-$host='localhost';
-$username='root';
-$pass='';
-$dbName='capsued_rdesystem';
+$localConfig = [];
+$localEnvFile = dirname(__DIR__) . '/.env';
+if (is_file($localEnvFile) && is_readable($localEnvFile)) {
+    foreach (file($localEnvFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+        if (preg_match('/^\s*(RDE_[A-Z0-9_]+)\s*=\s*(.*)\s*$/', $line, $matches)) {
+            $localConfig[$matches[1]] = trim($matches[2], " \t\"'");
+        }
+    }
+}
+$setting = static function (string $key, string $fallback = '') use ($localConfig): string {
+    $environmentValue = getenv($key);
+    if ($environmentValue !== false && $environmentValue !== '') return $environmentValue;
+    if (isset($localConfig[$key]) && $localConfig[$key] !== '') return $localConfig[$key];
+    return $fallback;
+};
+
+$host = $setting('RDE_DB_HOST', 'localhost');
+$username = $setting('RDE_DB_USER', PHP_SAPI === 'cli-server' ? 'root' : '');
+$pass = $setting('RDE_DB_PASSWORD');
+$dbName = $setting('RDE_DB_NAME', 'capsued_rdesystem');
 
 // Create connection
 $conn = new mysqli($host, $username, $pass, $dbName);
@@ -14,51 +30,28 @@ if ($conn->connect_error) {
 }
 
 //Email
-$rdeEmail='capizstatecapsudayao@gmail.com';
-$emailPassword='vuxbtbqimnjiawkw';
+$rdeEmail = $setting('RDE_SMTP_USER');
+$emailPassword = $setting('RDE_SMTP_PASSWORD');
 
 //CAPSU EMAIL
-//$rdeEmail='rdesystem@capsu.edu.ph';
-//$emailPassword='rd3LEAD$';
 
 //Capsu BlueHOST
 
-//$host='localhost';
-//$username='app_rdeweb';
-//$pass='we@re0neCapsu';
-//$dbName='app_rdeweb_db';
 
 //Capsu HOST
 
-//$host='localhost';
-//$username='capsued_rde';
-//$pass='capsurde123456';
-//$dbName='capsued_rdesystem';
 
 
 
 //webhost app old server
 
 
-//$host='localhost';
-//$username='id17607253_researchcapsu';
-//$pass='<d{>_N*/6lfui$28';
-//$dbName='id17607253_rdecapsu';
 
 
 // free infinity webserver
-//$host='sql112.epizy.com';
-//$username='epiz_30071363';
-//$pass='rAtkvfKN3HZcR';
-//$dbName='epiz_30071363_rdecentral';
 
 
 // webhostapp new app
-//$host='sql112.epizy.com';
-//$username='epiz_30071363';
-//$password='rAtkvfKN3HZcR';
-//$dbname='^b?hhqNZdYL75?j2';
-//$dbname='id17766983_rdecentral';
 
 class Auth{
     private  $status;

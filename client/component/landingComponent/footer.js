@@ -69,7 +69,7 @@ export const Footer = () => {
             event: {
                 type: 'click',
                 method: () => {
-                    window.location.assign('/account/Login?');
+                    window.location.assign('/login');
                 }
             },
             event2: {

@@ -28,7 +28,7 @@ export const Logout = () => {
                     window.location.replace(data);
                 } catch(error) {
                     console.error('Logout error:', error);
-                    window.location.replace('/account/Login?');
+                    window.location.replace('/login');
                 }
             }
         }

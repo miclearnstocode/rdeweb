@@ -4,7 +4,7 @@ import { showPasswordResetModal } from "./Code.js";
 
 export const Retrieval = () => {
     // Check if we're in a modal context or page context
-    const isModalContext = window.location.pathname === '/account/Login?';
+    const isModalContext = window.location.pathname === '/login';
 
     if (isModalContext) {
         return $({
@@ -145,7 +145,7 @@ const showEmailForm = () => {
                     fontSize: '0.9rem',
                     cursor: 'pointer'
                 },
-                att: { href: '/account/Login?' }
+                att: { href: '/login' }
             }),
             $({
                 tag: 'h2',
@@ -439,7 +439,7 @@ const showPasswordResetForm = () => {
                 sessionStorage.removeItem('passGrant');
                 sessionStorage.removeItem('userName');
                 showSuccessModal('Password changed successfully!', () => {
-                    window.location.replace('/account/Login?');
+                    window.location.replace('/login');
                 });
             } else {
                 showErrorModal(data.message || 'Failed to change password');
